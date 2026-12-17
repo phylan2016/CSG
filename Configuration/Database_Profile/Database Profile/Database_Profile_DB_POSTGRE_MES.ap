@@ -1,0 +1,30 @@
+{
+  "Key": "DR1770762778563",
+  "Name": "DB_POSTGRE_MES",
+  "Type": "Database Profile",
+  "Version": 2,
+  "Folder": "Database_Profile",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "advancedProperties": "",
+    "dbDriverClassName": "com.digitalroute.wfc.db.postgresql.PostgreSQLDatabaseDriver",
+    "genericConnection": false,
+    "password": "DR-4-2D7D9FA0249A7FE46BE7D59DE4DFDFEF",
+    "port": 0,
+    "type": 7,
+    "url": "jdbc:postgresql://172.30.10.75:5437/mes_live",
+    "userName": "mes_live",
+    "$Type": "dr.DRDBProfileExtRef",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

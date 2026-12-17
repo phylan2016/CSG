@@ -1,0 +1,38 @@
+{
+  "Key": "DR1768962861583",
+  "Name": "DB_PLM",
+  "Type": "Database Profile",
+  "Version": 1,
+  "Folder": "Database_Profile",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "accessKeyID": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "advancedProperties": "",
+    "extRefData": {
+      "extRefMap": [],
+      "extRefProfile": "DR1755478965941",
+      "$Version": 1.0
+    },
+    "genericConnection": false,
+    "ons": "",
+    "password": "DR-4-49BF0E18B75E6D26809DE3B8ECB8B09F",
+    "port": 0,
+    "secretAccessKey": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "type": 2,
+    "url": "jdbc:sqlserver://203.228.101.197:1433;databaseName=DigitalPCC_GEN",
+    "userName": "pcc_dr",
+    "$Type": "dr.DRDBProfileExtRef",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from ./export_dev.20260305_160000.zip"
+}

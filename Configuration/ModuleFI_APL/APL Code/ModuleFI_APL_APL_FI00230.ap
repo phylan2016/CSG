@@ -1,0 +1,241 @@
+{
+  "Key": "DR1756273279929",
+  "Name": "APL_FI00230",
+  "Type": "APL Code",
+  "Version": 16,
+  "Folder": "ModuleFI_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleFI.OpenApiFI;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleFI_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+// DR/FI/SalaryInfo - 급여 정보 조회 API
+Response setRespFI00230(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespFI00230\";
+    
+    
+    debug(\"[\" + methodNm + \"] === 시작 ===\");
+    
+    string jsonString = null, currDT, bukrs, gsber, gjahr, monTh, closingStatus, runType, subRunType;
+    string database = \"\", errMsg = \"\";
+    int statusCode = 200;
+    table tab = null;
+//    string piCode = \"FI00230\";
+    
+    // 응답 UDR 관련 Type 정의 (SD 모듈 방식과 동일)
+    Response resp = udrCreate(Response);
+    ResSalaryInfo respUDR = udrCreate(ResSalaryInfo);
+    ResSalaryInfo_D d = udrCreate(ResSalaryInfo_D);  // 언더스코어 + 대문자
+    ResSalaryInfo_D_SalaryInfo salaryInfo = udrCreate(ResSalaryInfo_D_SalaryInfo);
+    list<SalaryInfoItem> results = listCreate(SalaryInfoItem);
+    
+    // default 응답 셋팅
+    salaryInfo.results = results;
+    d.SalaryInfo = salaryInfo;
+    respUDR.d = d;
+    dateToString(currDT, dateCreateNow(),\"yyyyMMddHHmmss\"); 
+
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";    
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    try {
+        // 요청 데이터 추출 - d.TargetData에서 가져오기
+        bukrs = (string)api.d.TargetData.Bukrs;
+        gsber = (string)api.d.TargetData.Gsber;
+        gjahr = (string)api.d.TargetData.Gjahr;
+        monTh = (string)api.d.TargetData.Month;
+        closingStatus = (string)api.d.TargetData.ClosingStatus;
+        runType = (string)api.d.TargetData.RunType;
+        subRunType = (string)api.d.TargetData.SubRunType;
+        debug(\"[\" + methodNm + \"] 데이터 추출 - BUKRS: \" + bukrs + \", GSBER: \" + gsber + 
+              \", GJAHR: \" + gjahr + \", MONTH: \" + monTh + \", CLOSING_STATUS: \" + closingStatus + 
+              \", RUN_TYPE: \" + runType + \", SUB_RUN_TYPE: \" + subRunType);
+
+        // 필수 파라미터 검증
+        if (bukrs == null || bukrs == \"\") {
+            statusCode = 400;
+            errMsg = \"BUKRS is a required input value.\";
+            debug(\"[\" + methodNm + \"] Validation Error: \" + errMsg);
+        } else if (gjahr == null || gjahr == \"\") {
+            statusCode = 400;
+            errMsg = \"GJAHR is a required input value\";
+            debug(\"[\" + methodNm + \"] Validation Error: \" + errMsg);
+        } else if (monTh == null || monTh == \"\") {
+            statusCode = 400;
+            errMsg = \"MONTH is a required input value\";
+            debug(\"[\" + methodNm + \"] Validation Error: \" + errMsg);
+        } else {
+            // DB 정보 조회
+            if (strLength(bukrs) >= 4) {
+                string system = CONST_HUBIC;
+                string factory = strSubstring(bukrs, 0, 4);
+                debug(\"BUKRS : \" + bukrs + \", Factory : \" + factory + \", 대상System : \" + system);
+//                 database = getDbInfo(system, factory);
+/*
+            if(factory == CONST_HQ || factory == CONST_C100){dbProfile = PRF_DB_HUBIC_HQ;}
+            else if(factory == CONST_QD || factory == CONST_C400) {dbProfile = PRF_DB_HUBIC_QD;}
+//             else if(factory == CONST_ZZ || factory == CONST_C410) {dbProfile = PRF_DB_HUBIC_ZZ;}
+            else if(factory == CONST_VJ || factory == CONST_C200) {dbProfile = PRF_DB_HUBIC_VJ;}
+            else if(factory == CONST_JJ || factory == CONST_C300) {dbProfile = PRF_DB_HUBIC_JJ;}
+            else if(factory == CONST_RJ || factory == CONST_C310) {dbProfile = PRF_DB_HUBIC_RJ;}
+            else if(factory == CONST_VJ3 || factory == CONST_C210) {dbProfile = PRF_DB_HUBIC_VJ3;}
+            else if(factory == CONST_SH || factory == CONST_S100) {dbProfile = PRF_DB_HUBIC_SH;}
+*/
+                // VJ인 경우 운영DB로 연결
+/*                
+                if(factory == CONST_VJ || factory == CONST_C200) database = \"Database_Profile.DB_HUBIC_VJ_PRD\";
+                else database = getDbInfo(system, factory);
+*/
+                database = getDbProfile(system, factory, piCode);
+        
+                if (database == null || database == \"\") {
+                    statusCode = 400;
+                    errMsg = \"Target database cannot be found. BUKRS = \" + bukrs;
+                    debug(\"[\" + methodNm + \"] DB Config Error: \" + errMsg);
+                } else {
+                    debug(\"[\" + methodNm + \"] DB 프로파일: \" + database);
+                    
+                    // GSBER 파라미터 처리
+                    string gsberParam = (bukrs != CONST_C400 && bukrs != CONST_C410) ? null : 
+                          ((gsber == \"\" || gsber == null) ? null : gsber);
+                    
+                    // DB 조회 실행
+                    tab = sqlPrepSelect(SQL_FI00230_SEL, bukrs, gsberParam, gjahr, monTh, 
+                                       closingStatus, runType, subRunType, database);
+                    
+                    if (tab == null) {
+                        statusCode = 500;
+                        errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                        debug(errMsg);
+                    } else {
+                        debug(\"[\" + methodNm + \"] DB 조회결과 : \" + tableRowCount(tab) + \" 조회 됨.\");
+                        
+                        // 데이터 처리
+                        if (tableRowCount(tab) > 0) {
+//                             debug(\"조회 결과(tab) ==> \" + tab);
+                            // DB 결과를 응답 구조로 변환
+                            for(int i=0; i<tableRowCount(tab); i++) {
+                                SalaryInfoItem result = udrCreate(SalaryInfoItem);
+                                result.Bukrs        = (string)tableGet(tab, i, \"Bukrs\");
+                                result.Gsber        = (string)tableGet(tab, i, \"Gsber\");
+                                result.Gjahr        = (string)tableGet(tab, i, \"Gjahr\"); 
+                                result.Month        = (string)tableGet(tab, i, \"Month\");
+                                result.ClosingStatus = (string)tableGet(tab, i, \"ClosingStatus\");
+                                result.RunType      = (string)tableGet(tab, i, \"RunType\");
+                                result.SubRunType   = (string)tableGet(tab, i, \"SubRunType\");
+                                result.Seq          = (int)tableGet(tab, i, \"Seq\");
+                                result.ErdCd        = (string)tableGet(tab, i, \"ErdCd\");
+                                result.DeptNo       = (string)tableGet(tab, i, \"DeptNo\");
+                                result.WorkDiv      = (string)tableGet(tab, i, \"WorkDiv\");
+                                result.Waers        = (string)tableGet(tab, i, \"Waers\");
+                                result.Hrbtr        = (string)tableGet(tab, i, \"Hrbtr\");                                
+                                result.Belnr        = (string)tableGet(tab, i, \"Belnr\");
+                                result.LaborTp      = (string)tableGet(tab, i, \"LaborTp\");
+                                
+                                listAdd(results, result);
+//                                 debug(\"[\"+i+\"]번째 results ==> \" + results);
+                            }
+                        }
+
+                        ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(tableRowCount(tab)) + \" 건 처리\";
+
+                        // 최종 응답데이터 구성
+                        salaryInfo.results = results;
+                        d.SalaryInfo = salaryInfo;
+                        respUDR.d = d;
+                    }
+                }
+            } else {
+                statusCode = 400;
+                errMsg = \"[\" + methodNm + \"] Format Error: \" + \"BUKRS format is invalid. (At least 4 characters are required)\";
+                debug(errMsg);
+            }
+        }
+        
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+
+    if(errMsg != null && errMsg != \"\") {
+        ifData.resultCode = \"E\";
+        ifData.errorMsg = errMsg;
+
+        salaryInfo.resMsg = errMsg;
+        d.SalaryInfo = salaryInfo;
+        respUDR.d = d;
+    } else {
+        // JSON 인코딩 (JSON encoding)
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+//         debug(\"응답매핑 UDR(respUDR) ==> \" + respUDR);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+    }
+
+    // Audit 및 I/F Log
+//    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);                    
+                                
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] === 완료 ===\");
+    return resp;
+}
+
+// 숫자 포맷팅 헬퍼 함수
+string strFormat(string format, int value) {
+    string result = (string)value;
+    int padLength = 0;
+    
+    if (strStartsWith(format, \"%0\") && strEndsWith(format, \"d\")) { 
+        string lengthStr = strSubstring(format, 2, strLength(format) - 1);
+        long tempLong = 0;
+        if (strToLong(tempLong, lengthStr)) {
+            padLength = (int)tempLong;
+        }
+    }
+    
+    while (strLength(result) < padLength) {
+        result = \"0\" + result;
+    }
+    
+    return result;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

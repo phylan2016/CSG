@@ -1,0 +1,554 @@
+{
+  "Key": "DR1756966962288",
+  "Name": "WFL_ProviderSD",
+  "Type": "Workflow",
+  "Version": 35,
+  "Folder": "ModuleSD_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "1"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "fieldTypes": [],
+    "instances": [
+      {
+        "cellValues": [],
+        "instanceId": 1,
+        "instanceName": "ProviderSD",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "S4_HANA",
+        "ID": 608952228,
+        "Classname": "com.digitalroute.http2.server.agent.Http2ServerInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.http2.server.agent.Http2ServerInsp",
+            "Data": {
+              "authLevel": "NONE",
+              "authenticationMethod": "Static",
+              "averagePeriod": 10,
+              "certificateValidation": false,
+              "characterEncoding": "UTF-8",
+              "clientTimeout": 60,
+              "crlDistributionPoints": false,
+              "enableTooManyRequests": false,
+              "gzipLevel": 7,
+              "host": "",
+              "isTwoWayAuth": false,
+              "jwksCacheSize": 30,
+              "jwksCacheTimeout": 86400,
+              "maxCacheSize": 1000,
+              "maxCacheTime": 1000,
+              "maxConcurrentStreams": 500,
+              "numberOfRequests": 1000,
+              "port": 9505,
+              "readTimeout": 5,
+              "requestTimeout": 10,
+              "routeToApl": false,
+              "serverTimeout": 0,
+              "strategies": [
+                {
+                  "contentType429": "application/problem+json",
+                  "contentType503": "application/problem+json",
+                  "openApiProfileList": [
+                    {
+                      "folder": "ModuleSD",
+                      "key": "DR1756966833104",
+                      "name": "OpenApiSD",
+                      "type": "Open API Profile",
+                      "$Version": 1.0
+                    }
+                  ],
+                  "overrideError429": false,
+                  "overrideError503": false,
+                  "statusCode429": 429,
+                  "statusCode503": 503,
+                  "useOpenApi": true,
+                  "validate": true,
+                  "$Type": "dr.HTTP2.OpenAPI",
+                  "$Version": 10.4
+                }
+              ],
+              "useCache": false,
+              "useSSL": false,
+              "waitDuration": 10,
+              "$Type": "dr.HTTP2ServerData",
+              "$Version": 12.4
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 100,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.json;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+//import apl.ModuleSD_APL.APL_SetRespSD;
+import apl.ModuleSD_APL.APL_ModuleSD;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+map<string, string> pathMap = mapCreate(string, string);
+string mdlNm, wflNm, instanceNm;
+
+
+
+// Python Module에서 데이터를 처리하는 I/F인지 판별
+boolean isPythonProc(string piCode) {
+    boolean flag = false;
+    
+    if (piCode == \"SD-I-141\") {
+        debug(piCode + \" ===> Python으로 처리\");
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+
+initialize {
+    debug(\"===== initialize =====\");
+
+    pathMap = setPathMap();
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        setWFStatus(mdlNm, wflNm, null, null, CONST_START);
+    }
+}
+
+deinitialize {
+    setWFStatus(mdlNm, wflNm, null, null, CONST_FINISH);
+}
+
+consume {
+    string reqDT, resDT, piCode, traceID;    
+    reqDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    
+    // 요청메세지 수신
+    if(instanceOf(input, RequestCycle)) {
+        RequestCycle rc = (RequestCycle)input;
+
+        if(rc.path == \"/DR/PULSE\") {
+            rc.response = buildPulseResponse();
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        }
+
+        Response res = udrCreate(Response);    
+//        debug(\"[Rx-Client] 요청메세지(RequestCycle rc) ==> \" + rc);
+        loggingData(wflNm, instanceNm, null, \"[Rx-Client] 요청메세지(RequestCycle rc) ==> \", rc);
+
+        // 정의되지 않은 path 인입 시 에러 처리
+        if(!mapContains(pathMap, rc.path)) {
+            res.statusCode = 404;
+            mapSet(res.headers, \"dr-message\", [\"정의되지 않은 path입니다.\"]);
+            res.body = \"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\";
+            rc.response = res;
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        }
+        
+        // decoding 에러
+        if(rc.openAPIUDR == null) {
+            res.statusCode = 500;
+            mapSet(res.headers, \"dr-message\", [\"요청 Data가 규약에 일치하지 않습니다.\"]);
+            
+            res.body = \"요청 Data가 정의된 규격에 일치하지 않습니다.\";
+            rc.response = res;
+            debug(\"에러 응답 : \" + rc);
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        } else {
+            debug(\"openAPIUDR is not null..\");
+        }
+        
+        // 경로별 처리
+        {
+            piCode = getPiCode(rc.path);
+
+            if(isPythonProc(piCode) == true) {
+                udrRoute(rc, CONST_ROUTE_TO_PYTHON);
+            } else {
+                if(piCode == \"SD-I-131\") {
+                    ReqUCCInfoNav api = udrCreate(ReqUCCInfoNav);
+                    api = (ReqUCCInfoNav)rc.openAPIUDR;
+
+                    // SAP 처리결과가 있으면 DB 상태 업데이트
+                    if(api.d.SuccessData != null) {
+                        debug(\"[Rx-Client] SD-I-131 SuccessData 처리, Python 호출\");
+                        udrRoute(rc, CONST_ROUTE_TO_PYTHON);
+                        return;
+                    }
+                }
+
+                // SD-I-131 TargetData 조회 및 다른 인터페이스 처리
+                res = setRespSD(wflNm, instanceNm, rc.path, rc.openAPIUDR);
+                rc.response = res;
+
+                debug(\"[Tx-Client] 응답데이터 : \" + rc);
+                udrRoute(rc, CONST_ROUTE_RESP);
+            }
+        }
+
+        /*{
+            piCode = getPiCode(rc.path);
+            if(isPythonProc(piCode) == true) {
+                debug(\"[Rx-Client] Mercury의 UCC와 ERP의 SO(PO) 송신 (SD-I-141), Python 호출\");
+                udrRoute(rc, CONST_ROUTE_TO_PYTHON);
+            } else {
+                // SD-I-131 SuccessData 존재 시 python에서 SAP 처리결과 Update
+                if(piCode == \"SD-I-131\"){
+                    ReqUCCInfoNav api = udrCreate(ReqUCCInfoNav);
+                    api = (ReqUCCInfoNav)rc.openAPIUDR;
+                    if(api.d.SuccessData != null){
+                        debug(\"[Rx-Client] 출고 스캔 정보 수신 (SD-I-131), SAP 처리결과 Python 호출\");
+                        udrRoute(rc, CONST_ROUTE_TO_PYTHON);        
+                    }
+                }
+                else {
+//                     udrRoute(rc, CONST_ROUTE_TO_PYTHON);
+                    res = setRespSD(wflNm, instanceNm, rc.path, rc.openAPIUDR);
+                    rc.response = res;        
+                    
+                    // 응답데이터 전송
+                    debug(\"[Tx-Client] 응답데이터 : \" + rc);
+                    udrRoute(rc, CONST_ROUTE_RESP);
+                }
+            }
+        }*/
+    }
+}",
+              "udrTypes": [
+                {
+                  "typeName": "http.RequestCycle",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 260,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Python",
+        "ID": -1253079877,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "typeName": "http.RequestCycle",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "outputTypes": [
+                {
+                  "route": "respByPython",
+                  "udrTypeInfo": {
+                    "typeName": "http.RequestCycle",
+                    "$Version": 1.0
+                  },
+                  "$Version": 1.0
+                }
+              ],
+              "sourceCode": "import inspect
+import json
+
+from apl.Common_APL.APL_Func_Common import *
+from apl.Common_APL.APL_Constraints import *
+from apl.Common_APL.APL_Constants import *
+from apl.Common_APL.APL_Func_Audit import *
+from apl.Common_APL.APL_SetHTTP import *
+from python.ModuleSD_APL.PYM_ModuleSD import *
+
+def consume(input):
+    methodNm = inspect.currentframe().f_code.co_name
+    
+    fullName = mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME)
+    mdlName = getWfFolderName(fullName)
+    wflName = getWfName(fullName)
+    instName = getWfInstanceName(fullName)
+    errMsg = None
+    piCode = None 
+    
+    debug(f\"[{methodNm}] start...\")
+
+    try :
+        # RequestCycle 객체 확인
+        if hasattr(input, 'path') and hasattr(input, 'openAPIUDR'):
+            rc = input
+            debug(f\"[{methodNm}] path: \" + str(rc.path))
+            
+            setPathMap()
+            piCode = getPiCode(rc.path)
+            processedRC = procModuleSD_Provider(wflName, instName, piCode, rc)
+            # respByPython으로 라우팅
+            udrRoute(processedRC, CONST_ROUTE_RESP_BY_PYTHON)
+        else:
+            errMsg = f\"[{methodNm}] Input is not a valid RequestCycle object\"
+            debug(errMsg)
+    except Exception as e:
+        errMsg = f\"[{methodNm}] Python Runtime Error: {str(e)}\"
+
+    if errMsg is not None :
+        rc = input
+
+        debug(errMsg)
+        saveIFErrLog(wflName, instName, piCode, \"E\", errMsg)
+
+        response = setCreateResponse()
+        response.statusCode = 400;
+        body = { \"resMsg\": errMsg }
+        response.body = json.dumps(body, indent=4)
+        rc.response = response
+        udrRoute(rc, CONST_ROUTE_RESP_BY_PYTHON)
+",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 410,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 608952228,
+        "stroke": [
+          {
+            "x": 130,
+            "y": 174,
+            "$Version": 1.0
+          },
+          {
+            "x": 166,
+            "y": 162,
+            "$Version": 1.0
+          },
+          {
+            "x": 197,
+            "y": 161,
+            "$Version": 1.0
+          },
+          {
+            "x": 231,
+            "y": 173,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 608952228,
+        "id": -11,
+        "name": "resp",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 231,
+            "y": 195,
+            "$Version": 1.0
+          },
+          {
+            "x": 197,
+            "y": 208,
+            "$Version": 1.0
+          },
+          {
+            "x": 164,
+            "y": 208,
+            "$Version": 1.0
+          },
+          {
+            "x": 130,
+            "y": 195,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -1253079877,
+        "id": -12,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 289,
+            "y": 183,
+            "$Version": 1.0
+          },
+          {
+            "x": 381,
+            "y": 183,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 608952228,
+        "id": -13,
+        "name": "respByPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -1253079877,
+        "stroke": [
+          {
+            "x": 385,
+            "y": 157,
+            "$Version": 1.0
+          },
+          {
+            "x": 321,
+            "y": 85,
+            "$Version": 1.0
+          },
+          {
+            "x": 210,
+            "y": 88,
+            "$Version": 1.0
+          },
+          {
+            "x": 130,
+            "y": 157,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_sddm"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 1,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

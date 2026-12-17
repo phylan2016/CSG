@@ -1,0 +1,257 @@
+{
+  "Key": "DR1788157358161",
+  "Name": "APL_ModuleAPS",
+  "Type": "APL Code",
+  "Version": 2,
+  "Folder": "ModuleAPS_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import ultra.http;
+import ultra.RESTClient;
+import apl.Common_APL.APL_SetHTTP;
+import apl.Common_APL.APL_Constraints;
+import apl.ModuleAPS_APL.APL_APSIF020;
+import apl.ModuleAPS_APL.APL_APSIF021;
+import apl.ModuleAPS_APL.APL_APSIF047;
+import apl.ModuleAPS_APL.APL_APSIF050;
+import apl.ModuleAPS_APL.APL_SDI170;
+import apl.ModuleAPS_APL.APL_APSIF070;
+import apl.ModuleAPS_APL.APL_APSIF071;
+
+// 한 워크플로우 인스턴스의 순차 분할 전송 상태
+boolean splitStarted = false;
+boolean splitWaiting = false;
+boolean splitFinished = false;
+int splitFailedCount = 0;
+
+void processRes(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {
+/*
+    if(piCode == \"APS-IF0043\") {
+        processAPSIF043(wflNm, instanceNm, piCode);  // IF-APSPLM001 설비 배치계획 및 배치실적
+    } else 
+*/
+    if (piCode == \"APS-IF0020\") {
+        processAPSIF020(wflNm, instanceNm, piCode, baBody); // APS-IF020 FP 생산계획 결과 전송 (Production Order)
+    }
+}
+
+
+// 요청 Data별 응답 Data 추출
+bytearray setReqBodyAPS(string wflNm, string instanceNm, string piCode, string dbname, string location){ 
+    bytearray ba;
+/*
+    switch(instanceNm) {
+        case \"FpRecv\" { ba = setReqBodyAPSIF021(piCode, dbname, location); }             // APS-IF021 반제품 이동계획 전송
+        case \"FPInputToInfoNav\" { ba = setReqBodySDI170(piCode, dbname, location); }     // SD-I-170_get_FP_from_APS_ODATA 전송
+        case \"WcInfoSet\" { ba = setReqBodyAPSIF047(piCode, dbname, location); }     // APS-IF046 Work Center Calendar Form APS I/F
+        case \"MmMpRohSend\" { ba = setReqBodyAPSIF050(piCode, dbname, location); }            // APS-IF050 MM_MP_ROH_Send
+        case \"PlanDeepSrvListAgg\" { ba = setReqBodyAPS_IF020_ListAgg(piCode, dbname, location); } // APS-IFPO 연속생산PO개념(한줄처리)
+*/
+    switch(piCode) {
+        case \"APS-IF0021\" { ba = setReqBodyAPSIF021(wflNm, instanceNm, piCode, dbname, location); }             // APS-IF021 반제품 이동계획 전송
+        case \"SD-I-170\" { ba = setReqBodySDI170(wflNm, instanceNm, piCode, dbname, location); }     // SD-I-170_get_FP_from_APS_ODATA 전송
+        case \"APS-IF0047\" { ba = setReqBodyAPSIF047(wflNm, instanceNm, piCode, dbname, location); }     // APS-IF046 Work Center Calendar Form APS I/F
+        case \"APS-IF0050\" { ba = setReqBodyAPSIF050(wflNm, instanceNm, piCode, dbname, location); }            // APS-IF050 MM_MP_ROH_Send
+        case \"APS-IF0020\" { ba = setReqBodyAPS_IF020_ListAgg(wflNm, instanceNm, piCode, dbname, location); } // APS-IFPO 연속생산PO개념(한줄처리)
+        case \"APS-IF0070\" { ba = setReqBodyAPSIF070(wflNm, instanceNm, piCode, dbname, location); } // 공정중 외주 Inforecord 전송
+        case \"APS-IF0071\" { ba = setReqBodyAPSIF071(wflNm, instanceNm, piCode, dbname, location); }
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }    
+    return ba;
+}
+
+void initState(string piCode) {
+    if(piCode == \"APS-IF0020\") {
+        initIF020ListAggState();
+    }
+}
+
+
+void logInfo(string piCode) {
+    if(piCode == \"APS-IF0020\") {
+        increaseIF020ListAggCount();
+        logIF020ListAggInfo();
+        debug(\"[PlanDeepSrvListAgg] Batch #\" + g_IF020_ListAggCount + \" 완료, 다음 배치 시작...\");
+    }
+}
+
+
+void logFinalResult(string instanceNm, string piCode) {
+    if(piCode == \"APS-IF0020\") {
+        debug(\"========================================\");
+        debug(\"[\" + instanceNm + \"] 완료]\");
+        debug(\"[총 배치] \" + g_IF020_ListAggCount);
+        debug(\"[총 Header 처리] \" + g_IF020_HeadListAggTotalProcessed + \"건\");
+        debug(\"[총 Detail 처리] \" + g_IF020_DetlListAggTotalProcessed + \"건\");
+        debug(\"========================================\");
+    }
+}
+
+// 요청 Data별 응답 Data 추출
+Response setRespAPS(string wflNm, string instanceNm, string path, any openAPIUDR) {
+    Response resp = udrCreate(Response);
+    string piCode = getPiCode(path);
+    
+//     switch(piCode) {
+//         case \"DM-IF004\" { resp = setRespDMIF004(piCode, openAPIUDR); }   // Dispatching 수신
+//         else {
+//             resp.statusCode = 404;
+//             resp.body = \"{\\\"result\\\": \\\"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\\\"}\";
+//         }
+//     }    
+    return resp;
+}
+
+
+// 상태 업데이트 처리 
+//APS-IF0071에 사용되는 메소드 SAP 응답 JSON을 상태 갱신 전달 일부 성공케이스 때문에 추가함
+string getTransResultMessage(string piCode, string rtnMsg, string responseJson) {
+    if(piCode == \"APS-IF0071\") return responseJson;
+    return rtnMsg;
+}
+
+void updateTransResultStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateTransResultStatus\";
+    
+    // 0071은 rtnCode로 HTTP 코드, rtnMsg로 SAP 응답 JSON을 받는다. custom
+    if(piCode == \"APS-IF0071\") {
+        int httpCode = 0;
+        strToInt(httpCode, rtnCode);
+        bytearray responseBody;
+        strToBA(responseBody, rtnMsg, \"UTF-8\");
+        updateAPSIF071Status(wflNm, instanceNm, piCode, httpCode, responseBody);
+        return;
+    }
+
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"[instanceNm 정확한 값] '\" + instanceNm + \"'\");
+    debug(\"[instanceNm 길이] \" + strLength(instanceNm));
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \" | rtnCode: \" + rtnCode + \" | rtnMsg: \" + rtnMsg);
+    debug(\"========================================\");
+
+
+    if(piCode == \"APS-IF0021\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFpRecvStatus 호출\");
+        updateFpRecvStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"SD-I-170\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFPInputToInfoNavStatus 호출\");
+        updateFPInputToInfoNavStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"APS-IF0050\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateMmMpRohSendStatus 호출\");
+        updateMmMpRohSendStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"APS-IF0020\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updatePlanDeepSrvStatus_ListAgg 호출\");
+        updatePlanDeepSrvStatus_ListAgg(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"APS-IF0070\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updatePutGmpInfoRecv  호출\");
+        updatePutGmpInfoRecv(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else {
+        debug(\"[경고] 알 수 없는 instanceNm: \" + instanceNm);
+        logInformation(\"[\" + instanceNm + \"] Warning: Unknown instanceNm\");
+    }
+}
+
+// 분할 전송 공통 상태. Mapping에서 PICODE로 진입을 구분한다.
+synchronized boolean claimSplitStart() {
+    if(splitStarted) return false;
+    splitStarted = true;
+    return true;
+}
+
+synchronized void setSplitWaiting(boolean waiting) {
+    splitWaiting = waiting;
+}
+
+boolean isSplitWaiting() { return splitWaiting; }
+boolean canSendSplitRequest() { return !splitWaiting && !splitFinished; }
+
+synchronized void recordSplitFailure() {
+    splitFailedCount = splitFailedCount + 1;
+}
+
+synchronized void markSplitFinished() {
+    splitFinished = true;
+}
+
+string getSplitRequestError(string piCode) {
+    if(piCode == \"APS-IF0070\") return getAPSIF070Error();
+    return \"\";
+}
+
+// 실패 묶음의 상태를 복원하고 남은 조회 결과를 계속 처리할지 반환한다.
+boolean handleSplitRequestFailure(string wflNm, string instanceNm, string piCode, string message) {
+    recordSplitFailure();
+    logInformation(\"[\" + piCode + \"] \" + message);
+    if(piCode == \"APS-IF0070\" && isAPSIF070SnapshotLoaded()) {
+        try {
+            updatePutGmpInfoRecv(wflNm, instanceNm, piCode, \"E\", \"500\", message);
+        } catch(ExceptionDetails e) {
+            logInformation(\"[\" + piCode + \"] \" + e.message);
+        }
+        return true;
+    }
+    return false;
+}
+
+void finishSplitRequests(string piCode) {
+    markSplitFinished();
+    if(piCode == \"APS-IF0070\") releaseAPSIF070Snapshot();
+    logInformation(\"[\" + piCode + \"] 분할 전송 종료. 실패 묶음=\" + (string)splitFailedCount);
+}
+
+void handleSplitResponse(string wflNm, string instanceNm, string piCode, RESTCycleUDR chunkResponse) {
+    if(piCode != \"APS-IF0070\") return;
+    int chunkStatus = 0;
+    string chunkMessage = \"No HTTP response\";
+    string chunkResult = \"E\";
+    try {
+        if(chunkResponse.Error != null && chunkResponse.Error.ErrorCode != 0) {
+            chunkStatus = chunkResponse.Error.ErrorCode;
+            chunkMessage = chunkResponse.Error.ErrorMessage;
+        } else if(chunkResponse.Response != null) {
+            chunkStatus = chunkResponse.Response.ResponseCode;
+            chunkMessage = \"HTTP Error: \" + (string)chunkStatus;
+            if(chunkStatus >= 200 && chunkStatus <= 204) {
+                chunkResult = \"S\";
+                chunkMessage = \"SUCCESS\";
+            } else if(chunkStatus == 400) {
+                chunkMessage = \"Bad Request\";
+            }
+        }
+        boolean chunkUpdated = updatePutGmpInfoRecv(wflNm, instanceNm, piCode, chunkResult,
+            (string)chunkStatus, chunkMessage);
+        if(!chunkUpdated || chunkResult == \"E\") recordSplitFailure();
+    } catch(ExceptionDetails e) {
+        recordSplitFailure();
+        logInformation(\"[\" + piCode + \"] \" + e.message);
+    }
+    if(chunkResult == \"E\" && chunkStatus == 400 && chunkResponse.Response != null) {
+        try {
+            logHTTP400Response(wflNm, instanceNm, chunkResponse);
+        } catch(ExceptionDetails e) {
+            debug(\"[\" + piCode + \"] \" + e.message);
+        }
+    }
+    setSplitWaiting(false);
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

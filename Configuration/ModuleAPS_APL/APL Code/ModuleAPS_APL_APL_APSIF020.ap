@@ -1,0 +1,899 @@
+{
+  "Key": "DR1770860365534",
+  "Name": "APL_APSIF020",
+  "Type": "APL Code",
+  "Version": 15,
+  "Folder": "ModuleAPS_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleAPS_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+
+
+// 배치처리 전역변수
+string g_IF020_HeadListAggFirstPoid = \"\";
+string g_IF020_HeadListAggLastPoid = \"\";
+string g_IF020_DetlListAggFirstPoid = \"\";
+string g_IF020_DetlListAggLastPoid = \"\";
+int g_IF020_ListAggCount = 0;
+int g_IF020_HeadListAggTotalProcessed = 0;
+int g_IF020_DetlListAggTotalProcessed = 0;
+final int g_IF020_ListAggSize = 20000;
+
+
+//string piCode = \"APS-IF0020\";
+
+
+void increaseIF020ListAggCount() {
+    g_IF020_ListAggCount++;
+}
+
+// 배치 상태 초기화
+void initIF020ListAggState() {
+    g_IF020_HeadListAggFirstPoid = \"\";
+    g_IF020_HeadListAggLastPoid = \"\";
+    g_IF020_ListAggCount = 0;
+    g_IF020_HeadListAggTotalProcessed = 0;
+    g_IF020_DetlListAggTotalProcessed = 0;
+    debug(\"[initIF020ListAggState()] 배치 상태 초기화 (ListAggSize: \" + g_IF020_ListAggSize + \")\");
+}
+
+// 배치정보 로그
+void logIF020ListAggInfo() {
+    debug(\"[IF020 배치 정보]\");
+    debug(\"  - ListAgg #: \" + g_IF020_ListAggCount);
+    debug(\"  - First Header Poid: \" + g_IF020_HeadListAggFirstPoid);
+    debug(\"  - Last Header Poid: \" + g_IF020_HeadListAggLastPoid);
+    debug(\"  - Total: \" + g_IF020_HeadListAggTotalProcessed + \"건\");
+    debug(\"  - First Detail Poid: \" + g_IF020_DetlListAggFirstPoid);
+    debug(\"  - Last Detail Poid: \" + g_IF020_DetlListAggLastPoid);
+    debug(\"  - Total: \" + g_IF020_DetlListAggTotalProcessed + \"건\");
+}
+
+// APSIF02001 APS연속생산PO개념에 대한 요청 Body 생성
+bytearray setReqBodyAPS_IF020_ListAgg(string wflNm, string instanceNm, string piCode, string dbname, string location) {    
+    string methodNm = \"setReqBodyAPS_IF020_ListAgg\";
+    string instName = \"PlanDeepSrvListAgg\";
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] ListAgg #\" + (g_IF020_ListAggCount + 1) + \" start\");
+    debug(\"[last Header Poid] \" + g_IF020_HeadListAggLastPoid);
+    debug(\"[last Detail Poid] \" + g_IF020_DetlListAggLastPoid);
+    debug(\"========================================\");
+    
+    bytearray ba;
+    string resultBody, database, errMsg = null, jsonString = null;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200, reqCnt;
+    table tab;
+    
+    // I/F Log 관련 값 셋팅
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 요청 UDR 관련 Type 정의
+    ReqPlanDeepSrv reqUDR = udrCreate(ReqPlanDeepSrv);
+    list<PlanHeadSetItem> headLst = listCreate(PlanHeadSetItem);
+    list<PlanDetailSetItem> dtlLst = listCreate(PlanDetailSetItem);
+    list<PegInfoSetItem> pegLst = listCreate(PegInfoSetItem);
+    list<PrtInfoSetItem> prtLst = listCreate(PrtInfoSetItem);
+    list<DemInfoSetItem> demLst = listCreate(DemInfoSetItem);
+    
+    int headerCnt = 0, detailCnt = 0;
+    string firstHeadPoid, lastHeadPoid, firstDetlPoid, lastDetlPoid;
+    try {
+        // DB조회
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+        debug(\"[파라미터] dbname: \" + dbname + \", location: \" + location);
+        
+        if(database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            // ========== 1. Header SELECT (배치 단위) ==========
+            debug(\"========== 데이터 수집 시작 ==========\");
+            tab = sqlPrepSelect(
+                SQL_APSIF_PlanHead_SEL_ListAgg,
+                \"R\", \"P\", 
+                g_IF020_HeadListAggLastPoid,
+                g_IF020_ListAggSize,
+                database
+            );
+            
+            if(tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : PlanHead 테이블 내 \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다\";
+                debug(errMsg);
+            } else {
+                headerCnt = tableRowCount(tab);
+                debug(\"[Header 조회] \" + headerCnt + \"건 (pistat='R')\");
+                
+                // ========== 완료 체크 ==========
+                if(headerCnt > 0) {
+                    // ========== poid 범위 추출 ==========
+                    firstHeadPoid = (string)tableGet(tab, 0, \"Poid\");
+                    lastHeadPoid = (string)tableGet(tab, headerCnt - 1, \"Poid\");
+                    debug(\"[poid 범위] \" + firstHeadPoid + \" ~ \" + lastHeadPoid);
+                    
+                    // 전역변수에 저장 (updatePlanDeepSrvStatus_ListAggch에서 사용)
+                    g_IF020_HeadListAggFirstPoid = firstHeadPoid;
+                    g_IF020_HeadListAggLastPoid = lastHeadPoid;
+                    
+                    debug(\"[\" + methodNm + \"] First Header PO : \" + firstHeadPoid);
+                    debug(\"[\" + methodNm + \"] Last Header PO : \" + lastHeadPoid);
+                    
+                    // ========== Header 데이터 -> headLst ==========
+                    ifData.reqCnt = headerCnt;
+                    debug(\"[\" + methodNm + \"] DB 조회결과 PlanHeadSetItem : \" + ifData.reqCnt + \" 조회 됨.\");
+                    
+                    for(int i = 0; i < headerCnt; i++) {
+                        PlanHeadSetItem itemH = udrCreate(PlanHeadSetItem);
+                        itemH.Poid  = (string)tableGet(tab, i, \"Poid\");
+                        itemH.Podt  = (string)tableGet(tab, i, \"podt\");
+                        itemH.Poseq = (string)tableGet(tab, i, \"Poseq\");
+                        itemH.Ptype = (string)tableGet(tab, i, \"Ptype\");
+                        itemH.Werks = (string)tableGet(tab, i, \"Werks\");
+                        itemH.Lgort = (string)tableGet(tab, i, \"Lgort\");
+                        itemH.Auart = (string)tableGet(tab, i, \"Auart\");
+                        itemH.Matnr = (string)tableGet(tab, i, \"Matnr\");
+                        itemH.Psttr = (string)tableGet(tab, i, \"Psttr\");
+                        itemH.Pedtr = (string)tableGet(tab, i, \"Pedtr\");
+                        itemH.Gsuzs = (string)tableGet(tab, i, \"Gsuzs\");
+                        itemH.Gluzs = (string)tableGet(tab, i, \"Gluzs\");
+                        itemH.Menge = (string)tableGet(tab, i, \"Menge\");
+                        itemH.Meins = (string)tableGet(tab, i, \"Meins\");
+                        itemH.Arbpl = (string)tableGet(tab, i, \"Arbpl\");
+                        itemH.Stlal = (string)tableGet(tab, i, \"Stlal\");
+                        itemH.Xmnga = (string)tableGet(tab, i, \"Xmnga\");
+                        itemH.Zext01 = (string)tableGet(tab, i, \"Ext01\");
+                        itemH.Zext02 = (string)tableGet(tab, i, \"Ext02\");
+                        itemH.Zext03 = (string)tableGet(tab, i, \"Ext03\");
+                        
+                        listAdd(headLst, itemH);
+                    }
+                    debug(\"[\" + methodNm + \"] headLst 건수 : \" + listSize(headLst) + \"건\");
+                }
+            }
+            
+            // ========== 2. Detail SELECT (R 상태) ==========
+            table tabPre = sqlPrepSelect(
+                SQL_APSIF_PlanDtl_SEL_PreFetch,
+                \"R\", \"P\",       
+                g_IF020_DetlListAggLastPoid,
+                g_IF020_ListAggSize,
+                database
+            );
+            
+            if(tabPre == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : PlanDtl 테이블 내 \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다\";
+                debug(debugMsg);
+            } else {
+                detailCnt = tableRowCount(tabPre);
+                
+                // ========== 완료 체크 ==========
+                firstDetlPoid = (string)tableGet(tabPre, 0, \"FirstPoid\");
+
+                if(firstDetlPoid == null) {
+                    detailCnt = 0;
+                } else {
+                    // ========== poid 범위 추출 ==========
+//                firstDetlPoid = (string)tableGet(tabPre, 0, \"Poid\");
+//                lastDetlPoid = (string)tableGet(tabPre, detailCnt - 1, \"Poid\");
+                    lastDetlPoid = (string)tableGet(tabPre, 0, \"LastPoid\");
+                    debug(\"[poid 범위] \" + firstDetlPoid + \" ~ \" + lastDetlPoid);
+                    
+                    // 전역변수에 저장 (updatePlanDeepSrvStatus_ListAggch에서 사용)
+                    g_IF020_DetlListAggFirstPoid = firstDetlPoid;
+                    g_IF020_DetlListAggLastPoid = lastDetlPoid;
+                    
+                    table tabD = sqlPrepSelect(
+                        SQL_APSIF_PlanDtl_SEL_ListAgg,
+                        \"R\", \"P\",       
+                        g_IF020_DetlListAggFirstPoid,
+                        g_IF020_DetlListAggLastPoid,
+                        database
+                    );
+
+                    detailCnt = tableRowCount(tabD);
+                    debug(\"[Detail 조회] \" + detailCnt + \"건 (pistat='R')\");
+
+                    debug(\"[\" + methodNm + \"] First PO : \" + firstDetlPoid);
+                    debug(\"[\" + methodNm + \"] Last PO : \" + lastDetlPoid);
+
+                    debug(\"[Detail 조회] \" + tableRowCount(tabD) + \"건 (pistat='R')\");
+                    for(int j = 0; j < tableRowCount(tabD); j++) {
+                        PlanDetailSetItem itemD = udrCreate(PlanDetailSetItem);
+                        itemD.Poid  = (string)tableGet(tabD, j, \"Poid\");
+                        itemD.Apsid = (string)tableGet(tabD, j, \"Apsid\");
+                        itemD.Plndt = (string)tableGet(tabD, j, \"Plndt\");
+                        itemD.Pseqe = (string)tableGet(tabD, j, \"Pseqe\");
+                        itemD.Matnr = (string)tableGet(tabD, j, \"Matnr\");
+                        itemD.Mcs   = (string)tableGet(tabD, j, \"Mcs\");
+                        itemD.Color = (string)tableGet(tabD, j, \"Color\");
+                        itemD.Psttr = (string)tableGet(tabD, j, \"Psttr\");
+                        itemD.Pedtr = (string)tableGet(tabD, j, \"Pedtr\");
+                        itemD.Zdseq = (string)tableGet(tabD, j, \"Zdseq\");
+                        itemD.Menge = (string)tableGet(tabD, j, \"Menge\");
+                        itemD.Meins = (string)tableGet(tabD, j, \"Meins\");
+                        itemD.Arbpl = (string)tableGet(tabD, j, \"Arbpl\");
+                        itemD.Line  = (string)tableGet(tabD, j, \"Line\");
+                        itemD.Zch04 = (string)tableGet(tabD, j, \"Zch04\");
+                        itemD.Zmold = (string)tableGet(tabD, j, \"Zmold\");
+                        itemD.Bstmi = (string)tableGet(tabD, j, \"Bstmi\");
+                        
+                        listAdd(dtlLst, itemD);
+                    }
+                    debug(\"[\" + methodNm + \"] dtlLst 건수 : \" + listSize(dtlLst) + \"건\");
+                    
+                    // ========== 3. PegInfo SELECT (R 상태) ==========
+                    table tabP = sqlPrepSelect(
+                        SQL_APSIF_PegInfo_SEL_ListAgg,
+                        \"R\", \"P\",       
+                        firstDetlPoid,
+                        lastDetlPoid,
+                        database
+                    );
+                    
+                    if(tabP != null) {
+                        debug(\"[Peg 조회] \" + tableRowCount(tabP) + \"건 (pistat='R')\");
+                        for(int k = 0; k < tableRowCount(tabP); k++) {
+                            PegInfoSetItem item = udrCreate(PegInfoSetItem);
+                            item.Poid  = (string)tableGet(tabP, k, \"Poid\");
+                            item.Apsid = (string)tableGet(tabP, k, \"Apsid\");
+                            item.Plndt = (string)tableGet(tabP, k, \"Plndt\");
+                            item.Pseqe = (string)tableGet(tabP, k, \"Pseqe\");
+                            item.Zdpeg = (string)tableGet(tabP, k, \"Zdpeg_group\");
+                            item.Znmenge = (string)tableGet(tabP, k, \"Menge_group\");
+                            item.Meins = (string)tableGet(tabP, k, \"Meins\");
+                            item.Znwerks = (string)tableGet(tabP, k, \"Peg_default_werks_group\");
+                            item.Znarbpl = (string)tableGet(tabP, k, \"Peg_default_arbpl_group\");
+                            item.Zvendor_yn = (string)tableGet(tabP, k, \"Vendor_yn\");
+                            
+                            listAdd(pegLst, item);
+                        }
+                        debug(\"[\" + methodNm + \"] pegLst 건수 : \" + listSize(pegLst) + \"건\");
+                    } else {
+                        debug(\"[Peg 조회] 데이터 없음\");
+                    }
+                    
+                    // ========== 4. PrtInfo SELECT (R 상태) ==========
+                    table tabI = sqlPrepSelect(
+                        SQL_APSIF_PrtInfo_SEL_ListAgg,
+                        \"R\", \"P\",      
+                        firstDetlPoid,
+                        lastDetlPoid,
+                        database
+                    );
+                    
+                    if(tabI != null) {
+                        debug(\"[Prt 조회] \" + tableRowCount(tabI) + \"건 (pistat='R')\");
+                        for(int k = 0; k < tableRowCount(tabI); k++) {
+                            PrtInfoSetItem item = udrCreate(PrtInfoSetItem);
+                            item.Poid  = (string)tableGet(tabI, k, \"Poid\");
+                            item.Apsid = (string)tableGet(tabI, k, \"Apsid\");
+                            item.Plndt = (string)tableGet(tabI, k, \"Plndt\");
+                            item.Pseqe = (string)tableGet(tabI, k, \"Pseqe\");
+                            item.Usr00 = (string)tableGet(tabI, k, \"Usr00\");
+                            item.Psnfh = (string)tableGet(tabI, k, \"Psnfh\");
+                            item.Patnr = (string)tableGet(tabI, k, \"Patnr\");
+                            item.Equnr = (string)tableGet(tabI, k, \"Equnr\");
+                            item.Ctime = (string)tableGet(tabI, k, \"Ctime\");
+                            item.Pim   = (string)tableGet(tabI, k, \"Pim\");
+                            item.Meins = (string)tableGet(tabI, k, \"Meins\");
+                            
+                            listAdd(prtLst, item);
+                        }
+                        debug(\"[\" + methodNm + \"] prtLst 건수 : \" + listSize(prtLst) + \"건\");
+                    } else {
+                        debug(\"[Prt 조회] 데이터 없음\");
+                    }
+                    
+                    // ========== 5. DemInfo SELECT (R 상태) ==========
+                    table tabDem = sqlPrepSelect(
+                        SQL_APSIF_DemInfo_SEL_ListAgg,
+                        \"R\", \"P\",       
+                        firstDetlPoid,
+                        lastDetlPoid,
+                        database
+                    );
+                    
+                    if(tabDem != null) {
+                        debug(\"[Dem 조회] \" + tableRowCount(tabDem) + \"건 (pistat='R')\");
+                        for(int k = 0; k < tableRowCount(tabDem); k++) {
+                            DemInfoSetItem item = udrCreate(DemInfoSetItem);
+                            item.Poid    = (string)tableGet(tabDem, k, \"Poid\");
+                            item.Apsid   = (string)tableGet(tabDem, k, \"Apsid\");
+                            item.Plndt   = (string)tableGet(tabDem, k, \"Plndt\");
+                            item.Pseqe   = (string)tableGet(tabDem, k, \"Pseqe\");
+                            item.Ebeln   = (string)tableGet(tabDem, k, \"Ebeln\");
+                            item.Ebelp   = (string)tableGet(tabDem, k, \"Ebelp\");
+                            item.Auart   = (string)tableGet(tabDem, k, \"Auart\");
+                            item.Augru   = (string)tableGet(tabDem, k, \"Augru\");
+                            item.Ogac    = (string)tableGet(tabDem, k, \"Ogac\");
+                            item.Gac     = (string)tableGet(tabDem, k, \"Gac\");
+                            item.Style   = (string)tableGet(tabDem, k, \"Style\");
+                            item.ZsizeT  = (string)tableGet(tabDem, k, \"Zsize_T\");
+                            item.Fwerk   = (string)tableGet(tabDem, k, \"Fwerk\");
+                            item.Fline   = (string)tableGet(tabDem, k, \"Fline\");
+                            item.Fdate   = (string)tableGet(tabDem, k, \"Fdate\");
+                            item.Full_yn = (string)tableGet(tabDem, k, \"Full_Yn\");
+                            item.Farbpl = (string)tableGet(tabDem, k, \"farbpl\");
+                            
+                            listAdd(demLst, item);
+                        }
+                        debug(\"[\" + methodNm + \"] demLst 건수 : \" + listSize(demLst) + \"건\");
+                    } else {
+                        debug(\"[Dem 조회] 데이터 없음\");
+                    }
+                }
+                
+                debug(\"[Detail 조회] \" + detailCnt + \"건 (pistat='R')\");
+            }
+        }
+    
+        debug(\"========== 데이터 수집 완료 ==========\");
+
+        if(headerCnt == 0 && detailCnt == 0) {
+            debug(\"[완료] 처리 대상 없음\");
+            debug(\"[최종 통계] 총 배치: \" + g_IF020_ListAggCount + 
+                  \" | 총 Header 처리: \" + g_IF020_HeadListAggTotalProcessed + \"건\" +
+                  \" | 총 Detail 처리: \" + g_IF020_DetlListAggTotalProcessed + \"건\");
+            return null;
+        }
+
+
+        debug(\"========== PISTAT UPDATE(R -> P) 시작 ==========\");
+
+        if(headerCnt > 0) {
+            // ========== 6. Header UPDATE (R → P) ==========
+            int headCnt = sqlPrepUpdate(
+                SQL_APSIF_PlanHead_UP_ListAgg,
+                ifData.piCode,  // picode
+                \"P\",            // new pistat
+                \"R\", \"P\",       // old pistat
+                firstHeadPoid,      // poid >=
+                lastHeadPoid,       // poid <=
+                database
+            );
+            debug(\"[Header UPDATE] R → P: \" + headCnt + \"건\");
+            
+            if(headCnt != headerCnt) {
+                debug(\"[경고] Header 조회/업데이트 건수 불일치: \" + 
+                      headerCnt + \" vs \" + headCnt);
+            }
+
+            // ========== 누적 통계 업데이트 ==========
+            g_IF020_HeadListAggTotalProcessed = g_IF020_HeadListAggTotalProcessed + headerCnt;
+        }
+        
+        if(detailCnt > 0) {
+            // ========== 7. Detail UPDATE (R → P) ==========
+            int dtlCnt = sqlPrepUpdate(
+                SQL_APSIF_PlanDtl_UP_ListAgg,
+                ifData.piCode,  // picode
+                \"P\",            // new pistat
+                \"R\", \"P\",       // old pistat
+                firstDetlPoid,      // poid >=
+                lastDetlPoid,       // poid <=
+                database
+            );
+            debug(\"[Detail UPDATE] R → P: \" + dtlCnt + \"건\");
+
+            // ========== 누적 통계 업데이트 ==========
+            g_IF020_DetlListAggTotalProcessed = g_IF020_DetlListAggTotalProcessed + detailCnt;
+        }
+
+        debug(\"========== PISTAT UPDATE(R -> P) 종료 ==========\");
+
+        // ========== 최종 응답 데이터 ==========
+        reqUDR.PlanHeadSet = headLst;
+        reqUDR.PlanDetailSet = dtlLst;
+        reqUDR.PegInfoSet = pegLst;
+        reqUDR.PrtInfoSet = prtLst;
+        reqUDR.DemInfoSet = demLst;
+
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+        
+        if(g_IF020_HeadListAggFirstPoid != null && g_IF020_HeadListAggLastPoid != null) {
+            debug(\"예외 발생 - Heaer poid 범위: \" + g_IF020_HeadListAggFirstPoid + \" ~ \" + g_IF020_HeadListAggLastPoid);
+        } else if(g_IF020_DetlListAggFirstPoid != null && g_IF020_DetlListAggLastPoid != null) {
+            debug(\"예외 발생 - Detail poid 범위: \" + g_IF020_DetlListAggFirstPoid + \" ~ \" + g_IF020_DetlListAggLastPoid);
+        }
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.instance = instName;
+        ifData.resultMsg = errMsg;
+        jsonString = null;
+    } else {
+        ifData.resultMsg = \"SUCCESS | 총 Header 처리: \" + printIntPrettyFormat(g_IF020_HeadListAggTotalProcessed) 
+                         + \" 건, 총 Detail 처리: \" + printIntPrettyFormat(g_IF020_DetlListAggTotalProcessed) + \" 건\";
+
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    strToBA(ba, jsonString);
+    debug(\"[\" + methodNm + \"] 요청 Body 크기 ==> \" + baSize(ba) + \" bytes\");
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] ListAgg #\" + (g_IF020_ListAggCount + 1) + \" 완료\");
+    debug(\"========================================\");
+    
+    return ba;
+}
+
+
+
+
+//string piCode = \"APS-IF0020\";
+
+void processAPSIF020(string wflNm, string instanceNm, string piCode, bytearray baBody) {
+    
+    string strBody = baToStr(baBody, \"UTF-8\");
+    string piDate, piTime;
+    string piStat = \"S\";
+    string dbProfile = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);    
+    string methodNm = \"processAPSIF020\";
+    string errMsg = null;
+    
+    debug(\"[\" + methodNm + \"] START | instanceNm: \" + instanceNm);
+
+    // I/F Log 관련 값 셋팅
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\");
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+    
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg  = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    int totalRows = 0;
+    int successCount = 0;
+    int errorCount = 0;
+    
+    int headerSuccessCnt = 0, detailSuccessCnt = 0, pegSuccessCnt = 0;
+    int prtSuccessCnt = 0, demSuccessCnt = 0;
+
+
+    try {
+        // ============ ReqPlanDeepSrv 파싱 ============
+        ReqPlanDeepSrv reqUDR = udrCreate(ReqPlanDeepSrv);
+        jsonDecodeUdr(strBody, reqUDR, false);
+        
+        if (reqUDR == null) {
+            errMsg = \"[\" + methodNm + \"] JSON 파싱 실패\";
+            debug(errMsg);
+            piStat = \"E\";
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = \"JSON Parse Error\";
+        } else {
+            debug(\"[\" + methodNm + \"] 데이터 파싱 성공\");
+            
+            // ============ 1. Header INSERT ============
+            list<PlanHeadSetItem> headLst = reqUDR.PlanHeadSet;
+            if(headLst != null && listSize(headLst) > 0) {
+                debug(\"[\" + methodNm + \"] Header 처리 시작: \" + listSize(headLst) + \"건\");
+                
+                for(int i = 0; i < listSize(headLst); i++) {
+                    PlanHeadSetItem itemH = listGet(headLst, i);
+                    
+                    try {
+                        int rows = sqlPrepUpdate(SQL_APSIF_PlanHead_INS,
+                            itemH.Poid, itemH.Podt, itemH.Poseq, itemH.Ptype, itemH.Werks,
+                            itemH.Lgort, itemH.Auart, itemH.Zgubn, itemH.Matnr, itemH.Psttr,
+                            itemH.Pedtr, itemH.Gsuzs, itemH.Gluzs, itemH.Menge, itemH.Meins,
+                            itemH.Arbpl, piCode, \"S\", piDate, piTime, 
+//                            \"Database_Profile.DB_POSTGRE_MES\");
+                            dbProfile);
+                        
+                        if(rows > 0) {
+                            headerSuccessCnt++;
+                        } else {
+                            errorCount++;
+                            debug(\"[\" + methodNm + \"] Header INSERT 실패: Poid=\" + itemH.Poid);
+                        }
+                    } catch(ExceptionDetails e) {
+                        errorCount++;
+                        errMsg = \"[\" + methodNm + \"] Header INSERT 예외: \" + e.message + \" | Poid=\" + itemH.Poid;
+                        debug(errMsg);
+                    }
+                }
+                debug(\"[\" + methodNm + \"] Header 처리 완료: 성공=\" + headerSuccessCnt + \"건\");
+            }
+            
+            // ============ 2. Detail INSERT ============
+            list<PlanDetailSetItem> dtlLst = reqUDR.PlanDetailSet;
+            if(dtlLst != null && listSize(dtlLst) > 0) {
+                debug(\"[\" + methodNm + \"] Detail 처리 시작: \" + listSize(dtlLst) + \"건\");
+                
+                for(int j = 0; j < listSize(dtlLst); j++) {
+                    PlanDetailSetItem itemD = listGet(dtlLst, j);
+                    
+                    try {
+                        int rows = sqlPrepUpdate(SQL_APSIF_PlanDtl_INS,
+                            itemD.Poid, itemD.Apsid, itemD.Plndt, itemD.Pseqe, itemD.Matnr,
+                            itemD.Mcs, itemD.Color, itemD.Psttr, itemD.Pedtr, itemD.Zdseq,
+                            itemD.Menge, itemD.Meins, itemD.Arbpl, itemD.Line, itemD.Zch04,
+                            itemD.Zmold, piCode, \"S\", piDate, piTime, 
+//                            \"Database_Profile.DB_POSTGRE_MES\");
+                            dbProfile);
+                        
+                        if(rows > 0) {
+                            detailSuccessCnt++;
+                        } else {
+                            errorCount++;
+                            debug(\"[\" + methodNm + \"] Detail INSERT 실패: Poid=\" + itemD.Poid + \", Apsid=\" + itemD.Apsid);
+                        }
+                    } catch(ExceptionDetails e) {
+                        errorCount++;
+                        errMsg = \"[\" + methodNm + \"] Detail INSERT 예외: \" + e.message + \" | Poid=\" + itemD.Poid;
+                        debug(errMsg);
+                    }
+                }
+                debug(\"[\" + methodNm + \"] Detail 처리 완료: 성공=\" + detailSuccessCnt + \"건\");
+            }
+
+/*                        
+            // ============ 3. PegInfo INSERT ============
+            list<PegInfoSetItem> pegLst = reqUDR.PegInfoSet;
+            if(pegLst != null && listSize(pegLst) > 0) {
+                debug(\"[\" + methodNm + \"] PegInfo 처리 시작: \" + listSize(pegLst) + \"건\");
+                
+                for(int k = 0; k < listSize(pegLst); k++) {
+                    PegInfoSetItem itemP = listGet(pegLst, k);
+                    
+                    try {
+                        int rows = sqlPrepUpdate(SQL_APSIF_PegInfo_INS,
+                            itemP.Poid, itemP.Apsid, itemP.Plndt, itemP.Pseqe, itemP.Zdpeg,
+                            itemP.Menge, itemP.Meins, piCode, \"S\", piDate, piTime, 
+//                            \"Database_Profile.DB_POSTGRE_MES\");
+                            dbProfile);
+                        
+                        if(rows > 0) {
+                            pegSuccessCnt++;
+                        } else {
+                            errorCount++;
+                            debug(\"[\" + methodNm + \"] PegInfo INSERT 실패: Poid=\" + itemP.Poid + \", Apsid=\" + itemP.Apsid);
+                        }
+                    } catch(ExceptionDetails e) {
+                        errorCount++;
+                        debug(\"[\" + methodNm + \"] PegInfo INSERT 예외: \" + e.message + \" | Poid=\" + itemP.Poid);
+                    }
+                }
+                debug(\"[\" + methodNm + \"] PegInfo 처리 완료: 성공=\" + pegSuccessCnt + \"건\");
+            }
+            
+            // ============ 4. PrtInfo INSERT ============
+            list<PrtInfoSetItem> prtLst = reqUDR.PrtInfoSet;
+            if(prtLst != null && listSize(prtLst) > 0) {
+                debug(\"[\" + methodNm + \"] PrtInfo 처리 시작: \" + listSize(prtLst) + \"건\");
+                
+                for(int m = 0; m < listSize(prtLst); m++) {
+                    PrtInfoSetItem itemI = listGet(prtLst, m);
+                    
+                    try {
+                        int rows = sqlPrepUpdate(SQL_APSIF_PrtInfo_INS,
+                            itemI.Poid, itemI.Apsid, itemI.Plndt, itemI.Pseqe, itemI.Usr00,
+                            itemI.Psnfh, itemI.Patnr, itemI.Equnr, itemI.Ctime, itemI.Pim,
+                            itemI.Meins,  piCode,, \"S\", piDate, piTime, 
+//                            \"Database_Profile.DB_POSTGRE_MES\");
+                            dbProfile);
+                        
+                        if(rows > 0) {
+                            prtSuccessCnt++;
+                        } else {
+                            errorCount++;
+                            debug(\"[\" + methodNm + \"] PrtInfo INSERT 실패: Poid=\" + itemI.Poid + \", Apsid=\" + itemI.Apsid);
+                        }
+                    } catch(ExceptionDetails e) {
+                        errorCount++;
+                        debug(\"[\" + methodNm + \"] PrtInfo INSERT 예외: \" + e.message + \" | Poid=\" + itemI.Poid);
+                    }
+                }
+                debug(\"[\" + methodNm + \"] PrtInfo 처리 완료: 성공=\" + prtSuccessCnt + \"건\");
+            }
+            
+            // ============ 5. DemInfo INSERT ============
+            list<DemInfoSetItem> demLst = reqUDR.DemInfoSet;
+            if(demLst != null && listSize(demLst) > 0) {
+                debug(\"[\" + methodNm + \"] DemInfo 처리 시작: \" + listSize(demLst) + \"건\");
+                
+                for(int n = 0; n < listSize(demLst); n++) {
+                    DemInfoSetItem itemDem = listGet(demLst, n);
+                    
+                    try {
+                        int rows = sqlPrepUpdate(SQL_APSIF_DemInfo_INS,
+                            itemDem.Poid, itemDem.Apsid, itemDem.Plndt, itemDem.Pseqe, itemDem.Ebeln,
+                            itemDem.Ebelp, itemDem.Auart, itemDem.Augru, itemDem.Ogac, itemDem.Gac,
+                            itemDem.Style, itemDem.ZsizeT, itemDem.Fwerk, itemDem.Fline, itemDem.Fdate,
+                            itemDem.Full_yn, piCode, \"S\", piDate, piTime, 
+//                            \"Database_Profile.DB_POSTGRE_MES\");
+                            dbProfile);
+                        
+                        if(rows > 0) {
+                            demSuccessCnt++;
+                        } else {
+                            errorCount++;
+                            debug(\"[\" + methodNm + \"] DemInfo INSERT 실패: Poid=\" + itemDem.Poid + \", Apsid=\" + itemDem.Apsid);
+                        }
+                    } catch(ExceptionDetails e) {
+                        errorCount++;
+                        debug(\"[\" + methodNm + \"] DemInfo INSERT 예외: \" + e.message + \" | Poid=\" + itemDem.Poid);
+                    }
+                }
+                debug(\"[\" + methodNm + \"] DemInfo 처리 완료: 성공=\" + demSuccessCnt + \"건\");
+            }
+*/
+            
+            // ============ 전체 통계 ============
+            successCount = headerSuccessCnt + detailSuccessCnt + pegSuccessCnt + prtSuccessCnt + demSuccessCnt;
+            totalRows = successCount;
+            
+            debug(\"[\" + methodNm + \"] ========== 최종 통계 ==========\");
+            debug(\"[\" + methodNm + \"] Header: \" + headerSuccessCnt + \"건\");
+            debug(\"[\" + methodNm + \"] Detail: \" + detailSuccessCnt + \"건\");
+            debug(\"[\" + methodNm + \"] PegInfo: \" + pegSuccessCnt + \"건\");
+            debug(\"[\" + methodNm + \"] PrtInfo: \" + prtSuccessCnt + \"건\");
+            debug(\"[\" + methodNm + \"] DemInfo: \" + demSuccessCnt + \"건\");
+            debug(\"[\" + methodNm + \"] 성공 합계: \" + successCount + \"건 | 실패: \" + errorCount + \"건\");
+            
+            if(errorCount > 0) {
+                piStat = \"E\";
+            }
+        }
+        
+    } catch(ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] 전체 예외: \" + e.message;
+        debug(errMsg);
+        errorCount++;
+        piStat = \"E\";
+    }
+
+    // ============ I/F 로그 저장 ============
+    if (piStat == \"E\") {
+        ifData.resultCode = piStat;
+        ifData.errorMsg = errMsg;
+        ifData.instance = instanceNm;
+        ifData.resultMsg = \"Database Error - 성공:\" + printIntPrettyFormat(successCount) + \" 실패:\" + printIntPrettyFormat(errorCount);
+    } else {
+        ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(totalRows) + \" 건 처리 (H:\" + printIntPrettyFormat(headerSuccessCnt) + 
+                          \" D:\" + printIntPrettyFormat(detailSuccessCnt) + \" P:\" + printIntPrettyFormat(pegSuccessCnt) + 
+                          \" Pr:\" + printIntPrettyFormat(prtSuccessCnt) + \" De:\" + printIntPrettyFormat(demSuccessCnt) + \")\";
+    }
+
+    ifData.resData = strBody;
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+    debug(\"[\" + methodNm + \"] END\");
+}
+
+
+
+// ==================== APS-IF0020 응답 처리 및 상태 업데이트 ====================
+void updatePlanDeepSrvStatus_ListAgg(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updatePlanDeepSrvStatus_ListAgg\";
+    string errMsg = null;
+    string instName = \"PlanDeepSrvListAgg\";
+        
+        
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus);
+    debug(\"[파라미터] rtnCode: \" + rtnCode);
+    debug(\"[파라미터] rtnMsg: \" + rtnMsg);
+    debug(\"[배치 정보] Batch #\" + g_IF020_ListAggCount);
+    debug(\"[배치 정보] 현재까지 Header 총 처리: \" + g_IF020_HeadListAggTotalProcessed + \"건\");
+    debug(\"[배치 정보] 현재까지 Detail 총 처리: \" + g_IF020_DetlListAggTotalProcessed + \"건\");
+
+    // 현재 배치의 poid 범위 확인
+    if(g_IF020_HeadListAggFirstPoid == null || g_IF020_HeadListAggLastPoid == null) {
+        debug(\"[경고] header poid 범위가 설정되지 않음 - UPDATE 불가\");
+        debug(\"[경고] first Header Poid: \" + g_IF020_HeadListAggFirstPoid);
+        debug(\"[경고] last Header Poid: \" + g_IF020_HeadListAggLastPoid);
+        return;
+    }
+
+    debug(\"[poid 범위] first Header Poid: \" + g_IF020_HeadListAggFirstPoid);
+    debug(\"[poid 범위] last Header Poid: \" + g_IF020_HeadListAggLastPoid);
+
+    if(g_IF020_DetlListAggFirstPoid == null || g_IF020_DetlListAggLastPoid == null) {
+        debug(\"[경고] detail poid 범위가 설정되지 않음 - UPDATE 불가\");
+        debug(\"[경고] first Detail Poid: \" + g_IF020_DetlListAggFirstPoid);
+        debug(\"[경고] last Detail Poid: \" + g_IF020_DetlListAggLastPoid);
+        return;
+    }
+    
+    debug(\"[poid 범위] first Detail Poid: \" + g_IF020_DetlListAggFirstPoid);
+    debug(\"[poid 범위] last Detail Poid: \" + g_IF020_DetlListAggLastPoid);
+
+    // finalStatus에 따라 PISTAT 값 결정
+    string newPiStat = \"\";
+    if(finalStatus == \"S\") {
+        newPiStat = \"S\";  // 성공
+        debug(\"[처리 방침] SAP 전송 성공 → PISTAT='P'→'S' 업데이트\");
+    } else if(finalStatus == \"E\") {
+        newPiStat = \"R\";  // 실패 (재전송 대상)
+        errMsg = \"[\" + methodNm + \"] 처리 방침: SAP 전송 실패 → PISTAT='R'로 복원 (재전송 대상)\";
+        debug(errMsg);
+    } else {
+        debug(\"[경고] 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        newPiStat = \"R\";
+    }
+    
+    // ⭐ PIDATE, PITIME 생성
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    debug(\"[시간 정보] piDate: \" + piDate + \", piTime: \" + piTime);
+    
+    // DB정보
+//    string database = getDbInfo(CONST_APS, CONST_CSG);
+    string database = getDbProfile(CONST_APS, CONST_CSG, piCode);
+    debug(\"[DB 정보] database: \" + database);
+    
+    // ==================== Header UPDATE ====================
+    debug(\"----------------------------------------\");
+    debug(\"[Header UPDATE] 시작\");
+    debug(\"[UPDATE 조건] picode='\" + piCode + \"', pistat='P'\");
+    debug(\"[UPDATE 조건] poid >= '\" + g_IF020_HeadListAggFirstPoid + \"'\");
+    debug(\"[UPDATE 조건] poid <= '\" + g_IF020_HeadListAggLastPoid + \"'\");
+    debug(\"[UPDATE 값] pistat='\" + newPiStat + \"', pidate='\" + piDate + \"', pitime='\" + piTime + \"'\");
+    
+    int headerRows = sqlPrepUpdate(
+        SQL_APSIF_PlanHead_UP_ListAgg_Res,
+        piCode,          
+        newPiStat,         
+        \"P\",               
+        g_IF020_HeadListAggFirstPoid,   
+        g_IF020_HeadListAggLastPoid,   
+        database
+    );
+    
+    if(headerRows < 0) {
+        debug(\"[Header UPDATE] 실패\");
+        debug(\"[오류] sqlPrepUpdate 반환값: \" + headerRows);
+    } else {
+        debug(\"[Header UPDATE] 완료: \" + headerRows + \"건 업데이트\");
+    }
+    
+    // ==================== Detail UPDATE ====================
+    debug(\"----------------------------------------\");
+    debug(\"[Detail UPDATE] 시작\");
+    debug(\"[UPDATE 조건] picode='\" + piCode + \"', pistat='P'\");
+    debug(\"[UPDATE 조건] poid >= '\" + g_IF020_DetlListAggFirstPoid + \"'\");
+    debug(\"[UPDATE 조건] poid <= '\" + g_IF020_DetlListAggLastPoid + \"'\");
+    debug(\"[UPDATE 값] pistat='\" + newPiStat + \"', pidate='\" + piDate + \"', pitime='\" + piTime + \"'\");
+    
+    int detailRows = sqlPrepUpdate(
+        SQL_APSIF_PlanDtl_UP_ListAgg_Res,
+        piCode,          
+        newPiStat,         
+        \"P\",               
+        g_IF020_DetlListAggFirstPoid,   
+        g_IF020_DetlListAggLastPoid,
+        database
+    );
+    
+    if(detailRows < 0) {
+        debug(\"[Detail UPDATE] 실패\");
+        debug(\"[오류] sqlPrepUpdate 반환값: \" + detailRows);
+    } else {
+        debug(\"[Detail UPDATE] 완료: \" + detailRows + \"건 업데이트\");
+    }
+    
+    // ==================== 최종 통계 ====================
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"[배치 정보]\");
+    debug(\"  Batch 번호: #\" + g_IF020_ListAggCount);
+    debug(\"  header poid 범위: \" + g_IF020_HeadListAggFirstPoid + \" ~ \" + g_IF020_HeadListAggLastPoid);
+    debug(\"  detail poid 범위: \" + g_IF020_DetlListAggFirstPoid + \" ~ \" + g_IF020_DetlListAggLastPoid);
+    debug(\"----------------------------------------\");
+    debug(\"[업데이트 결과]\");
+    debug(\"  PISTAT: 'P' → '\" + newPiStat + \"'\");
+    debug(\"  Header: \" + headerRows + \"건\");
+    debug(\"  Detail: \" + detailRows + \"건\");
+    debug(\"  합계: \" + (headerRows + detailRows) + \"건\");
+    debug(\"----------------------------------------\");
+    debug(\"[전체 진행 상황]\");
+    debug(\"  누적 배치: \" + g_IF020_ListAggCount + \"개\");
+    debug(\"  누적 Header 처리: \" + g_IF020_HeadListAggTotalProcessed + \"건 (Header 기준)\");
+    debug(\"  누적 Detail 처리: \" + g_IF020_DetlListAggTotalProcessed + \"건 (Header 기준)\");
+    debug(\"----------------------------------------\");
+    debug(\"[SAP 응답]\");
+    debug(\"  finalStatus: \" + finalStatus);
+    debug(\"  rtnCode: \" + rtnCode);
+    debug(\"  rtnMsg: \" + rtnMsg);
+    debug(\"========================================\");
+
+    // ⭐ I/F 로그 저장
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = piDate + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(piDate, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 결과 코드 및 메시지 설정
+    if(headerRows < 0 || detailRows < 0) {
+        ifData.resultCode = \"E\";
+        ifData.errorMsg = errMsg;
+        ifData.resultMsg = \"Batch #\" + printIntPrettyFormat(g_IF020_ListAggCount) + \" 상태 업데이트 실패 - Header:\" + printIntPrettyFormat(headerRows) + \" Detail:\" + printIntPrettyFormat(detailRows);
+    } else {
+        if(finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.resultMsg = \"SUCCESS : Batch #\" + printIntPrettyFormat(g_IF020_ListAggCount) + \" 성공 - Header:\" + printIntPrettyFormat(headerRows) + \" Detail:\" + printIntPrettyFormat(detailRows) + \"건 (P→S)\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.errorMsg = errMsg;
+            ifData.resultMsg = \"Batch #\" + printIntPrettyFormat(g_IF020_ListAggCount) + \" SAP 전송 실패 - Header:\" + printIntPrettyFormat(headerRows) + \" Detail:\" + printIntPrettyFormat(detailRows) + \"건 (P→R)\";
+        }
+    }
+
+    ifData.instance = instName;        
+//     ifData.resCnt = successCnt;
+    ifData.resData = \"finalStatus=\" + finalStatus + \", piStat=\" + newPiStat + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] I/F 로그 saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    debug(\"[\" + methodNm + \"] 종료\");
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

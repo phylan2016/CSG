@@ -1,0 +1,349 @@
+{
+  "Key": "DR1757902945029",
+  "Name": "APL_SetHTTP",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.http;
+import ultra.RESTClient;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+
+// 기능: 헤더 맵과 HTTP 200 상태가 준비된 응답 UDR을 만든다.
+Response setCreateResponse() {
+    Response res = udrCreate(Response);
+    res.headers = mapCreate(string, list<string>);
+    res.statusCode = 200;
+    
+    return res;
+}
+
+// SAP Basic Authentication(기본인증)을 사용하기 위해 ID/Password를 Base64로 인코딩하여
+// Request Header의 Authentication 값 셋팅 위함.
+// 기능: ID와 비밀번호를 UTF-8 Base64로 인코딩해 Basic 인증 헤더 값을 만든다.
+string authEncoding(string id, string pwd) {
+    string authorization, prefix = \"Basic\";
+    string credentials = id + \":\" + pwd;
+    bytearray baCredentials;
+    
+    strToBA(baCredentials, credentials, \"UTF-8\");
+    authorization = prefix + \" \" + base64Encoder (baCredentials);
+    
+    return authorization;
+}
+
+// 기능: 토큰 문자열을 UTF-8 Base64로 인코딩해 Bearer 헤더 값을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_SetHTTP의 authEncoding()
+string bearerEncoding(string bearer) { 
+    string prefix = \"Bearer\";
+    string authBearer;
+    bytearray baBearer;
+    
+    strToBA(baBearer, bearer, \"UTF-8\");
+    authBearer = prefix + \" \" + base64Encoder (baBearer);
+    
+    return authBearer;
+}
+
+
+map<string, string> setHeaderHEAD(string clientID, string id, string pwd, string host) {
+    map<string,string> header = mapCreate(string,string);
+    
+    mapSet(header,CONST_CSRF_TOKEN,CONST_FETCH );
+    mapSet(header,CONST_SAP_CLIENT, clientID );
+    mapSet(header,CONST_AUTHORIZATION, authEncoding(id, pwd) );
+    mapSet(header, CONST_HOST, host);
+    
+    return header;
+}
+
+map<string, string> setHeaderGET(string clientID, string id, string pwd, string host) {
+    map<string,string> header = mapCreate(string,string);
+    
+    mapSet(header,CONST_SAP_CLIENT, clientID );
+    mapSet(header,CONST_AUTHORIZATION, authEncoding(id, pwd) );
+    mapSet(header, CONST_HOST, host);
+    mapSet(header,CONST_ACCEPT, \"application/json\" );
+    
+    return header;
+}
+
+map<string, string> setHeaderPOST(string clientID, string id, string pwd, string host, string token, string cookie) {
+    map<string,string> header = mapCreate(string,string);
+    
+    mapSet(header,CONST_SAP_CLIENT, clientID );
+    mapSet(header,CONST_AUTHORIZATION, authEncoding(id, pwd) );
+    mapSet(header,CONST_CSRF_TOKEN, token );
+    mapSet(header, CONST_HOST, host);
+    mapSet(header,CONST_CONTENT_TYPE,\"application/json\" );
+    mapSet(header,CONST_ACCEPT,\"application/json\" );
+    mapSet(header, CONST_COOKIE, cookie);
+    
+    return header;
+}
+
+
+// 기능: 필터 값의 공백과 작은따옴표를 URL 인코딩 문자열로 바꾼다.
+synchronized string chgFilterUrlEncoding(string args) {
+    string chgFilter;
+    // 공백(' ') ==> '%20'
+    // 작은따옴표 ('') ==> %27
+    chgFilter = strREReplaceAll(strREReplaceAll(args, \" \", \"%20\"), \"'\", \"%27\");
+    
+    return chgFilter;    
+}
+
+
+
+// Token 요청 함수
+// 기능: URI를 확인한 뒤 SAP CSRF 토큰 요청용 HEAD UDR을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_SetHTTP의 authEncoding()
+RESTCycleUDR getCSRFToken(string wflNm, string instanceNm, string host, string reqUri, string sap_client, string userID, string userPWD) {
+    if(reqUri == null || strTrim(reqUri) == \"\") {
+        debug(\"[getToken] Error: reqUri is null or empty\");
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Error: reqUri is null or empty\");
+        
+        return null;
+    }
+    
+    RESTCycleUDR rcUDR = udrCreate(RESTCycleUDR);
+    RESTRequest req = udrCreate(RESTRequest);
+    
+    map<string,string> header = mapCreate(string,string);
+/*
+    mapSet(header, \"x-csrf-token\", \"Fetch\");
+    mapSet(header, CONST_SAP_CLIENT, sap_client);
+    mapSet(header, CONST_AUTHORIZATION, authEncoding(userID, userPWD));
+    mapSet(header, CONST_HOST, host);
+*/
+    header = setHeaderHEAD(sap_client, userID, userPWD, host);
+    req.Header = header;
+    req.Method = CONST_HEAD;
+    req.ResourceURI = reqUri;
+    rcUDR.Request = req;
+    
+    debug(\"[Token 요청 UDR] ==> \" + rcUDR);
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] send request...\");
+
+    return rcUDR;
+}
+
+
+
+// Redirect 요청 함수
+// 기능: 리다이렉트된 URI로 다시 보낼 요청에 쿠키와 헤더를 채운다.
+RESTCycleUDR sendCSRFRedirect(string wflNm, string instanceNm, string resLocation, string host, string httpUrl, string uri, RESTRequest req, list<string> cookieLst) {
+    RESTCycleUDR rcUDR = udrCreate(RESTCycleUDR);
+    
+    if(req.Method != CONST_HEAD) {
+        string cookies = listGet(cookieLst, 1) + \"; \" + listGet(cookieLst, 0);
+        mapSet(req.Header, \"Cookie\", cookies);
+    }
+
+    mapSet(req.Header, CONST_CONTENT_TYPE, CONST_APPLICATION_JSON + \"; charset=UTF-8\");
+    mapSet(req.Header, CONST_ACCEPT, CONST_APPLICATION_JSON);
+    mapSet(req.Header, CONST_HOST, host);
+    mapSet(req.Header, \"Referer\", httpUrl + uri);
+
+    // Redirection(3xx, 307)에 의해 Routing된 URL로 재전송
+    req.ResourceURI = uri;
+    debug(\"req.ResourceURI ===> \" + req.ResourceURI);
+    rcUDR.Request = req;
+    debug(\"[Redirection 요청에 의한 재요청 UDR] ==> \" + rcUDR);
+
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Redirection request...\");
+
+    return rcUDR;
+}
+
+
+
+// POST Request 전송 함수
+// 기능: 메소드·URI·본문 크기를 확인하고 전송용 REST 요청 UDR을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_WorkflowSet_Common의 loggingData()
+RESTCycleUDR sendData(string wflNm, string instanceNm, string host, string uri, string uriExtend, string sap_client, string userID, string userPWD, string method, map<string, string> header, bytearray body, int dataMinLen) {
+    debug(\"===== sendReq() 호출 =====\");
+    RESTCycleUDR rcUDR = udrCreate(RESTCycleUDR);
+    RESTRequest req = udrCreate(RESTRequest);
+    
+    req.Method = method;
+//    req.ResourceURI = uri;
+
+    if(uriExtend != null && uriExtend != \"\")
+        req.ResourceURI = uri + uriExtend;
+    else 
+        req.ResourceURI = uri;
+
+    // Body Setting
+\treq.Body = body;
+
+    if(dataMinLen > 0 && (req.Body == null || baSize(req.Body) < dataMinLen)) {
+        debug(\"[경고] Request Body 크기가 너무 작거나 null: \" + (req.Body == null ? \"null\" : ((string)baSize(req.Body) + \" bytes\")));
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Warning: Request Body is too small or null\");
+        
+        return null;
+    }
+
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Data request start...\");
+
+\tstring contentLen = \"0\";
+    if(req.Body != null) {
+        contentLen = (string)baSize(req.Body);
+    }
+\tmapSet(header,\"content-length\", contentLen);
+\treq.Header = header;
+
+    rcUDR.Request = req;
+//    debug(\"[POST Data 요청 UDR] ==> \" + rcUDR);
+    loggingData(wflNm, instanceNm, sap_client, \"[\" + method + \" Data 요청 UDR] ==> \", rcUDR);
+
+    return rcUDR;
+}
+
+
+// POST Request 전송 함수
+// 기능: Bearer 토큰과 JSON 본문을 넣은 OData 요청 UDR을 만든다.
+RESTCycleUDR sendOData(string wflNm, string instanceNm, string host, string uri, string method, string token, string jsonData) {
+    string methodNm = \"sendOData\";
+
+    if(token == null || strLength(token) == 0) {
+        debug(\"Token이 없습니다\");
+        return null;
+    }
+
+    debug(\"===== \" + methodNm + \"() 호출 =====\");
+    RESTCycleUDR rcUDR = udrCreate(RESTCycleUDR);
+    RESTRequest req = udrCreate(RESTRequest);
+    
+    req.Method = method;
+    req.ResourceURI = uri;
+
+    map<string, string> header = mapCreate(string, string);
+    mapSet(header, CONST_AUTHORIZATION, \"Bearer \" + token);
+    mapSet(header, CONST_ACCEPT, CONST_APPLICATION_JSON);
+    mapSet(header, CONST_CONTENT_TYPE, CONST_APPLICATION_JSON);
+    mapSet(header, CONST_HOST, host);
+    
+    // Body
+    strToBA(req.Body, jsonData, \"UTF-8\");
+    mapSet(header, \"Content-Length\", (string)baSize(req.Body));
+    
+    req.Header = header;
+    rcUDR.Request = req;
+
+    debug(\"[\" + methodNm + \"()] Token: \" + strSubstring(token, 0, 20) + \"...\");
+    debug(\"[\" + methodNm + \"()] OData 전송 : \" + jsonData);
+
+    return rcUDR;
+}
+
+
+
+// Token 추출 (JSON 파싱)
+// 기능: JSON 응답 문자열에서 access_token 값을 문자열 위치로 찾는다.
+string extractToken(string jsonResponse) {
+    int startIdx = strIndexOf(jsonResponse, \"\\\"access_token\\\"\");
+    if(startIdx < 0) return null;
+    
+    startIdx = strIndexOf(jsonResponse, \"\\\"\", startIdx + 15);
+    if(startIdx < 0) return null;
+    
+    startIdx = startIdx + 1;
+    
+    int endIdx = strIndexOf(jsonResponse, \"\\\"\", startIdx);
+    if(endIdx < 0) return null;
+    
+    return strSubstring(jsonResponse, startIdx, endIdx);
+}
+
+
+
+// 기능: 폼 데이터로 토큰 요청 UDR을 만들고 POST 본문 최소 길이를 확인한다.
+RESTCycleUDR sendOdataToken(string baseURL, string tokenURI, string method, string grantType, string sap_client, string userNM, string userPWD, string scope, string database, int dataMinLen) {
+    debug(\"[sendReqToken()] token 요청정보 셋팅\");
+    RESTCycleUDR rcUDR = udrCreate(RESTCycleUDR);
+    RESTRequest req = udrCreate(RESTRequest);
+    
+    req.Method = method;
+    req.ResourceURI = tokenURI;
+    
+    // Header 설정
+    map<string,string> header = mapCreate(string,string);
+    mapSet(header, CONST_CONTENT_TYPE, \"application/x-www-form-urlencoded\");
+    mapSet(header, CONST_HOST, strREReplaceAll(baseURL, \"http://\", \"\" ));  
+    
+    // Body 생성
+    string bodyStr = \"grant_type=\" + grantType;
+    bodyStr = bodyStr + \"&client_id=\" + sap_client;
+    bodyStr = bodyStr + \"&username=\" + userNM;
+    bodyStr = bodyStr + \"&password=\" + userPWD;
+    bodyStr = bodyStr + \"&scope=\" + scope;
+    bodyStr = bodyStr + \"&database=\" + database;
+
+    strToBA(req.Body, bodyStr);
+    
+    // Content-Length 헤더 추가
+    string contentLen = (string)baSize(req.Body);
+    mapSet(header, \"Content-Length\", contentLen);
+    
+    req.Header = header;
+    rcUDR.Request = req;
+    debug(\"[sendReqToken()] token 정보 요청(rcUDR) ==> \" + rcUDR);
+
+    if(req.Method == CONST_POST && (req.Body == null || baSize(req.Body) < dataMinLen) ){
+        debug(\"[sendReqToken()] 요청 Message Body가 null입니다. 요청을 중지합니다.\");
+        rcUDR = null;
+    }        
+
+    return rcUDR;
+}
+
+// 기능: HTTP 400 응답의 JSON 오류 코드와 메시지를 읽어 로그에 남긴다.
+void logHTTP400Response(string wflNm, string instanceNm, RESTCycleUDR rcUDR) {
+    debug(\"[400 Bad Request]\");
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Bad Request - ResponseCode: 400\");
+    string responseStr = baToStr(rcUDR.Response.Body, \"UTF-8\");
+    debug(\"[에러 응답] \" + responseStr);
+    
+    // 에러 상세 정보 파싱
+    any errorObj = jsonDecode(responseStr);
+    if(errorObj != null) {
+        any err = null;
+        try { err = errorObj.error; } catch(ExceptionDetails e) { err = null; }
+        
+        if(err != null) {
+            string errorCode = \"\";
+            string errorMsg = \"\";
+            
+            try { errorCode = (string)err.code; } catch(ExceptionDetails e) { }
+            try { 
+                if(err.message != null) {
+                    errorMsg = (string)err.message.value;
+                }
+            } catch(ExceptionDetails e) { }
+            
+            debug(\"[에러 코드] \" + errorCode);
+            debug(\"[에러 메시지] \" + errorMsg);
+            logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Error details - Code: \" + errorCode + \", Message: \" + errorMsg);
+        }
+    }
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

@@ -1,0 +1,103 @@
+{
+  "Key": "DR1772181820253",
+  "Name": "WFG_ProviderEX",
+  "Type": "Workflow Group",
+  "Version": 2,
+  "Folder": "ModuleEX_WFG",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "member list": [
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1759294355103",
+          "name": "WFL_ProviderEX",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_ProviderEX",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1759294355103",
+            "INSTANCE_ID": 1,
+            "$Version": 2.0
+          },
+          "Workflow name": "ProviderEX",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      }
+    ],
+    "group sched": {
+      "Dayplans, run": [
+        {
+          "Start t. o. d.": {
+            "Hour": 0,
+            "Minute": 0,
+            "Second": 0,
+            "$Version": 1.0
+          },
+          "Stop t. o. d. ": {
+            "Hour": 23,
+            "Minute": 59,
+            "Second": 59,
+            "$Version": 1.0
+          },
+          "Interval hours": 0,
+          "Interval minutes": 0,
+          "Interval seconds": 1,
+          "Interval milli seconds": 1000,
+          "Shall execute ": true,
+          "Start t. o. d seconds": 0,
+          "Start t. o. d milli seconds": 0,
+          "Stop t. o. d seconds": 86399,
+          "$Type": "dr.DailyDP",
+          "$Version": 1.0
+        }
+      ],
+      "Dayplans, not run": [],
+      "$Version": 1.0
+    },
+    "max running": 0,
+    "delay": 0,
+    "primary type": "Realtime",
+    "exeSetting": {
+      "distributionType": "Round Robin",
+      "enabled": true,
+      "executionGroups": [
+        "ecsa_exdm"
+      ],
+      "$Version": 1.0
+    },
+    "continuous exec": false,
+    "ecd": "",
+    "$Type": "dr.GroupData",
+    "$Version": 5.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

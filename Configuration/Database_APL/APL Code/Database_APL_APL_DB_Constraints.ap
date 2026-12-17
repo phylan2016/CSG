@@ -1,0 +1,200 @@
+{
+  "Key": "DR1753671911674",
+  "Name": "APL_DB_Constraints",
+  "Type": "APL Code",
+  "Version": 23,
+  "Folder": "Database_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.System_Dependency;
+
+
+// 기능: 공통 외부 참조에서 Oracle Thick 라이브러리 경로를 읽는다.
+string getOracleThickLibPath() {
+    string libpath = externalReferenceGet(EXT_COMMON, \"ORACLE_THICK_LIB_PATH\");
+    
+    return libpath;
+}
+
+///////////////////////////////////////////////////
+/// 요청 인수에 따른 대상 Database profile 반환  ///
+///////////////////////////////////////////////////
+// 기능: Plant 코드를 MZ Database Profile에 대응시키고 사용자 재정의를 적용한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 getCustomizedDbInfo()
+string getDbInfo(string system, string factory) {
+    string dbProfile = \"\";
+    
+    debug(\"[getDbInfo()] system : \" + system + \",   factory : \" + factory);
+    
+    switch(system) {
+        case CONST_PLM {
+            dbProfile = PRF_DB_PLM;}
+        case CONST_COMMON {
+            dbProfile = PRF_DB_COMMON;}
+        case CONST_MERCURY {
+            switch(factory) {
+//                 case CONST_HQ {dbProfile = PRF_DB_MERCURY_HQ;}
+                case CONST_JJ {dbProfile = PRF_DB_MERCURY_JJ;}
+                case CONST_QD {dbProfile = PRF_DB_MERCURY_QD;}
+                case CONST_RJ {dbProfile = PRF_DB_MERCURY_RJ;}
+                case CONST_VJ {dbProfile = PRF_DB_MERCURY_VJ;}
+                case CONST_XJ {dbProfile = PRF_DB_MERCURY_XJ;}
+            }
+        } 
+        case CONST_HUBIC {
+            if(factory == CONST_HQ || factory == CONST_C100 ||factory == CONST_CS ){dbProfile = PRF_DB_HUBIC_HQ;}
+            else if(factory == CONST_QD  || factory == CONST_C400) {dbProfile = PRF_DB_HUBIC_QD;}
+            else if(factory == CONST_VJ  || factory == CONST_C200) {dbProfile = PRF_DB_HUBIC_VJ;}
+            else if(factory == CONST_VJ2 || factory == CONST_C201) {dbProfile = PRF_DB_HUBIC_VJ;}
+            else if(factory == CONST_VJ3 || factory == CONST_C210) {dbProfile = PRF_DB_HUBIC_VJ;}
+            else if(factory == CONST_JJ  || factory == CONST_C300) {dbProfile = PRF_DB_HUBIC_JJ;}
+            else if(factory == CONST_RJ  || factory == CONST_C310) {dbProfile = PRF_DB_HUBIC_RJ;}
+            else if(factory == CONST_SH || factory == CONST_S100) {dbProfile = PRF_DB_HUBIC_SH;}
+        }
+        case CONST_LMES {
+            dbProfile = PRF_DB_LMES;
+        }
+        case CONST_KNET {
+           switch(factory) {
+              case CONST_SH       {dbProfile = PRF_DB_KNET_SH;}
+              case CONST_CSG      {dbProfile = PRF_DB_KNET_CSG;}
+//              case CONST_SH_PROD  {dbProfile = PRF_DB_KNET_SH_PROD;}
+           }
+        }
+        case CONST_APS {
+           switch(factory) {
+              case CONST_CSG {dbProfile = PRF_DB_POSTGRE_APS;}
+           }
+        }
+        case CONST_POSTGRE {
+           switch(factory) {
+              case CONST_MES      {dbProfile = PRF_DB_POSTGRE_MES;}
+//              case CONST_MESEDU   {dbProfile = PRF_DB_POSTGRE_MESEDU;}
+           }
+        }case CONST_ECIS {
+            dbProfile = PRF_DB_ECIS;
+        }
+    }
+
+    dbProfile = getCustomizedDbInfo(system, factory, dbProfile);
+
+    debug(\"getDbInfo method : system = \" + system + \", factory = \" + factory + \", loaded profile ==> \" + dbProfile);
+    
+    return dbProfile;
+}
+
+
+/////////////////////////////////////////////////////////////
+/// Database jdbc connection string 반환(python에서 사용) ///
+////////////////////////////////////////////////////////////
+// 기능: Plant별 외부 참조 JDBC 주소를 읽고 사용자 재정의를 적용한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 getCustomizedJdbcConnStr()
+string getJdbcConnectionString(string system, string factory) {
+    string connectionString = \"\";
+
+    switch(system) {
+        case CONST_COMMON {
+            connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcCommon\");
+        }
+        case CONST_MERCURY {
+            // jdbcMercuryJJ=\"host='10.10.100.27:1433', user='sa', password='password123!', database='MercuryFFSdb', charset='utf8'\"
+            switch(factory) {
+//                 case CONST_HQ {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryHQ\");}
+                case CONST_JJ {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryJJ\");}
+                case CONST_QD {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryQD\");}
+                case CONST_RJ {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryRJ\");}
+                case CONST_VJ {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryVJ\");}
+                case CONST_XJ {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcMercuryXJ\");}
+                else {connectionString = \"\";}
+            }
+        }
+// 원본 매핑 기준으로 QD는 jdbcHubicJJ, JJ는 jdbcHubicQD를 선택한다. 적용 전 실제 외부 참조 값을 확인해야 한다.
+        case CONST_HUBIC {
+            if(factory == CONST_HQ 
+            || factory == CONST_C100
+            || factory == CONST_CS) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicHQ\");}
+            else if(factory == CONST_QD
+                 || factory == CONST_C400) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicJJ\");}
+            else if(factory == CONST_VJ
+                 || factory == CONST_C200 
+                 || factory == CONST_VJ2 
+                 || factory == CONST_C201 
+                 || factory == CONST_VJ3 
+                 || factory == CONST_C210) {
+                connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicVJ\");
+            }
+            else if(factory == CONST_JJ 
+                 || factory == CONST_C300) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicQD\");}
+            else if(factory == CONST_RJ
+                 || factory == CONST_C310) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicRJ\");}
+            else if(factory == CONST_SH 
+                 || factory == CONST_S100) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcHubicSH\");}
+            else {connectionString = \"\";}
+        }
+        case CONST_LMES {
+            connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcLmes\");
+        }
+        case CONST_KNET {
+            if(factory == CONST_CSG) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcKNET_CSG\");}
+            else if(factory == CONST_SH) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcKNET_SH\");}
+            else {connectionString = \"\";}
+        }
+        case CONST_ECIS {
+            connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcECIS\");  
+        }
+        case CONST_POSTGRE {
+            if(factory == CONST_MES) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcPostgreMES\");}
+            else if(factory == CONST_APS) {connectionString = externalReferenceGet(EXT_DATABASE, \"jdbcPostgreAPS\");}
+            else {connectionString = \"\";}
+        }
+        else {
+            connectionString = \"\";
+        }
+    }
+
+    connectionString = getCustomizedJdbcConnStr(system, factory, connectionString);
+    
+    debug(\"getJdbcConnectionString method : system = \" + system + \", factory = \" + factory);
+    if(SYSTEM_TYPE == SYSTEM_TYPE_DEV || SYSTEM_TYPE == SYSTEM_TYPE_QA) {
+        debug(\"loaded connection string ==> \" + connectionString);
+    }
+
+    return connectionString;
+}
+
+///////////////////////////////////////////
+/// werks(플랜트코드) ==> 사업장 코드 추출  ///
+///////////////////////////////////////////
+// 기능: SAP 플랜트 코드를 공장 코드로 변환하고 미등록 코드는 NA를 반환한다.
+string chgFactory(string werks) {
+    string factory;
+    switch(werks) {
+        case CONST_C100 {factory = CONST_CSG;}
+        case CONST_C400 {factory = CONST_QD;}
+        case CONST_C410 {factory = CONST_ZZ;}
+        case CONST_C200 {factory = CONST_VJ;}
+        case CONST_C201 {factory = CONST_VJ;}
+        case CONST_C210 {factory = CONST_VJ;}
+        case CONST_C300 {factory = CONST_JJ;}
+        case CONST_C310 {factory = CONST_RJ;}
+        case CONST_S100 {factory = CONST_SH;}
+        else factory = \"NA\";
+    }
+    
+    return factory;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

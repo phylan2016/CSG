@@ -1,0 +1,33 @@
+{
+  "Key": "DR1760948948816",
+  "Name": "DB_POSTGRE_APS",
+  "Type": "Database Profile",
+  "Version": 2,
+  "Folder": "Database_Profile",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "accessKeyID": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "advancedProperties": "",
+    "dbDriverClassName": "com.digitalroute.wfc.db.postgresql.PostgreSQLDatabaseDriver",
+    "dbName": "postgres",
+    "genericConnection": false,
+    "hostName": "203.228.99.68",
+    "password": "DR-4-DA859B577AF7A34D850C080C165AFE9D",
+    "port": 5432,
+    "secretAccessKey": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "type": 7,
+    "userName": "apsp",
+    "$Type": "dr.DRDBProfileExtRef",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

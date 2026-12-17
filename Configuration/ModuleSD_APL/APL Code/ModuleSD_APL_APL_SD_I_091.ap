@@ -1,0 +1,165 @@
+{
+  "Key": "DR1773791415601",
+  "Name": "APL_SD_I_091",
+  "Type": "APL Code",
+  "Version": 13,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleSD_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+// SD-I-091 - Carton 기준 정보 송신에 대한 응답 데이터 추출
+Response setRespSD_I_091(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespSD_I_091\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    string database, fromDt, toDt, factory, ebeln, ebelp;
+    string jsonString = null;
+    string errMsg = null;
+    date fromDTTM, toDTTM;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200;
+    table tab;
+    
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 응답 UDR 관련 Type 정의
+    Response resp = udrCreate(Response);
+    ResUGIInfoNav respUDR = udrCreate(ResUGIInfoNav);
+    ResUGIInfoNav_D d = udrCreate(ResUGIInfoNav_D);
+    ResUGIInfoNav_D_UGIInputToUGIInfoNav ugiInfoNav = udrCreate(ResUGIInfoNav_D_UGIInputToUGIInfoNav);
+    list<UGIInfoNavItem> results = listCreate(UGIInfoNavItem);
+
+    try {
+        // DB Data 조회하기
+        factory = (string)api.d.TargetData.Factory;
+        
+//        database = getDbInfo(CONST_MERC, factory);
+        database = getDbProfile(CONST_MERCURY, factory, piCode);
+        if (isNull(database)) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            fromDt = (string)api.d.TargetData.FromDt;
+            toDt = (string)api.d.TargetData.ToDt;
+            ebeln = (string)api.d.TargetData.Ebeln;
+            ebelp = (string)api.d.TargetData.Ebelp;
+            if(isNull(fromDt) && isNull(toDt) && isNull(ebeln)) {
+                statusCode = 400;
+                errMsg = \"[\" + methodNm + \"] 필수 parameter 체크 -  From ~ To 또는 Epeln 값이 입력되지 않았습니다.\";
+                debug(errMsg);
+            };
+            
+            debug(\"[\" + methodNm + \"] parameter  ==> factory : \" + factory + \", fromDt : \" + fromDt + \", toDt : \" + toDt + \", Ebeln : \" + ebeln + \", Ebelp :\" + ebelp + \", database : \" + database);
+            if(isNull(ebeln) == false) { // PO번호로 조회  
+                debug(\"PO번호로 조회\");
+                ebelp = isNull(ebelp) ? \"%\" : ebelp;
+                tab = sqlPrepSelect(SQL_SD_I_091_EBELN, ebeln, ebelp, database); 
+            } else {    // 날짜(From~To)로 조회               
+                debug(\"날짜로 조회\")         ;
+                fromDt = (string)api.d.TargetData.FromDt;
+                toDt = (string)api.d.TargetData.ToDt;
+                strToDate(fromDTTM, fromDt, \"yyyyMMddHHmmss\");
+                strToDate(toDTTM, toDt, \"yyyyMMddHHmmss\");
+                dateToString(fromDt, fromDTTM, \"yyyy-MM-dd HH:mm:ss\");
+                dateToString(toDt, toDTTM, \"yyyy-MM-dd HH:mm:ss\");
+                tab = sqlPrepSelect(SQL_SD_I_091_DATE, fromDt, toDt, database);
+            }
+
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                debug(errMsg);
+            } else {
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" +  tableRowCount(tab) + \" 조회 됨.\");
+                ifData.resCnt = tableRowCount(tab);
+                for (int i = 0; i < tableRowCount(tab); i++) {
+                    UGIInfoNavItem result = udrCreate(UGIInfoNavItem);
+                    result.Factory     = (string)tableGet(tab,i,\"LIFNR\"); 
+                    result.Ebeln       = (string)tableGet(tab,i,\"EBELN\"); 
+                    result.Ebelp       = (string)tableGet(tab,i,\"EBELP\"); 
+                    result.Exidv       = (string)tableGet(tab,i,\"EXIDV\"); 
+                    result.Venum       = (string)tableGet(tab,i,\"VENUM\"); 
+                    result.Tknum       = (string)tableGet(tab,i,\"TKNUM\"); 
+                    result.FfsChngDttm = (string)tableGet(tab,i,\"FFS_CHNG_DTTM\"); 
+
+                    listAdd(results, result);
+                }
+
+                // 최종 응답데이터
+                ugiInfoNav.results = results;
+                d.UGIInputToUGIInfoNav = ugiInfoNav;
+                respUDR.d = d;
+                 ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.resCnt) + \" 건 처리\";
+            }
+        }
+    } catch (ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+
+    // 에러 발생 시
+    if (errMsg != null) {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+
+        respUDR.resMsg = errMsg;
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+    } else {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+        
+        ifData.resData = jsonString;
+    }
+    // Audit 및 I/F Log
+    int rtn = saveIfLog(ifData); 
+    
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return resp;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

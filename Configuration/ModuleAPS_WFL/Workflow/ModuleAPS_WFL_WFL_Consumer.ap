@@ -1,0 +1,2460 @@
+{
+  "Key": "DR1765507957065",
+  "Name": "WFL_Consumer",
+  "Type": "Workflow",
+  "Version": 75,
+  "Folder": "ModuleAPS_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "14"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Code",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Desc",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Method",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "URI",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "URI_Extend",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserID",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserPWD",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "sap-client",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetSystem",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "DbName",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetSystem",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Location",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "externalReferenceProfile": {
+      "folder": "Common_External",
+      "key": "DR1780903467817",
+      "name": "EXT_Workflow",
+      "type": "External Reference Profile",
+      "$Version": 1.0
+    },
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Code",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Desc",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Method",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "URI",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "URI_Extend",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserID",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserPWD",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "sap-client",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "DbName",
+        "nodeId": 284174678,
+        "nodeName": "TargetSystem",
+        "section": "TargetSystem",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Location",
+        "nodeId": 284174678,
+        "nodeName": "TargetSystem",
+        "section": "TargetSystem",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "baseURL",
+        "nodeId": 1692236541,
+        "nodeName": "SAP",
+        "section": "main",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EP-I-010",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GMP 4개월 생산계획",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZEP_GMP_APS_SRV/GMP_HeaderSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 2,
+        "instanceName": "GmpSrv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0021",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "반제품 이동계획 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_fp_recv_v4/srvd_a2x/sap/zmm_aps_fp_recv/0001/",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ZMM_I_APS_FP_RECV0/SAP__self.put_fp_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 4,
+        "instanceName": "FpRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SD-I-170",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "get_FP_from_APS_ODATA",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZSD_SO_APS_SRV/FPInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 5,
+        "instanceName": "FPInputToInfoNav",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0047",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Work Center Calendar Form APS I/F",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPP_IF_WC_CAL_SRV/DummyHeadSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 9,
+        "instanceName": "WcInfoSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0020",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "연속생산PO개념(한줄전송)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPP_IF_PLAN_DEEP_SRV/DummyHeadSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 12,
+        "instanceName": "PlanDeepSrvListAgg",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0060",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "원자재 소요량 ORP 생산계획 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_gmp_fga_recv_v4/srvd_a2x/sap/zmm_aps_gmp_fga_recv/0001/ZMM_I_APS_GMP_FGA_RECV0/com.sap.gateway.srvd_a2x.zmm_aps_gmp_fga_recv.v0001.put_gmp_fga_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 13,
+        "instanceName": "GmpFgaRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0061",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "QM_SCRAP_INFO",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 14,
+        "instanceName": "ScrapInfo",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "QM-IF001",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Send Return Info. to APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 15,
+        "instanceName": "DefactRtn",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0067",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS MRP ORP Plan 정보 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_gmp_fga_recv_v4/srvd_a2x/sap/zmm_aps_gmp_fga_recv/0001/ZMM_I_APS_GMP_FGA_NEW_RECV0/SAP__self.put_gmp_fga_new_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 16,
+        "instanceName": "GmpFgaNewRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0068",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS LOT GROUP정보 전송 - MRP",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_gmp_recv_v4/srvd_a2x/sap/zmm_aps_gmp_recv/0001/ZMM_I_APS_GMP_INFO_RECV0/SAP__self.put_gmp_info_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 17,
+        "instanceName": "GmpInfoRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0058",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Sales Order 별 원자재 소요량 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_gmp_recv_v4/srvd_a2x/sap/zmm_aps_gmp_recv/0001/ZMM_I_APS_GMP_NEW_RECV0/SAP__self.put_gmp_new_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 18,
+        "instanceName": "GmpNewRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0070",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "공정중 외주 Inforecord 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_pir_recv/srvd_a2x/sap/zmm_aps_pir_recv/0001/",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ZMM_I_APS_PIR_DEEP0/SAP__self.put_pir_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 19,
+        "instanceName": "PutGmpInfoRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0071",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SCO 전송(to MM)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_sco_ord_recv_sb/srvd_a2x/sap/zmm_sco_ord_recv_srv/0001/",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ZMM_I_SCO_ORD_RECV0/SAP__self.put_sco_order",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 20,
+        "instanceName": "ScoOrderRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0072",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Sales Order 별 원자재 소요량 전송 (원본)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_aps_gmp_recv_v4/srvd_a2x/sap/zmm_aps_gmp_recv/0001/",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ZMM_I_APS_GMP_ALL_RECV0/SAP__self.put_gmp_all_recv",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 21,
+        "instanceName": "GmpAllRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.http;
+import ultra.RESTClient;
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_SetHTTP;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_SetHTTP;
+//import apl.ModuleAPS_APL.APL_ProcessData;
+//import apl.ModuleAPS_APL.APL_SetReqBodyAps;
+//import apl.ModuleAPS_APL.APL_SetResStatusAps;
+//import apl.ModuleAPS_APL.APL_SetReqBodyAPSIF020;
+import apl.ModuleAPS_APL.APL_ModuleAPS;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+
+
+string token;
+list<string> cookieLst = listCreate(string);
+
+map<string, string> pathMap = mapCreate(string, string);
+string mdlNm, wflNm, instanceNm, host, hostDev, method, uri, userID, userPWD, clientID, location, dbname;
+string piCode;
+string baseUrl;
+string uriExtend;
+
+mimPublish(global, CONST_BASE_URL, string);
+mimPublish(global, CONST_ATTR_URL, string);
+mimPublish(global, CONST_SAP_ID, string);
+mimPublish(global, CONST_SAP_PWD, string);
+mimPublish(global, CONST_CLIENT_ID, string);
+mimPublish(global, CONST_SAP_SENT_RSLT, boolean);
+mimPublish(global, CONST_CODE, string);
+mimPublish(global, CONST_DBNAME, string);
+mimPublish(global, CONST_LOCATION, string);
+
+
+
+// APSIF070 HELPERS BEGIN
+// Mapping은 공통 요청을 생성하고 라우팅한다. 분할 상태 및 결과 처리는 ModuleAPS에서 담당한다.
+void sendNextSplitRequest() {
+    if(!canSendSplitRequest()) return;
+    while(true) {
+        string chunkError = \"\";
+        try {
+            bytearray chunkBody = setReqBodyAPS(wflNm, instanceNm, piCode, dbname, location);
+            if(chunkBody == null) {
+                chunkError = getSplitRequestError(piCode);
+            } else {
+                map<string,string> chunkHeader = setHeaderPOST(clientID, userID, userPWD, host, token, listGet(cookieLst, 1));
+                RESTCycleUDR chunkRequest = sendData(wflNm, instanceNm, host, uri, uriExtend,
+                    clientID, userID, userPWD, method, chunkHeader, chunkBody, 5);
+                if(chunkRequest != null) {
+                    setSplitWaiting(true);
+                    udrRoute(chunkRequest, CONST_ROUTE_REQ);
+                    return;
+                }
+                chunkError = \"Request creation failed.\";
+            }
+        } catch(ExceptionDetails e) {
+            setSplitWaiting(false);
+            chunkError = e.message;
+        }
+        if(chunkError != \"\" && handleSplitRequestFailure(wflNm, instanceNm, piCode, chunkError))
+            continue;
+        finishSplitRequests(piCode);
+        stopWorkflow();
+        return;
+    }
+}
+// APSIF070 HELPERS END
+
+void stopWorkflow() {
+    setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_FINISH);
+    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+    debug(\"[wfStop 결과] \" + stopRtn);
+}
+
+
+// POST/GET 메세지 전송시 필요한 Token 저장
+synchronized void setToken(string  newToken) {
+    debug(\"이전 Token : \" + token + \",  신규 Token : \" + newToken);
+    token = newToken;
+}
+
+
+// Pulse Event를 받으면 Python Module에서 I/F 연동할지 판별
+boolean bypassToPythonProc() {
+    boolean flag = false;
+
+    if(
+       piCode == \"APS-IF0033\"
+    || piCode == \"APS-IF0050\"
+    || piCode == \"APS-IF0058\"
+    || piCode == \"APS-IF0060\"
+    || piCode == \"APS-IF0061\"
+    || piCode == \"APS-IF0067\"
+    || piCode == \"APS-IF0068\"
+    || piCode == \"EP-I-010\"
+    || piCode == \"QM-IF001\"
+    ) {
+        debug(instanceNm + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+// APS-IF0046 I/F Switch할지 판별
+boolean switchToAPSIF0046() {
+    boolean flag = false;
+    
+//    if (instanceNm == \"WcInfoSet\") {
+    if (piCode == \"APS-IF0047\") {
+        debug(instanceNm + \" ===> switch to APS-IF0046\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+// SAP 인증에 필요한 cookie 저장
+synchronized void setCookie(string cookie) {
+    if(cookie == null ||strLength(cookie) == 0) {
+        debug(\"setCookie() 인입 cookie cookie == null ||strLength(cookie) == 0 \");
+        return;
+    }
+    list<string> tmpLst = strSplit(cookie, \",\");
+    for(string tmp : tmpLst) {
+        if(strIndexOf(tmp, \";\") > 0) {
+            listAdd(cookieLst, strSubstring(tmp, 0, strIndexOf(tmp, \";\")));
+        }else {
+            listAdd(cookieLst, tmp);
+        }
+    }
+    debug(\"cookieLst ==> \" + cookieLst);
+}
+
+
+boolean validateSapResponse(RESTCycleUDR rcUDR) {
+    boolean sap_send_rslt = true;
+
+    if(rcUDR.Error.ErrorCode != 0) {
+        sap_send_rslt = false;
+        debug(\"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage);
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Error occurred - ErrorCode: \" + rcUDR.Error.ErrorCode + \", ErrorMessage: \" + rcUDR.Error.ErrorMessage);
+    } else if(rcUDR.Response.ResponseCode < 200 || rcUDR.Response.ResponseCode > 204) {
+        sap_send_rslt = false;
+    } else {
+        debug(\"[POST 요청에 대한 정상 응답]\");
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Data response OK - ResponseCode: \" + rcUDR.Response.ResponseCode);
+        string responseStr = baToStr(rcUDR.Response.Body, \"UTF-8\");
+        debug(\"[POST 성공] ResponseCode: \" + rcUDR.Response.ResponseCode);
+
+        // 응답 Body 로깅 (안전한 길이 체크)
+        int bodyLen = strLength(responseStr);
+        if(bodyLen > 500) {
+            debug(\"[POST 응답 Body (처음 500자)] \" + strSubstring(responseStr, 0, 500) + \"...\");
+        } else {
+            debug(\"[POST 응답 Body] \" + responseStr);
+        }
+    }
+
+    return sap_send_rslt;
+}
+
+
+initialize {
+    pathMap = setPathMap();
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+          
+    method = (string)dynamicFieldGet(CONST_IFINFO, CONST_METHOD);
+    uri = (string)dynamicFieldGet(CONST_IFINFO, CONST_URI);
+\tuserID = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERID);
+\tuserPWD = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERPWD);
+    clientID = (string)dynamicFieldGet(CONST_IFINFO, CONST_SAP_CLIENT);
+    piCode = (string)dynamicFieldGet(CONST_IFINFO, CONST_CODE);
+    uriExtend = (string)dynamicFieldGet(CONST_IFINFO, CONST_URI_EXTEND);
+
+//    debug(\"uri extend ==> \" + uriExtend);
+
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        
+        baseUrl = getSapLoadBalanceURL(mdlNm, wflNm, instanceNm, clientID);
+        host = getSapHostURL(mdlNm, wflNm, instanceNm, clientID);
+        debug(\"host : \" + host + \",  baseUrl : \" + baseUrl);
+        setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_START);
+    }
+    
+    dbname = (string)dynamicFieldGet(CONST_TARGETSYSTEM, CONST_DBNAME);
+    location = (string)dynamicFieldGet(CONST_TARGETSYSTEM, CONST_LOCATION);
+    
+    mimSet(CONST_CODE, piCode);
+    mimSet(CONST_DBNAME, dbname);
+    mimSet(CONST_LOCATION, location);    
+    mimSet(CONST_BASE_URL, \"https://\" + host + uri);
+    mimSet(CONST_SAP_ID, userID);
+    mimSet(CONST_SAP_PWD, userPWD);
+    mimSet(CONST_CLIENT_ID, clientID);
+
+    if(uriExtend != null && uriExtend != \"\") {
+        mimSet(\"ATTR_URL\", uriExtend);
+    }
+    
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \",   piCode = \" + piCode + \", uri : \" + uri);
+    
+}
+
+consume {
+    string reqDT;
+    reqDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    
+    if(instanceOf(input, PulseUDR)) {
+// APSIF070 PULSE BEGIN
+        if(piCode == \"APS-IF0070\" && !claimSplitStart()) return;
+// APSIF070 PULSE END
+
+        // DB to DB
+        if(piCode == \"APS-IF0043\") {
+            processRes(wflNm, instanceNm, piCode, 0, null);
+
+            debug(\" ========== 프로세스 종료에 의한 Workflow Stop =========\");
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+            return;
+        }else if(bypassToPythonProc() == true) {
+            PulseUDR udr = udrCreate(PulseUDR);
+            udrRoute(udr, CONST_ROUTE_TO_PYTHON);
+
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+            return;
+        } else if(isValidHttpMethod(method) == false) {
+            processRes(wflNm, instanceNm, piCode, 0, null);
+            debug(\" ========== 프로세스 종료에 의한 Workflow Stop =========\");
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+            return;
+        } else {
+            debug(\"[trigger 발동] get token...\");
+            getToken(uri);
+        }
+    } else if(instanceOf(input, RESTCycleUDR)) {
+        RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+//        debug(\"응답데이터 ==> \" + input);
+        loggingData(wflNm, instanceNm, clientID, \"응답데이터 ==> \", input);
+// APSIF070 RESPONSE BEGIN
+        if(piCode == \"APS-IF0070\" && isSplitWaiting()) {
+            handleSplitResponse(wflNm, instanceNm, piCode, rcUDR);
+            sendReq();
+            return;
+        }
+// APSIF070 RESPONSE END
+
+        
+        // WcInfoSet Instance는 SAP 오류 발생되는 경우에도 DM에 전송하므로 별도 로직으로 처리
+        if(rcUDR.Request.Method == CONST_POST) {
+            if(switchToAPSIF0046() == true) {
+                boolean sap_send_rslt = validateSapResponse(rcUDR);
+                
+                mimSet(\"SAP_SENT_RSLT\", sap_send_rslt);
+                udrRoute(rcUDR, CONST_ROUTE_TO_PYTHON);
+
+                debug(\"========== WcInfoSet 인터페이스 처리 종료 ==========\");
+/*
+                string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                stopWorkflow();
+                return;
+            }
+        }
+
+        if(rcUDR.Error.ErrorCode != 0) {
+            debug(\"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage);
+            logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Error occurred - ErrorCode: \" + rcUDR.Error.ErrorCode + \", ErrorMessage: \" + rcUDR.Error.ErrorMessage);
+            udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+            
+            debug(\"========== 에러로 인한 인터페이스 처리 종료 ==========\");
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+            return;
+        } else {
+            // 성공 응답 처리 (200-204)
+            if(rcUDR.Response.ResponseCode >= 200 && rcUDR.Response.ResponseCode <= 204) {
+                // HEAD 요청 응답 (Token 발급)
+                if(rcUDR.Request.Method == CONST_HEAD) {
+                    debug(\"[Token 요청(Method: HEAD)에 대한 정상 응답]\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Token response OK - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    setToken(mapGet(rcUDR.Response.Header, \"x-csrf-token\"));
+                    debug(\"===== 정상 응답에서 Header의 key 값 추출 =====> \" + mapKeys(rcUDR.Response.Header));
+                    setCookie(mapGet(rcUDR.Response.Header, \"Set-Cookie\"));
+                    
+                    // 배치 초기화
+                    initState(piCode);
+                    
+                    sendReq();
+                    return;  // Token 발급 후 종료 (상태 업데이트 없음)
+                }
+                // POST 요청 응답 (데이터 전송 결과)
+                else if(rcUDR.Request.Method == CONST_POST) {
+                    debug(\"[POST 요청에 대한 정상 응답]\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Data response OK - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    string responseStr = baToStr(rcUDR.Response.Body, \"UTF-8\");
+                    debug(\"[POST 성공] ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    
+                    // 응답 Body 로깅 (안전한 길이 체크)
+                    int bodyLen = strLength(responseStr);
+                    if(bodyLen > 500) {
+                        debug(\"[POST 응답 Body (처음 500자)] \" + strSubstring(responseStr, 0, 500) + \"...\");
+                    } else {
+                        debug(\"[POST 응답 Body] \" + responseStr);
+                    }
+                    
+                    // 200대 응답 = 성공 (S)
+                    string finalStatus = \"S\";
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    string rtnMsg = \"SUCCESS\";
+                    
+                    debug(\"[APS 전송 결과] 상태: 성공 (S) | ResponseCode: \" + rtnCode);
+                    
+                    // PlanDeepSrvListAgg 배치 처리
+                    if(piCode == \"APS-IF0020\") {
+                        updateTransResultStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+                        logInfo(piCode);
+                        sendReq();
+                        return; 
+                    }                    
+                    // WcInfoSet 배치 처리
+/*                    
+                    else if(piCode == \"WcInfoSet\") {
+                        udrRoute(rcUDR, \"to_Python\");                        
+                    }
+*/
+                    else {
+                        // 상태 업데이트
+                        updateTransResultStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode,
+                            getTransResultMessage(piCode, rtnMsg, responseStr));
+                    }
+                    
+                    debug(\"========== 인터페이스 처리 완료 (성공) ==========\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Interface completed successfully\");
+/*
+                    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                    debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                    stopWorkflow();
+                    return;
+                // 기타 Method 응답
+                } else {
+                    debug(\"[기타 Method 응답] Method: \" + rcUDR.Request.Method);
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Other method response - Method: \" + rcUDR.Request.Method);
+                    
+                    debug(\"========== 인터페이스 처리 완료 (기타 Method) ==========\");
+/*
+                    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                    debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                    stopWorkflow();
+                    return;
+                }
+            // 에러 응답 처리 (400)
+            } else if (rcUDR.Response.ResponseCode == 400) {
+                logHTTP400Response(wflNm, instanceNm, rcUDR);
+
+                // 400 에러 시에도 상태 업데이트 (실패 처리)
+                if(rcUDR.Request.Method == CONST_POST) {
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    updateTransResultStatus(wflNm, instanceNm, piCode, \"E\", rtnCode, \"Bad Request\");
+                }
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+                
+                debug(\"========== 인터페이스 처리 완료 (400 에러) ==========\");
+/*
+                string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                stopWorkflow();
+                return;
+            // 기타 응답 코드 처리
+            } else {
+                debug(\"[기타 응답] ResponseCode: \" + rcUDR.Response.ResponseCode);
+                logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Other response - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                
+                // POST 요청의 기타 에러 응답 처리
+                if(rcUDR.Request.Method == CONST_POST) {
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    string rtnMsg = \"HTTP Error: \" + rtnCode;
+                    updateTransResultStatus(wflNm, instanceNm, piCode, \"E\", rtnCode, rtnMsg);
+                }
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+                
+                debug(\"========== 인터페이스 처리 완료 (기타 에러) ==========\");
+/*
+                string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                stopWorkflow();
+                return;
+            }
+        }
+    }
+}
+
+
+void getToken(string reqURI) {
+    RESTCycleUDR rcUDR = getCSRFToken(wflNm, instanceNm, host, reqURI, clientID, userID, userPWD);
+    
+    if(rcUDR == null) {
+        debug(\"========== 에러로 인한 인터페이스 처리 종료 (URI 없음) ==========\");
+/*
+        string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+        debug(\"[wfStop 결과] \" + stopRtn);
+*/
+        stopWorkflow();
+        return;
+    } else {
+        udrRoute(rcUDR, CONST_ROUTE_REQ);
+    }
+}
+
+
+void sendReq() {
+// APSIF070 SEND BEGIN
+    if(piCode == \"APS-IF0070\") {
+        sendNextSplitRequest();
+        return;
+    }
+// APSIF070 SEND END
+
+    bytearray body = setReqBodyAPS(wflNm, instanceNm, piCode, dbname, location);;
+
+    map<string,string> header = mapCreate(string,string);
+\theader = setHeaderPOST(clientID, userID, userPWD, host, token, listGet(cookieLst, 1));
+
+    RESTCycleUDR rcUDR = sendData(wflNm, instanceNm, host, uri, uriExtend, clientID, userID, userPWD, method, header, body, 5);
+
+    if(rcUDR == null) {
+        debug(\"========== 요청 Body 없음으로 인터페이스 처리 종료 ==========\");
+/*
+        string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+        debug(\"[wfStop 결과] \" + stopRtn);
+*/
+        stopWorkflow();
+        return;
+    }else if(piCode == \"APS-IF0020\") {
+        if(baSize(body) < 10) {
+            logFinalResult(instanceNm, piCode);
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+            return;
+        } else {
+            // 대량의 Data 처리를 위해 Python으로 APS Data  전송(처리속도 향상 위하여)
+            udrRoute(body, \"toIWF_IF0020\");
+        }
+    }
+
+    udrRoute(rcUDR, CONST_ROUTE_REQ);
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Data request end...\");
+}",
+              "udrTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 210,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Trigger",
+        "ID": 33159177,
+        "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+            "Data": {
+              "center": 1.0,
+              "data": "",
+              "dataEntered": true,
+              "dataRandomData": false,
+              "dataRandomOrderSeq": false,
+              "dataRangeEnd": 10,
+              "dataRangeStart": 0,
+              "dataSequentialOrder": true,
+              "dataSequentialRange": false,
+              "dataSize": 1,
+              "dataUnit": "Bytes",
+              "intervalFixed": 1,
+              "intervalType": "Single",
+              "poissonRate": 1.0,
+              "rate": 1,
+              "start": 1,
+              "stop": 10,
+              "unit": "SECONDS",
+              "width": 1.0,
+              "$Type": "dr.PulseData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 80,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "SAP",
+        "ID": 1692236541,
+        "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+            "Data": {
+              "accessTokenURI": "",
+              "authenticationType": "Basic",
+              "baseURL": "https://localhost.com",
+              "clientAuthType": "client_secret_basic",
+              "clientID": "",
+              "clientSecret": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "grantType": "Client Credentials",
+              "maxOutStandingRequests": 100,
+              "oauthParameterList": [],
+              "oauthPassword": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "oauthUsername": "",
+              "overrideBaseURL": "",
+              "password": "DR-4-E6C2C6C6BF6AB66C797F6193CF91C165E22FF51376892C53FFC8D34139950B66",
+              "timeout": 300000,
+              "useKeyProfile": false,
+              "useTLS": false,
+              "username": "IFAPS",
+              "$Type": "dr.RestData",
+              "$Version": 8.08
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 470,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Error",
+        "ID": 391832524,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+
+string wflNm, instanceNm, picode;
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));   
+    picode = (string) mimGet(CONST_MAPPING, CONST_CODE);
+}
+
+consume {
+    string piStat = \"E\";
+    string errorMsg;
+
+    RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+
+    debug(\"error response => \" + rcUDR);
+
+    if(rcUDR.Error.ErrorCode != 0) {
+        errorMsg = \"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage;
+    } else if(
+       (rcUDR.Response.ResponseCode >= 200 
+    && rcUDR.Response.ResponseCode <= 204) == false
+    ) {
+        errorMsg = \"[응답 에러] ==> 응답코드 : \" + rcUDR.Response.ResponseCode + \",  응답메세지 : \" + rcUDR.Response.Body;
+    }
+
+    saveIFErrLog(wflNm, instanceNm, picode, piStat, errorMsg);
+}",
+              "udrTypes": [
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 80,
+          "y": 310,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Python",
+        "ID": 859938272,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "sourceCode": "import time
+import inspect
+
+from apl.Common_APL.APL_Func_Common import *
+from apl.Common_APL.APL_WorkflowSet_Common import *
+from apl.Common_APL.APL_Constants import *
+from python.ModuleAPS_APL.PYM_ModuleAPS import *
+
+def consume(input):
+    methodNm = inspect.currentframe().f_code.co_name
+    wflNm = getWfName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    instanceNm = getWfInstanceName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    piCode = mimGet(CONST_MAPPING, CONST_CODE)
+    errMsg = None
+
+    try :
+        if isinstance(input, RESTCycleUDR):
+            rcUDR = input
+            #if instanceNm == 'WcInfoSet': # APS-IF046 Work Center Calendar Form APS I/F
+            if piCode == 'APS-IF0047': # APS-IF046 Work Center Calendar Form APS I/F
+                sap_sent_rslt = mimGet(CONST_MAPPING, CONST_SAP_SENT_RSLT)
+                piCode = \"APS-IF0046\"; # DM으로 데이터 전송 시에는 APS-IF0046으로 치환
+                processResWithSapSentRslt(wflNm, instanceNm, piCode, sap_sent_rslt)
+        elif isinstance(input, PulseUDR):
+            loggingData(wflNm, instanceNm, None, \"[python consume] input ==> \", str(input))
+
+            base_url = mimGet(CONST_MAPPING, CONST_BASE_URL)
+            uri = mimGet(CONST_MAPPING, CONST_ATTR_URL)
+            sap_id = mimGet(CONST_MAPPING, CONST_SAP_ID)
+            sap_password = mimGet(CONST_MAPPING, CONST_SAP_PWD)
+            sap_client = mimGet(CONST_MAPPING, CONST_CLIENT_ID)
+
+            procModuleAPS_Consumer(wflNm, instanceNm, piCode, base_url, uri, sap_id, sap_password, sap_client)
+
+            \"\"\"
+            time.sleep(3)
+            debug(f\"[{methodNm}] 프로세스를 종료합니다.\")
+            stopRtn = wfStop(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+            wfStop
+            \"\"\"
+    except Exception as e:
+        errMsg = f\"[{methodNm}] Python Runtime Error: {str(e)}\"
+
+    if errMsg is not None :
+        debug(errMsg)
+        saveIFErrLog(wflNm, instanceNm, piCode, \"E\", errMsg)
+        #stopRtn =  wfStop(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), 0);
+        #wfStop
+",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 460,
+          "y": 210,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "IWF_APStoDM_IF0020",
+        "ID": -1379684195,
+        "Classname": "com.digitalroute.wfc.interwf.InterWFOutputRTInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.interwf.InterWFOutputRTInsp",
+            "Data": {
+              "byteCount": -1,
+              "enableWorkerThread": true,
+              "includeOutstanding": false,
+              "myMIMs": [],
+              "profile": {
+                "folder": "Common_IWF",
+                "key": "DR1778540982020",
+                "name": "IWF_APStoDM_IF0020",
+                "type": "Inter Workflow Profile",
+                "$Version": 1.0
+              },
+              "queueSize": 10000,
+              "sendResponseUdr": false,
+              "streamId": "default",
+              "timeout": 30,
+              "udrCount": -1,
+              "$Type": "dr.InterWFOutputRTData",
+              "$Version": 11.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 290,
+          "y": 290,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": 33159177,
+        "stroke": [
+          {
+            "x": 110,
+            "y": 83,
+            "$Version": 1.0
+          },
+          {
+            "x": 181,
+            "y": 83,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -540133671,
+        "id": -6,
+        "name": "res",
+        "realtimeMode": "Synchronous",
+        "routeStyle": "Bezier",
+        "sourceId": 1692236541,
+        "stroke": [
+          {
+            "x": 441,
+            "y": 92,
+            "$Version": 1.0
+          },
+          {
+            "x": 362,
+            "y": 118,
+            "$Version": 1.0
+          },
+          {
+            "x": 300,
+            "y": 119,
+            "$Version": 1.0
+          },
+          {
+            "x": 239,
+            "y": 95,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 391832524,
+        "id": -8,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 205,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 189,
+            "y": 182,
+            "$Version": 1.0
+          },
+          {
+            "x": 158,
+            "y": 238,
+            "$Version": 1.0
+          },
+          {
+            "x": 109,
+            "y": 281,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 1692236541,
+        "id": -9,
+        "name": "req",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 72,
+            "$Version": 1.0
+          },
+          {
+            "x": 308,
+            "y": 46,
+            "$Version": 1.0
+          },
+          {
+            "x": 377,
+            "y": 48,
+            "$Version": 1.0
+          },
+          {
+            "x": 441,
+            "y": 73,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 859938272,
+        "id": -14,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 97,
+            "$Version": 1.0
+          },
+          {
+            "x": 431,
+            "y": 189,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -1379684195,
+        "id": -15,
+        "name": "toIWF_IF0020",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 232,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 263,
+            "y": 149,
+            "$Version": 1.0
+          },
+          {
+            "x": 284,
+            "y": 198,
+            "$Version": 1.0
+          },
+          {
+            "x": 290,
+            "y": 257,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_aps02"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 21,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

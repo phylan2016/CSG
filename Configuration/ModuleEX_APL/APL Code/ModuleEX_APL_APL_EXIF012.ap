@@ -1,0 +1,642 @@
+{
+  "Key": "DR1762902814694",
+  "Name": "APL_EXIF012",
+  "Type": "APL Code",
+  "Version": 12,
+  "Folder": "ModuleEX_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleEX_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleEX.OpenApiEX;
+
+
+
+// ==================== 전역 변수 ====================
+// EX-IF012 PCRLICInput 전용 전송 데이터 목록
+list<map<string, string>> pcrlicSentData = listCreate(map<string, string>);
+
+// ==================== 전역 데이터 접근 함수 ====================
+/**
+ * PCRLICInput 전송 데이터 초기화
+ */
+void clearPCRLICSentData() {
+    pcrlicSentData = listCreate(map<string, string>);
+    debug(\"[clearPCRLICSentData] 전역 데이터 초기화 완료\");
+}
+
+/**
+ * PCRLICInput 전송 데이터에 아이템 추가
+ */
+void addPCRLICSentData(string sn, string database) {
+    map<string, string> dataInfo = mapCreate(string, string);
+    mapSet(dataInfo, \"SN\", sn);
+    mapSet(dataInfo, \"DATABASE\", database);
+    listAdd(pcrlicSentData, dataInfo);
+    debug(\"[addPCRLICSentData] 추가: SN=\" + sn);
+}
+
+/**
+ * 현재 저장된 전송 데이터 건수 반환
+ */
+int getPCRLICSentDataCount() {
+    return listSize(pcrlicSentData);
+}
+
+/**
+ * PCRLICInput 전송 데이터 반환
+ */
+list<map<string, string>> getPCRLICSentData() {
+    return pcrlicSentData;
+}
+
+// ==================== EX-IF012 Request Body 생성 ====================
+bytearray setReqBodyEXIF012(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyEXIF012\";
+    
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    debug(\"[\" + methodNm + \"] [파라미터] dbname: \" + dbname + \", location: \" + location);
+    
+    bytearray ba;
+    string resultBody, database, errMsg, jsonString = null;
+    int statusCode = 200;
+    table tabHeader, tabItem, tabBasdoc, tabBasdocFtx, tabItemFtx;
+//    string piCode = \"EX-IF012\";
+    
+    // ✅ 전송 데이터 목록 초기화
+    pcrlicSentData = listCreate(map<string, string>);
+    
+    // I/F Log 관련 값 셋팅
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // ✅ PIDATE, PITIME 생성
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    // 요청 UDR 정의
+    ReqPCRLICInput reqUDR = udrCreate(ReqPCRLICInput);
+    ReqPCRLICInput_D d = udrCreate(ReqPCRLICInput_D);
+    ReqPCRLICInput_D_PCRLICInputToHInfoNAV hInfoNav = udrCreate(ReqPCRLICInput_D_PCRLICInputToHInfoNAV);
+    ReqPCRLICInput_D_PCRLICInputToIInfoNAV iInfoNav = udrCreate(ReqPCRLICInput_D_PCRLICInputToIInfoNAV);
+    ReqPCRLICInput_D_PCRLICInputToDInfoNAV dInfoNav = udrCreate(ReqPCRLICInput_D_PCRLICInputToDInfoNAV);
+    ReqPCRLICInput_D_PCRLICInputToDXInfoNAV dxInfoNav = udrCreate(ReqPCRLICInput_D_PCRLICInputToDXInfoNAV);
+    ReqPCRLICInput_D_PCRLICInputToIXInfoNAV ixInfoNav = udrCreate(ReqPCRLICInput_D_PCRLICInputToIXInfoNAV);
+    
+    list<PCRLICHInfoNAVItem> hItems = listCreate(PCRLICHInfoNAVItem);
+    list<PCRLICIInfoNAVItem> iItems = listCreate(PCRLICIInfoNAVItem);
+    list<PCRLICDInfoNAVItem> dItems = listCreate(PCRLICDInfoNAVItem);
+    list<PCRLICDXInfoNAVItem> dxItems = listCreate(PCRLICDXInfoNAVItem);
+    list<PCRLICIXInfoNAVItem> ixItems = listCreate(PCRLICIXInfoNAVItem);
+    
+    try {
+        // 1️⃣ DB Data 조회
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다. (dbname: \" + dbname + \", location: \" + location + \")\";
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        debug(\"[\" + methodNm + \"] Database 정보: \" + database);
+        
+        // 2️⃣ 헤더 데이터 조회 (WHERE PISTAT = 'R')
+        try {
+            tabHeader = sqlPrepSelect(SQL_PCRLIC_EXIF012_SEL, \"R\", database);
+        } catch(ExceptionDetails dbEx) {
+            statusCode = 500;
+            errMsg = \"[\" + methodNm + \"] DB SELECT Error!! : \" + \"DB SELECT 실패 (ZPCRLIC_IF_SH): \" + dbEx.message;
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        if (tabHeader == null) {
+            statusCode = 500;
+            errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        ifData.reqCnt = tableRowCount(tabHeader);
+        debug(\"[\" + methodNm + \"] ZPCRLIC_IF_SH 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+        
+        // ✅ 조회 결과가 0건일 때
+        if (ifData.reqCnt == 0) {
+            statusCode = 200;
+            debug(\"[\" + methodNm + \"] 조회 결과 없음 (PISTAT='R' 데이터 없음)\");
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, \"조회 결과 없음\");
+        }
+        
+        // 3️⃣ 헤더 데이터 매핑 (67개 컬럼)
+        for (int i = 0; i < ifData.reqCnt; i++) {
+            PCRLICHInfoNAVItem hItem = udrCreate(PCRLICHInfoNAVItem);
+            
+            hItem.Sn = (string)tableGet(tabHeader, i, \"SN\");
+            hItem.Compid = (string)tableGet(tabHeader, i, \"COMPID\");
+            hItem.Sendcode = (string)tableGet(tabHeader, i, \"SENDCODE\");
+            hItem.Sendsubcode = (string)tableGet(tabHeader, i, \"SENDSUBCODE\");
+            hItem.Sendname = (string)tableGet(tabHeader, i, \"SENDNAME\");
+            hItem.Rcvcode = (string)tableGet(tabHeader, i, \"RCVCODE\");
+            hItem.Rcvsubcode = (string)tableGet(tabHeader, i, \"RCVSUBCODE\");
+            hItem.Docnm = (string)tableGet(tabHeader, i, \"DOCNM\");
+            hItem.Doccd = (string)tableGet(tabHeader, i, \"DOCCD\");
+            hItem.Bfomofpurordidt = (string)tableGet(tabHeader, i, \"BFOMOFPURORDIDT\");
+            hItem.Docidt = (string)tableGet(tabHeader, i, \"DOCIDT\");
+            hItem.Docfnctcd = (string)tableGet(tabHeader, i, \"DOCFNCTCD\");
+            hItem.Docresptycd = (string)tableGet(tabHeader, i, \"DOCRESPTYCD\");
+            hItem.Applptorgnm = (string)tableGet(tabHeader, i, \"APPLPTORGNM\");
+            hItem.Applptorgceonm = (string)tableGet(tabHeader, i, \"APPLPTORGCEONM\");
+            hItem.Applptorgidt = (string)tableGet(tabHeader, i, \"APPLPTORGIDT\");
+            hItem.Applptaddrln1txt = (string)tableGet(tabHeader, i, \"APPLPTADDRLN1TXT\");
+            hItem.Applptaddrln2txt = (string)tableGet(tabHeader, i, \"APPLPTADDRLN2TXT\");
+            hItem.Applptaddrln3txt = (string)tableGet(tabHeader, i, \"APPLPTADDRLN3TXT\");
+            hItem.Splrptorgnm = (string)tableGet(tabHeader, i, \"SPLRPTORGNM\");
+            hItem.Splrptorgceonm = (string)tableGet(tabHeader, i, \"SPLRPTORGCEONM\");
+            hItem.Splrptorgidt = (string)tableGet(tabHeader, i, \"SPLRPTORGIDT\");
+            hItem.Splrptaddrln1txt = (string)tableGet(tabHeader, i, \"SPLRPTADDRLN1TXT\");
+            hItem.Splrptaddrln2txt = (string)tableGet(tabHeader, i, \"SPLRPTADDRLN2TXT\");
+            hItem.Splrptaddrln3txt = (string)tableGet(tabHeader, i, \"SPLRPTADDRLN3TXT\");
+            hItem.Matdomorfontyidt = (string)tableGet(tabHeader, i, \"MATDOMORFONTYIDT\");
+            hItem.Matdomorfondsc = (string)tableGet(tabHeader, i, \"MATDOMORFONDSC\");
+            hItem.Smytotqty = (string)tableGet(tabHeader, i, \"SMYTOTQTY\");
+            hItem.Smytotqtyunit = (string)tableGet(tabHeader, i, \"SMYTOTQTYUNIT\");
+            hItem.Smytotamtcurr = (string)tableGet(tabHeader, i, \"SMYTOTAMTCURR\");
+            hItem.Smytotamt = (string)tableGet(tabHeader, i, \"SMYTOTAMT\");
+            hItem.Smytotfonamtcurr = (string)tableGet(tabHeader, i, \"SMYTOTFONAMTCURR\");
+            hItem.Smytotfonamt = (string)tableGet(tabHeader, i, \"SMYTOTFONAMT\");
+            hItem.Smyallowcharind = (string)tableGet(tabHeader, i, \"SMYALLOWCHARIND\");
+            hItem.Smyallowcharamtcurr1 = (string)tableGet(tabHeader, i, \"SMYALLOWCHARAMTCURR1\");
+            hItem.Smyallowcharamt1 = (string)tableGet(tabHeader, i, \"SMYALLOWCHARAMT1\");
+            hItem.Smyallowcharamtcurr2 = (string)tableGet(tabHeader, i, \"SMYALLOWCHARAMTCURR2\");
+            hItem.Smyallowcharamt2 = (string)tableGet(tabHeader, i, \"SMYALLOWCHARAMT2\");
+            hItem.Smypurconfissdesctxt1 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT1\");
+            hItem.Smypurconfissdesctxt2 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT2\");
+            hItem.Smypurconfissdesctxt3 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT3\");
+            hItem.Smypurconfissdesctxt4 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT4\");
+            hItem.Smypurconfissdesctxt5 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT5\");
+            hItem.Smypurconfissdesctxt6 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT6\");
+            hItem.Smypurconfissdesctxt7 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT7\");
+            hItem.Smypurconfissdesctxt8 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT8\");
+            hItem.Smypurconfissdesctxt9 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT9\");
+            hItem.Smypurconfissdesctxt10 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT10\");
+            hItem.Smypurconfissdesctxt11 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT11\");
+            hItem.Smypurconfissdesctxt12 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT12\");
+            hItem.Smypurconfissdesctxt13 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT13\");
+            hItem.Smypurconfissdesctxt14 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT14\");
+            hItem.Smypurconfissdesctxt15 = (string)tableGet(tabHeader, i, \"SMYPURCONFISSDESCTXT15\");
+            hItem.Smypurconfissidt = (string)tableGet(tabHeader, i, \"SMYPURCONFISSIDT\");
+            hItem.Purconfdt = (string)tableGet(tabHeader, i, \"PURCONFDT\");
+            hItem.Smyorgappidt = (string)tableGet(tabHeader, i, \"SMYORGAPPIDT\");
+            hItem.Smyconfbkorgidt = (string)tableGet(tabHeader, i, \"SMYCONFBKORGIDT\");
+            hItem.Smyconfbkorgnm = (string)tableGet(tabHeader, i, \"SMYCONFBKORGNM\");
+            hItem.Smyconfbkbranorgnm = (string)tableGet(tabHeader, i, \"SMYCONFBKBRANORGNM\");
+            hItem.Smyissbkorgidt = (string)tableGet(tabHeader, i, \"SMYISSBKORGIDT\");
+            hItem.Smyissbkorgnm = (string)tableGet(tabHeader, i, \"SMYISSBKORGNM\");
+            hItem.Smyissbkbranorgnm = (string)tableGet(tabHeader, i, \"SMYISSBKBRANORGNM\");
+            hItem.Smybksignptorgnm = (string)tableGet(tabHeader, i, \"SMYBKSIGNPTORGNM\");
+            hItem.Smybksignptorgceonm = (string)tableGet(tabHeader, i, \"SMYBKSIGNPTORGCEONM\");
+            hItem.Smybksignptvaltxt = (string)tableGet(tabHeader, i, \"SMYBKSIGNPTVALTXT\");
+            
+            listAdd(hItems, hItem);
+            
+            // ✅ 전역 변수에 저장
+            addPCRLICSentData(hItem.Sn, database);
+            
+            debug(\"[\" + methodNm + \"] [ZPCRLIC_IF_SH] R → P: SN=\" + hItem.Sn);
+        }
+        
+        // 4️⃣ 아이템 데이터 조회 (JOIN, WHERE h.PISTAT = 'R')
+        try {
+            tabItem = sqlPrepSelect(SQL_PCRLICLITEM_EXIF012_SEL , \"R\", database);
+        } catch(ExceptionDetails itemEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZPCRLICI_IF_SH 조회 실패 (계속 진행): \" + itemEx.message);
+            tabItem = null;
+        }
+        
+        if (tabItem != null && tableRowCount(tabItem) > 0) {
+            int itemCnt = tableRowCount(tabItem);
+            debug(\"[\" + methodNm + \"] ZPCRLICI_IF_SH 조회결과 : \" + itemCnt + \" 건 조회됨.\");
+            
+            for (int j = 0; j < itemCnt; j++) {
+                PCRLICIInfoNAVItem iItem = udrCreate(PCRLICIInfoNAVItem);
+                
+                iItem.Sn = (string)tableGet(tabItem, j, \"SN\");
+                iItem.Itmsn = (string)tableGet(tabItem, j, \"ITMSN\");
+                iItem.Itmcd = (string)tableGet(tabItem, j, \"ITMCD\");
+                iItem.Hscd = (string)tableGet(tabItem, j, \"HSCD\");
+                iItem.Itmnm1 = (string)tableGet(tabItem, j, \"ITMNM1\");
+                iItem.Itmnm2 = (string)tableGet(tabItem, j, \"ITMNM2\");
+                iItem.Itmnm3 = (string)tableGet(tabItem, j, \"ITMNM3\");
+                iItem.Itmnm4 = (string)tableGet(tabItem, j, \"ITMNM4\");
+                iItem.Itmnm5 = (string)tableGet(tabItem, j, \"ITMNM5\");
+                iItem.Lnitmntdesctxt1 = (string)tableGet(tabItem, j, \"LNITMNTDESCTXT1\");
+                iItem.Lnitmntdesctxt2 = (string)tableGet(tabItem, j, \"LNITMNTDESCTXT2\");
+                iItem.Lnitmntdesctxt3 = (string)tableGet(tabItem, j, \"LNITMNTDESCTXT3\");
+                iItem.Lnitmntdesctxt4 = (string)tableGet(tabItem, j, \"LNITMNTDESCTXT4\");
+                iItem.Lnitmntdesctxt5 = (string)tableGet(tabItem, j, \"LNITMNTDESCTXT5\");
+                iItem.Untprcamt = (string)tableGet(tabItem, j, \"UNTPRCAMT\");
+                iItem.Lnitmbsprcbsqtyunit = (string)tableGet(tabItem, j, \"LNITMBSPRCBSQTYUNIT\");
+                iItem.Lnitmbsprcbsqty = (string)tableGet(tabItem, j, \"LNITMBSPRCBSQTY\");
+                iItem.Qtyunit = (string)tableGet(tabItem, j, \"QTYUNIT\");
+                iItem.Qty = (string)tableGet(tabItem, j, \"QTY\");
+                iItem.Amtcurr = (string)tableGet(tabItem, j, \"AMTCURR\");
+                iItem.Amt = (string)tableGet(tabItem, j, \"AMT\");
+                iItem.Itmpurcdt = (string)tableGet(tabItem, j, \"ITMPURCDT\");
+                iItem.Lnitmfrgamtcurr = (string)tableGet(tabItem, j, \"LNITMFRGAMTCURR\");
+                iItem.Lnitmfrgamt = (string)tableGet(tabItem, j, \"LNITMFRGAMT\");
+                iItem.Lnitmfrgbsamtcurr = (string)tableGet(tabItem, j, \"LNITMFRGBSAMTCURR\");
+                iItem.Lnitmfrgbsamt = (string)tableGet(tabItem, j, \"LNITMFRGBSAMT\");
+                iItem.Lnitmallcharindi = (string)tableGet(tabItem, j, \"LNITMALLCHARINDI\");
+                iItem.Lnitmallcharamtcurr = (string)tableGet(tabItem, j, \"LNITMALLCHARAMTCURR\");
+                iItem.Lnitmallcharamt = (string)tableGet(tabItem, j, \"LNITMALLCHARAMT\");
+                iItem.Lnitmallcharusdamtcurr = (string)tableGet(tabItem, j, \"LNITMALLCHARUSDAMTCURR\");
+                iItem.Lnitmallcharusdamt = (string)tableGet(tabItem, j, \"LNITMALLCHARUSDAMT\");
+                
+                listAdd(iItems, iItem);
+            }
+        }
+        
+        // 5️⃣ 기초문서 데이터 조회 (JOIN, WHERE h.PISTAT = 'R')
+        try {
+            tabBasdoc = sqlPrepSelect(SQL_PCRLICBASDOC_EXIF012_SEL , \"R\", database);
+        } catch(ExceptionDetails basdocEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZPCRLICD_IF_SH 조회 실패 (계속 진행): \" + basdocEx.message);
+            tabBasdoc = null;
+        }
+        
+        if (tabBasdoc != null && tableRowCount(tabBasdoc) > 0) {
+            int basdocCnt = tableRowCount(tabBasdoc);
+            debug(\"[\" + methodNm + \"] ZPCRLICD_IF_SH 조회결과 : \" + basdocCnt + \" 건 조회됨.\");
+            
+            for (int k = 0; k < basdocCnt; k++) {
+                PCRLICDInfoNAVItem dItem = udrCreate(PCRLICDInfoNAVItem);
+                
+                dItem.Sn = (string)tableGet(tabBasdoc, k, \"SN\");
+                dItem.Basdocsn = (string)tableGet(tabBasdoc, k, \"BASDOCSN\");
+                dItem.Smyrefinfodoccd = (string)tableGet(tabBasdoc, k, \"SMYREFINFODOCCD\");
+                dItem.Smyrefinfodocidt = (string)tableGet(tabBasdoc, k, \"SMYREFINFODOCIDT\");
+                dItem.Smyrefinfoclasidhsidt = (string)tableGet(tabBasdoc, k, \"SMYREFINFOCLASIDHSIDT\");
+                dItem.Itmcd = (string)tableGet(tabBasdoc, k, \"ITMCD\");
+                dItem.Smyrefinfoitmnm1 = (string)tableGet(tabBasdoc, k, \"SMYREFINFOITMNM1\");
+                dItem.Smyrefinfoitmnm2 = (string)tableGet(tabBasdoc, k, \"SMYREFINFOITMNM2\");
+                dItem.Smyrefinfoitmnm3 = (string)tableGet(tabBasdoc, k, \"SMYREFINFOITMNM3\");
+                dItem.Smyrefinfoitmnm4 = (string)tableGet(tabBasdoc, k, \"SMYREFINFOITMNM4\");
+                dItem.Smyrefinfoitmnm5 = (string)tableGet(tabBasdoc, k, \"SMYREFINFOITMNM5\");
+                dItem.Smyrefinfolettofcredamtcurr = (string)tableGet(tabBasdoc, k, \"SMYREFINFOLETTOFCREDAMTCURR\");
+                dItem.Smyrefinfolettofcredamt = (string)tableGet(tabBasdoc, k, \"SMYREFINFOLETTOFCREDAMT\");
+                dItem.Smyrefinfolettofcredeffdt = (string)tableGet(tabBasdoc, k, \"SMYREFINFOLETTOFCREDEFFDT\");
+                dItem.Smyrefinfoshpmshipdt = (string)tableGet(tabBasdoc, k, \"SMYREFINFOSHPMSHIPDT\");
+                dItem.Newmodyn = (string)tableGet(tabBasdoc, k, \"NEWMODYN\");
+                dItem.Isuenum = (string)tableGet(tabBasdoc, k, \"ISUENUM\");
+                dItem.Basdocremamtcurr = (string)tableGet(tabBasdoc, k, \"BASDOCREMAMTCURR\");
+                dItem.Basdocremamt = (string)tableGet(tabBasdoc, k, \"BASDOCREMAMT\");
+                dItem.Basdocuseamtcurr = (string)tableGet(tabBasdoc, k, \"BASDOCUSEAMTCURR\");
+                dItem.Basdocuseamt = (string)tableGet(tabBasdoc, k, \"BASDOCUSEAMT\");
+                
+                listAdd(dItems, dItem);
+            }
+        }
+        
+        // 6️⃣ 기초문서 추가정보 조회 (JOIN, WHERE h.PISTAT = 'R')
+        try {
+            tabBasdocFtx = sqlPrepSelect(SQL_PCRLICBASDOCFTX_EXIF012_SEL  , \"R\", database);
+        } catch(ExceptionDetails ftxEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZPCRLICFTX_IF_SH 조회 실패 (계속 진행): \" + ftxEx.message);
+            tabBasdocFtx = null;
+        }
+        
+        if (tabBasdocFtx != null && tableRowCount(tabBasdocFtx) > 0) {
+            int ftxCnt = tableRowCount(tabBasdocFtx);
+            debug(\"[\" + methodNm + \"] ZPCRLICFTX_IF_SH 조회결과 : \" + ftxCnt + \" 건 조회됨.\");
+            
+            for (int m = 0; m < ftxCnt; m++) {
+                PCRLICDXInfoNAVItem dxItem = udrCreate(PCRLICDXInfoNAVItem);
+                
+                dxItem.Sn = (string)tableGet(tabBasdocFtx, m, \"SN\");
+                dxItem.Basdocsn = (string)tableGet(tabBasdocFtx, m, \"BASDOCSN\");
+                dxItem.Ftxsn = (string)tableGet(tabBasdocFtx, m, \"FTXSN\");
+                dxItem.Varientcode = (string)tableGet(tabBasdocFtx, m, \"VARIENTCODE\");
+                dxItem.Varientid = (string)tableGet(tabBasdocFtx, m, \"VARIENTID\");
+                dxItem.Fdesc = (string)tableGet(tabBasdocFtx, m, \"FDESC\");
+                dxItem.Desclen = (string)tableGet(tabBasdocFtx, m, \"DESCLEN\");
+                
+                listAdd(dxItems, dxItem);
+            }
+        }
+        
+        // 7️⃣ 아이템 추가정보 조회 (JOIN, WHERE h.PISTAT = 'R')
+        try {
+            tabItemFtx = sqlPrepSelect(SQL_PCRLICIFX_EXIF012_SEL, \"R\", database);
+        } catch(ExceptionDetails ifxEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZPCRLICIFX_IF_SH 조회 실패 (계속 진행): \" + ifxEx.message);
+            tabItemFtx = null;
+        }
+        
+        if (tabItemFtx != null && tableRowCount(tabItemFtx) > 0) {
+            int ifxCnt = tableRowCount(tabItemFtx);
+            debug(\"[\" + methodNm + \"] ZPCRLICIFX_IF_SH 조회결과 : \" + ifxCnt + \" 건 조회됨.\");
+            
+            for (int n = 0; n < ifxCnt; n++) {
+                PCRLICIXInfoNAVItem ixItem = udrCreate(PCRLICIXInfoNAVItem);
+                
+                ixItem.Sn = (string)tableGet(tabItemFtx, n, \"SN\");
+                ixItem.Itmsn = (string)tableGet(tabItemFtx, n, \"ITMSN\");
+                ixItem.Ftxsn = (string)tableGet(tabItemFtx, n, \"FTXSN\");
+                ixItem.Varientcode = (string)tableGet(tabItemFtx, n, \"VARIENTCODE\");
+                ixItem.Varientid = (string)tableGet(tabItemFtx, n, \"VARIENTID\");
+                ixItem.Fdesc = (string)tableGet(tabItemFtx, n, \"FDESC\");
+                ixItem.Desclen = (string)tableGet(tabItemFtx, n, \"DESCLEN\");
+                
+                listAdd(ixItems, ixItem);
+            }
+        }
+        
+        // 8️⃣ 상태 UPDATE (R → P)
+        for (int i = 0; i < ifData.reqCnt; i++) {
+            string sn = (string)tableGet(tabHeader, i, \"SN\");
+            
+            try {
+                int updCnt = sqlPrepUpdate(
+                    SQL_PCRLIC_EXIF012_UP,
+                    \"P\",        // PISTAT = 'P' (Processing)
+                    piDate,     // PIDATE
+                    piTime,     // PITIME
+                    sn,         // WHERE SN = ?
+                    database
+                );
+                
+                if(updCnt < 0) {
+                    debug(\"[\" + methodNm + \"] 경고: UPDATE 실패 (SN=\" + sn + \", rows=\" + updCnt + \")\");
+                }
+            } catch(ExceptionDetails updEx) {
+                debug(\"[\" + methodNm + \"] 경고: UPDATE 예외 (SN=\" + sn + \"): \" + updEx.message);
+                // ✅ UPDATE 실패해도 계속 진행
+            }
+        }
+        
+        debug(\"[\" + methodNm + \"] 상태 업데이트 완료: R → P (\" + ifData.reqCnt + \"건)\");
+        
+        // 9️⃣ 최종 UDR 구성
+        hInfoNav.results = hItems;
+        iInfoNav.results = iItems;
+        dInfoNav.results = dItems;
+        dxInfoNav.results = dxItems;
+        ixInfoNav.results = ixItems;
+        
+        d.PCRLICInputToHInfoNAV = hInfoNav;
+        d.PCRLICInputToIInfoNAV = iInfoNav;
+        d.PCRLICInputToDInfoNAV = dInfoNav;
+        d.PCRLICInputToDXInfoNAV = dxInfoNav;
+        d.PCRLICInputToIXInfoNAV = ixInfoNav;
+        
+        reqUDR.d = d;
+        
+        ifData.resultCode = \"S\";
+        ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.reqCnt) + \" 건 조회\";
+        
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + \"예외 발생: \" + e.message;
+    }
+    
+    // JSON 생성
+    if(errMsg != null) {
+        return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+    } else {
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+
+
+
+bytearray buildResultMsg(string wflNm, string instanceNm, string piCode, string methodNm, int statusCode, string resultMsg) {
+    bytearray ba;
+    string piStat = \"S\";
+    // ✅ 더미 JSON 반환
+    string emptyJson = \"{\\\"d\\\":{\\\"PCRLICInputToHInfoNAV\\\":{\\\"results\\\":[]},\\\"PCRLICInputToIInfoNAV\\\":{\\\"results\\\":[]},\\\"PCRLICInputToDInfoNAV\\\":{\\\"results\\\":[]},\\\"PCRLICInputToDXInfoNAV\\\":{\\\"results\\\":[]},\\\"PCRLICInputToIXInfoNAV\\\":{\\\"results\\\":[]}}}\";
+
+    if(statusCode == 200) {
+        piStat = \"S\";
+    } else {
+        piStat = \"E\";
+    }
+
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+    ifData.resultCode = piStat;
+    ifData.resultMsg = resultMsg;
+    debug(resultMsg);
+
+    // ✅ 예외 발생해도 로그만 남기고 더미 JSON 반환
+    int rtn = saveIfLog(ifData);
+
+    // ✅ 더미 JSON 반환
+    strToBA(ba, emptyJson, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 빈 응답 반환: \" + emptyJson);
+    debug(\"[\" + methodNm + \"] end ========\");
+
+    return ba;
+}
+
+
+
+// ==================== EX-IF012 응답 처리 및 상태 업데이트 ====================
+void updatePCRLICStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updatePCRLICStatus\";
+    
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \", rtnCode: \" + rtnCode + \", rtnMsg: \" + rtnMsg);
+    
+    // setReqBodyEXIF012에서 저장한 전역 데이터 가져오기
+    list<map<string, string>> dataList = getPCRLICSentData();
+    
+    if(dataList == null || listSize(dataList) == 0) {
+        debug(\"[\" + methodNm + \"] 경고: 업데이트할 데이터가 없습니다.\");
+        debug(\"  → setReqBodyEXIF012에서 pcrlicSentData에 데이터를 저장하지 않았거나\");
+        debug(\"  → 이미 초기화되었을 수 있습니다.\");
+        debug(\"========================================\");
+        return;
+    }
+    
+    // ✅ finalStatus에 따라 PISTAT 값 결정
+    string piStat = \"\";
+    string piMesg = \"\";
+    if(finalStatus == \"S\") {
+        piStat = \"S\";  // 성공
+        piMesg = \"Success\";
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 성공 → PISTAT='S'로 업데이트\");
+    } else if(finalStatus == \"E\") {
+        piStat = \"R\";  // 실패 → 재전송 대상
+        piMesg = \"Error\";
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 실패 → PISTAT='R'로 복원 (재전송 대상)\");
+    } else {
+        debug(\"[\" + methodNm + \"] 경고: 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        piStat = \"R\";
+        piMesg = \"Error\";
+    }
+    
+    // ✅ PIDATE, PITIME 생성
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    int totalCnt = listSize(dataList);
+    debug(\"[\" + methodNm + \"] 처리 대상: setReqBodyEXIF012에서 SELECT한 \" + totalCnt + \"건\");
+    
+    int successCnt = 0;
+    int failCnt = 0;
+    int skipCnt = 0;
+    
+    // SELECT 결과를 기반으로 각 레코드 UPDATE
+    for(int i = 0; i < totalCnt; i++) {
+        map<string, string> data = listGet(dataList, i);
+        
+        string sn = mapGet(data, \"SN\");
+        string database = mapGet(data, \"DATABASE\");
+        
+        debug(\"----------------------------------------\");
+        debug(\"[\" + methodNm + \"] 처리 중 \" + (i + 1) + \"/\" + totalCnt);
+        debug(\"  SN: \" + sn);
+        debug(\"  PICODE: EX-IF012\");
+        debug(\"  PISTAT: \" + piStat + \" (finalStatus: \" + finalStatus + \")\");
+        debug(\"  PIDATE: \" + piDate);
+        debug(\"  PITIME: \" + piTime);
+        debug(\"  PIMESG: \" + piMesg);
+        
+        // 필수 필드 검증
+        if(sn == null || strTrim(sn) == \"\") {
+            debug(\"[\" + methodNm + \"] 스킵: 필수 필드 누락\");
+            skipCnt = skipCnt + 1;
+            continue;
+        }
+        
+        try {
+            int rows = sqlPrepUpdate(
+                SQL_PCRLIC_EXIF012_RESULT ,  // ✅ 응답 전용 쿼리
+                \"EX-IF012\",                  // PICODE
+                piStat,                      // PISTAT (S 또는 R)
+                piDate,                      // PIDATE (YYYYMMDD)
+                piTime,                      // PITIME (HHMMSS)
+                piMesg,                      // PIMESG (Success 또는 Error)
+                sn,                          // WHERE SN = ?
+                database
+            );
+            
+            // UPDATE 결과 확인
+            if(rows >= 0) {
+                if(rows > 0) {
+                    successCnt = successCnt + 1;
+                    debug(\"[\" + methodNm + \"] 성공: ZPCRLIC_IF_SH 업데이트 완료 (\" + rows + \"건) → PISTAT='\" + piStat + \"'\");
+                } else {
+                    debug(\"[\" + methodNm + \"] 경고: 업데이트할 레코드가 없음 (rows=0)\");
+                    skipCnt = skipCnt + 1;
+                }
+            } else {
+                debug(\"[\" + methodNm + \"] 실패: ZPCRLIC_IF_SH 업데이트 실패 (rows=\" + rows + \")\");
+                failCnt = failCnt + 1;
+            }
+            
+        } catch(ExceptionDetails e) {
+            debug(\"[\" + methodNm + \"] 예외: ZPCRLIC_IF_SH | \" + e.message);
+            failCnt = failCnt + 1;
+        }
+    }
+    
+    // 최종 통계
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"  PISTAT 업데이트: '\" + piStat + \"' (finalStatus: \" + finalStatus + \")\");
+    debug(\"  총 처리: \" + totalCnt + \"건\");
+    debug(\"  성공: \" + successCnt + \"건\");
+    debug(\"  실패: \" + failCnt + \"건\");
+    debug(\"  스킵: \" + skipCnt + \"건\");
+    debug(\"========================================\");
+    
+    // I/F 로그 저장
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = piDate + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(piDate, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    if(failCnt > 0) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = \"PCRLICInput 상태 업데이트 실패 - 성공:\" + printIntPrettyFormat(successCnt) + \" 실패:\" + printIntPrettyFormat(failCnt);
+    } else {
+        if(finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.resultMsg = \"SUCCESS : PCRLICInput 상태 업데이트 완료(S) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = \"PCRLICInput SAP 전송 실패(R 복원) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        }
+    }
+    
+    ifData.resData = \"finalStatus=\" + finalStatus + \", piStat=\" + piStat + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] I/F 로그 saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    
+    // ✅ UPDATE 완료 후 전역 데이터 초기화
+    clearPCRLICSentData();
+    debug(\"[\" + methodNm + \"] 초기화: UPDATE 완료 - 전역 데이터 초기화 (다음 요청 준비)\");
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

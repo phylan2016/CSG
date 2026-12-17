@@ -1,0 +1,127 @@
+{
+  "Key": "DR1756349297481",
+  "Name": "UFL_SD",
+  "Type": "Ultra Format",
+  "Version": 1,
+  "Folder": "ModuleSD_UFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+/***********************************************************/
+/* ID_Order_GI_Scan(SD-I-150_NBY_getFG_GI)                 */
+/***********************************************************/
+internal GIInputToGIInfoNav_Res { 
+   GIInputToGIInfoNav_d d;
+};
+
+internal GIInputToGIInfoNav_d {
+    string Shipgroupid;
+    string Zfcivno;
+    GIInputToGIInfoNav_Lst GIInputToGIInfoNav;
+};
+
+internal GIInputToGIInfoNav_Lst {
+    list<GIInputToGIInfoNav_result> results;
+};
+
+internal GIInputToGIInfoNav_result { 
+   string Shipgroupid ;
+   string Zfcivno     ;
+   string Venum       ;
+   string VjFob        ;
+   string DsFob        ;
+   string Brgew        ;
+   string Ntgew        ;
+   string Gewei       ;
+   string Volum        ;
+   string Voleh       ;
+   string PackQty     ;
+   string Erdat       ;
+   string Erzet       ;
+   string Ernam       ;
+   string Ercprog     ;
+   string Erdatlo     ;
+   string Ertimlo     ;
+   string Erzonlo     ;
+};
+
+/***********************************************************/
+/* ID_Order_Production_GR(SD-I-160_NBY_get_Production_GR)  */
+/***********************************************************/
+internal GRInputToGRInfoNav_Res { 
+   GRInputToGRInfoNav_d d;
+};
+
+internal GRInputToGRInfoNav_d {
+    string Shipgroupid;
+    string Workorderid;
+    GRInputToGRInfoNav_Lst GRInputToGRInfoNav;
+};
+
+internal GRInputToGRInfoNav_Lst {
+    list<GRInputToGRInfoNav_result> results;
+};
+
+internal GRInputToGRInfoNav_result { 
+   string Shipgroupid ;
+   string Workorderid ;
+   int Total       ;
+   string UpdFlag     ;
+};
+
+/***********************************************************/
+/* Get carton master(SD-I-100_Mercury Carton master)       */
+/***********************************************************/
+internal CartonInputToCartonInfoNav_Res { 
+   CartonInputToCartonInfoNav_d d;
+};
+
+internal CartonInputToCartonInfoNav_d {
+    string Matnr;
+    string Sortseq;
+    CartonInputToCartonInfoNav_Lst CartonInputToCartonInfoNav;
+};
+
+internal CartonInputToCartonInfoNav_Lst {
+    list<CartonInputToCartonInfoNav_result> results;
+};
+
+internal CartonInputToCartonInfoNav_result { 
+    string Matnr        ;
+    string Sortseq      ;
+    string Status       ;
+    string Sizedesc     ;
+    string SizeJp       ;
+    string SizeEur      ;
+    string SizeUk       ;
+    string SizeCm       ;
+    string SizeKr       ;
+    string SizeBr       ;
+    string SizeMx       ;
+    string CrtnTypInner ;
+    string CrtnTyp      ;
+    string PackFactor   ;
+    string NetNetWght   ;
+    string NetWght      ;
+    string GrossWght    ;
+    string WeightUnit   ;
+    string Upc          ;
+    string MaraChngDttm ;
+    string ChngDttm     ;
+    string SvrSetupDttm ;
+};",
+    "$Type": "dr.UltraFormatConfig",
+    "$Version": 2.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from ./export_dev.20260305_160000.zip"
+}

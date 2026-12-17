@@ -1,0 +1,503 @@
+{
+  "Key": "DR1776913548900",
+  "Name": "WFL_SendEmail",
+  "Type": "Workflow",
+  "Version": 26,
+  "Folder": "Monitor_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Batch"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "false"
+      },
+      {
+        "Key": "Count",
+        "Value": "1"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "auditLogOnCancelBatch": false,
+    "cancelBatchType": "Abort immediately",
+    "consecutiveCount": 0,
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "fieldTypes": [],
+    "instances": [
+      {
+        "cellValues": [],
+        "instanceId": 1,
+        "instanceName": "MailSend",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "isErrorBatchTypeECS": false,
+    "nodes": [
+      {
+        "Name": "ErrorData",
+        "ID": 1125290722,
+        "Classname": "com.digitalroute.wfc.sql.coll.SQLCollInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.sql.coll.SQLCollInsp",
+            "Data": {
+              "dbProfile": {
+                "folder": "Database_Profile",
+                "key": "DR1753239570559",
+                "name": "DB_COMMON",
+                "type": "Database Profile",
+                "$Version": 1.0
+              },
+              "resultsetsize": 0,
+              "sql": "WITH DR_SRC_MNG_USER AS (
+    SELECT 
+    EMAIL
+    FROM 
+    TB_DR_V9_ADMIN
+    WHERE EMAIL_YN = 'Y'
+), DR_CODE_ERR_LIST AS (
+-- DR Workflow 내부 오류는 특정 담당자에게만 메일 발송
+    SELECT
+      DISTINCT
+      A.PICODE
+    , TO_CHAR(A.START_DTTM, 'YYYY-MM-DD HH24:MI:SS.ff3') START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.SYSTEM
+    , '' AS PINAME
+    , '' AS MODULE
+    , A.WF_NAME
+    , A.INST_NAME
+    , '' AS SRC_SYSTEM
+    , '' AS TRGT_SYSTEM
+    , '' AS WFL_TYPE
+    , C.EMAIL
+    , A.ERR_DATA
+    , 'N' AS SEND_ALL
+    FROM
+    TB_DR_V9_ERROR A
+    INNER JOIN DR_SRC_MNG_USER C 
+    ON 1=1
+    AND A.START_DTTM > SYSDATE -1
+    AND A.SEND_YN = 'N'
+    AND A.PICODE IS NULL
+    UNION ALL
+-- Python Code 오류는 특정 담당자에게만 메일 발송
+    SELECT
+      DISTINCT
+      A.PICODE
+    , TO_CHAR(A.START_DTTM, 'YYYY-MM-DD HH24:MI:SS.ff3') START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.SYSTEM
+    , B.PINAME
+    , B.MODULE
+    , B.WF_NAME
+    , NVL(A.INST_NAME, B.INST_NAME) AS INST_NAME
+    , B.SRC_SYSTEM
+    , B.TRGT_SYSTEM
+    , B.WFL_TYPE
+    , C.EMAIL
+    , A.ERR_DATA
+    , 'N' AS SEND_ALL
+    FROM
+    TB_DR_V9_ERROR A
+    INNER JOIN DR_SRC_MNG_USER C 
+    ON 1=1
+    AND A.START_DTTM > SYSDATE -1
+    AND A.SEND_YN = 'N'
+    AND A.ERR_MSG LIKE '% is not defined'
+    INNER JOIN TB_DR_V9_IF_MASTER B 
+    ON A.PICODE = B.PICODE    
+    AND B.USE_YN = 'Y'
+), SEND_PI_LIST AS (
+-- Python Code 오류 이외의 내용은 업무 담당자에게 메일 발송
+    SELECT
+      A.PICODE
+    , TO_CHAR(A.START_DTTM, 'YYYY-MM-DD HH24:MI:SS.ff3') START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.SYSTEM
+    , B.PINAME
+    , B.MODULE
+    , B.WF_NAME
+    , NVL(A.INST_NAME, B.INST_NAME) AS INST_NAME
+    , B.SRC_SYSTEM
+    , B.TRGT_SYSTEM
+    , B.WFL_TYPE
+    , A.ERR_DATA
+    , CASE WHEN (
+           A.INST_NAME IS NULL 
+        OR A.WF_NAME LIKE 'WFL_Provider%'
+        OR A.INST_NAME = B.INST_NAME
+    ) THEN 'Y' ELSE 'N' END AS SEND_ALL
+    FROM
+    TB_DR_V9_ERROR A
+    INNER JOIN TB_DR_V9_IF_MASTER B 
+    ON A.PICODE = B.PICODE
+    -- INST_NAME 이 없는 경우에는 PI CODE만으로 조회
+    AND (
+        CASE WHEN A.INST_NAME IS NOT NULL THEN 
+                CASE WHEN
+                       A.WF_NAME LIKE 'WFL_Provider%' 
+                    OR A.INST_NAME = B.INST_NAME THEN 'Y' 
+                        ELSE 'N' END
+                ELSE 'Y' END
+    ) = 'Y'
+    WHERE 1=1
+    AND A.START_DTTM > SYSDATE -1
+    AND A.SEND_YN = 'N'
+    AND B.USE_YN = 'Y'
+    AND ( 
+           A.ERR_MSG IS NULL 
+        OR A.ERR_MSG NOT LIKE '% is not defined' 
+    )
+)
+SELECT 
+  DISTINCT 
+  A.PICODE
+, A.START_DTTM
+, A.TRACE_ID
+, A.ERR_CODE
+, A.ERR_MSG
+, A.PINAME
+, A.MODULE
+, A.WF_NAME
+, A.INST_NAME
+, A.SRC_SYSTEM
+, A.TRGT_SYSTEM
+, A.WFL_TYPE
+, A.SYSTEM
+, CASE WHEN A.SEND_ALL = 'Y' THEN A.EMAIL ELSE B.EMAIL END AS EMAIL
+, A.ERR_DATA
+FROM (
+        -- PI 담당자에게 메일 발송
+    SELECT 
+      A.PICODE
+    , A.START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.PINAME
+    , A.MODULE
+    , A.WF_NAME
+    , NVL(A.INST_NAME, B.INST_NAME) AS INST_NAME
+    , A.SRC_SYSTEM
+    , A.TRGT_SYSTEM
+    , A.WFL_TYPE
+    , A.SYSTEM
+    , B.EMAIL
+    , A.ERR_DATA
+    , CASE WHEN (
+           B.INST_NAME IS NULL 
+        OR A.WF_NAME LIKE 'WFL_Provider%'
+        OR A.INST_NAME = B.INST_NAME
+    ) THEN 'Y' ELSE 'N' END AS SEND_ALL
+    FROM SEND_PI_LIST A
+    INNER JOIN TB_DR_V9_USER B 
+    ON (
+       A.PICODE = B.PICODE
+    OR A.MODULE = B.MODULE
+    )
+    AND B.EMAIL_YN = 'Y'
+    -- DR 운영자에게 메일 발송
+    UNION ALL 
+    SELECT 
+      A.PICODE
+    , A.START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.PINAME
+    , A.MODULE
+    , A.WF_NAME
+    , NVL(A.INST_NAME, B.INST_NAME) AS INST_NAME
+    , A.SRC_SYSTEM
+    , A.TRGT_SYSTEM
+    , A.WFL_TYPE
+    , A.SYSTEM
+    , C.EMAIL
+    , A.ERR_DATA
+    , CASE WHEN (
+           B.INST_NAME IS NULL 
+        OR A.WF_NAME LIKE 'WFL_Provider%'
+        OR A.INST_NAME = B.INST_NAME
+    ) THEN 'Y' ELSE 'N' END AS SEND_ALL
+    FROM SEND_PI_LIST A
+    INNER JOIN TB_DR_V9_IF_MASTER B 
+    ON (
+       A.PICODE = B.PICODE
+    OR A.MODULE = B.MODULE
+    )
+    INNER JOIN DR_SRC_MNG_USER C 
+    ON 1=1
+    UNION ALL 
+    SELECT 
+      DISTINCT 
+      A.PICODE
+    , A.START_DTTM
+    , A.TRACE_ID
+    , A.ERR_CODE
+    , A.ERR_MSG
+    , A.PINAME
+    , A.MODULE
+    , A.WF_NAME
+    , A.INST_NAME
+    , A.SRC_SYSTEM
+    , A.TRGT_SYSTEM
+    , A.WFL_TYPE
+    , A.SYSTEM
+    , A.EMAIL
+    , A.ERR_DATA
+    , A.SEND_ALL
+    FROM DR_CODE_ERR_LIST A 
+) A 
+LEFT OUTER JOIN DR_SRC_MNG_USER B 
+ON 1=1
+AND A.EMAIL = B.EMAIL
+WHERE 
+CASE WHEN A.SEND_ALL = 'Y' THEN A.EMAIL ELSE B.EMAIL END IS NOT NULL 
+ORDER BY
+    START_DTTM
+",
+              "udrFields": [
+                "picode",
+                "start_dttm",
+                "trace_id",
+                "err_code",
+                "err_msg",
+                "piname",
+                "module",
+                "wf_name",
+                "inst_name",
+                "src_system",
+                "trgt_system",
+                "wfl_type",
+                "system",
+                "email",
+                "err_data"
+              ],
+              "udrTypeIdentifier": {
+                "TypeName": "Common_Ultra.UFL_Error.MailSend_TI",
+                "FormatName": "Common_Ultra.UFL_Error",
+                "$Type": "dr.UltraClientInfo",
+                "$Version": 1.0
+              },
+              "$Type": "dr.SQLCollConfig",
+              "$Version": 8.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 60,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "SendEmail",
+        "ID": -1939312021,
+        "Classname": "com.digitalroute.wfc.analysis.StuffyMapperInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.StuffyMapperInsp",
+            "Data": {
+              "sourceCode": "import apl.Monitor_APL.APL_Func_Email;
+import ultra.Common_Ultra.UFL_Error;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.System_Dependency;
+import apl.Common_APL.APL_Func_Audit;
+
+
+consume {
+    MailSend_TI errUdr = (MailSend_TI)input;
+
+//    debug(\"PI Code => \" + errUdr.picode);
+//    debug(\"Trace Id => \" + errUdr.trace_id);
+//    debug(\"Start Dttm => \" + errUdr.start_dttm);
+    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV) {
+        int rtn = sendErrorEmail(errUdr);
+        if(rtn == 1) udrRoute(errUdr, \"toUpdate\");
+    }
+}",
+              "udrTypes": [
+                {
+                  "TypeName": "Common_Ultra.UFL_Error.MailSend_TI",
+                  "FormatName": "Common_Ultra.UFL_Error",
+                  "$Type": "dr.UltraClientInfo",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "Type": 0,
+            "Classname": "com.digitalroute.devkit.hidden.DRThreadBufferInsp",
+            "Data": {
+              "printStats": false,
+              "useOwnThread": false,
+              "$Type": "dr.DRThreadBufferConfig",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 210,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Update",
+        "ID": -1139722155,
+        "Classname": "com.digitalroute.wfc.sql.forw.SQLForwInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.sql.forw.SQLForwInsp",
+            "Data": {
+              "dbProfile": {
+                "folder": "Database_Profile",
+                "key": "DR1753239570559",
+                "name": "DB_COMMON",
+                "type": "Database Profile",
+                "$Version": 1.0
+              },
+              "noOfRowsPerCommit": 1000,
+              "regexp": "",
+              "routeErrorBatch": false,
+              "sql": "UPDATE TB_DR_V9_ERROR
+   SET SEND_YN = 'Y'
+ WHERE PICODE = $(UDR.picode)
+   AND TRACE_ID = $(UDR.trace_id)
+   AND SEND_YN = 'N'",
+              "udrTypeIdentifier": {
+                "TypeName": "Common_Ultra.UFL_Error.MailSend_TI",
+                "FormatName": "Common_Ultra.UFL_Error",
+                "$Type": "dr.UltraClientInfo",
+                "$Version": 1.0
+              },
+              "usePrepareCall": true,
+              "useRegexp": false,
+              "$Type": "dr.SQLForwConfig",
+              "$Version": 7.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 360,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "routes": [
+      {
+        "destinationId": -1939312021,
+        "id": -2,
+        "name": "toEmail",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": 1125290722,
+        "stroke": [
+          {
+            "x": 90,
+            "y": 73,
+            "$Version": 1.0
+          },
+          {
+            "x": 181,
+            "y": 73,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -1139722155,
+        "id": -4,
+        "name": "toUpdate",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": -1939312021,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 73,
+            "$Version": 1.0
+          },
+          {
+            "x": 331,
+            "y": 73,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "GRP_CM01"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": 0,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 1,
+    "$Type": "dr.WorkflowBatchData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

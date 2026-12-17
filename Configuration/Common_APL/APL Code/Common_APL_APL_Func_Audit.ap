@@ -1,0 +1,711 @@
+{
+  "Key": "DR1754008836820",
+  "Name": "APL_Func_Audit",
+  "Type": "APL Code",
+  "Version": 44,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.Common_Ultra.UFL_Audit;
+import ultra.Common_Ultra.UFL_Error;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.System_Dependency;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import ultra.http;
+import apl.Database_APL.APL_DBConn_Custom;
+
+
+
+final string NOTIFY_TYPE_PULSE = \"PULSE\";
+final string NOTIFY_TYPE_ABNORMAL = \"ABNORMAL\";
+
+// 오류 테이블·상태 테이블·알람 테이블·인터페이스 로그 테이블에 사용할 SQL을 아래에 정의한다.
+final string INSERT_SQL_ERROR = 
+\"\"\"
+INSERT INTO TB_DR_V9_ERROR 
+       ( START_DTTM, PICODE, TRACE_ID, WF_NAME, INST_NAME, 
+         ERR_CODE, ERR_MSG, ERR_DATA, FILE_NM, SYSTEM, SEND_YN) 
+VALUES ( CURRENT_TIMESTAMP, ?, ?, ?, ?, 
+         ?, SUBSTRB(?, 1, 4000), SUBSTRB(?, 1, 4000), ?, '\"\"\" + SYSTEM_MODE + \"\"\"', 'N' ) 
+\"\"\";
+
+final string UPDATE_SEND_FLAG_IN_SQL_ERROR = 
+\"\"\"
+UPDATE TB_DR_V9_ERROR 
+SET SEND_YN = ?
+WHERE 1=1
+AND PICODE = ?
+AND TRACE_ID = ?
+AND SYSTEM = ?
+AND SEND_YN = 'N'
+\"\"\";
+
+
+final string UPDATE_WF_STATUS = 
+\"\"\"
+MERGE INTO TB_DR_V9_IF_MASTER A
+USING (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS WF_STATUS
+    FROM DUAL
+) B
+ON (1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END)
+WHEN MATCHED THEN
+    UPDATE SET A.WF_STATUS = B.WF_STATUS, A.LAST_RUN_TIME = SYSDATE
+\"\"\";
+
+final string SELECT_WF_STATUS = 
+\"\"\"
+WITH BASED_DATA AS (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS WF_STATUS
+    FROM DUAL
+)
+SELECT 
+COUNT(1) AS CNT
+FROM 
+TB_DR_V9_IF_MASTER A
+LEFT OUTER JOIN BASED_DATA B 
+ON 1=1
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END
+WHERE 1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.WF_STATUS = B.WF_STATUS
+\"\"\";
+
+final string SET_NOTIFY_PULSE_ALARM = 
+\"\"\"
+MERGE INTO TB_DR_V9_IF_MASTER A
+USING (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS NOTIFY_PULSE_ALARM
+    FROM DUAL
+) B
+ON (1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END)
+WHEN MATCHED THEN
+    UPDATE SET A.NOTIFY_PULSE_ALARM = B.NOTIFY_PULSE_ALARM
+\"\"\";
+
+final string CHECK_NOTIFY_PULSE_ALARM = 
+\"\"\"
+WITH BASED_DATA AS (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS NOTIFY_PULSE_ALARM
+    FROM DUAL
+)
+SELECT 
+COUNT(1) AS CNT
+FROM 
+TB_DR_V9_IF_MASTER A
+LEFT OUTER JOIN BASED_DATA B 
+ON 1=1
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END
+WHERE 1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.NOTIFY_PULSE_ALARM = B.NOTIFY_PULSE_ALARM
+\"\"\";
+
+
+final string SET_NOTIFY_ABNORMAL_ALARM = 
+\"\"\"
+MERGE INTO TB_DR_V9_IF_MASTER A
+USING (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS NOTIFY_ABNORMAL_ALARM
+    FROM DUAL
+) B
+ON (1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END)
+WHEN MATCHED THEN
+    UPDATE SET A.NOTIFY_ABNORMAL_ALARM = B.NOTIFY_ABNORMAL_ALARM
+\"\"\";
+
+final string CHECK_NOTIFY_ABNORMAL_ALARM = 
+\"\"\"
+WITH BASED_DATA AS (
+    SELECT 
+      ? AS WF_NAME 
+    , ? AS INST_NAME 
+    , ? AS PICODE
+    , ? AS NOTIFY_ABNORMAL_ALARM
+    FROM DUAL
+)
+SELECT 
+COUNT(1) AS CNT
+FROM 
+TB_DR_V9_IF_MASTER A
+LEFT OUTER JOIN BASED_DATA B 
+ON 1=1
+AND A.INST_NAME = CASE WHEN B.INST_NAME IS NULL THEN A.INST_NAME ELSE B.INST_NAME END
+AND A.PICODE = CASE WHEN B.PICODE IS NULL THEN A.PICODE ELSE B.PICODE END
+WHERE 1=1
+AND A.WF_NAME = CASE WHEN B.WF_NAME IS NULL THEN A.WF_NAME ELSE B.WF_NAME END
+AND A.NOTIFY_ABNORMAL_ALARM = B.NOTIFY_ABNORMAL_ALARM
+\"\"\";
+
+
+
+final string INSERT_SQL_LOG = \"\"\"
+   INSERT INTO TB_IF_DATA 
+          ( TRACE_ID, SEQ_NO, WF_NAME, INST_NAME, PICODE
+          , BASE_YM, REQ_TIME, REQ_CNT, REQ_DATA, RES_TIME
+          , RES_CNT, RES_DATA, RESULT_CODE, RESULT_MSG
+          ) 
+   VALUES ( ?, ?, ?, ?, ?
+          , ?, TO_TIMESTAMP(?, 'YYYYMMDDHH24MISS.FF3'), ?, ?, TO_TIMESTAMP(?, 'YYYYMMDDHH24MISS.FF3')
+          , ?, ?, ?, ? 
+          ) 
+\"\"\";
+final string SQL_DR_ADMIN_MAIL_LIST =  
+    \" SELECT EMAIL \" + 
+    \" FROM TB_DR_V9_ADMIN \" +
+    \" WHERE EMAIL_YN = ? \"
+;
+
+
+
+
+final string SELECT_CONSUMER_LIST_BY_STATUS = 
+\"\"\"
+SELECT 
+  MODULE
+, WF_NAME
+, INST_NAME
+, PICODE 
+FROM 
+TB_DR_V9_IF_MASTER A
+WHERE 1=1
+AND A.WF_NAME LIKE '%Consumer%'
+AND A.WF_STATUS = ?
+\"\"\";
+
+
+
+
+/* Interface TraceID 셋팅 */
+// 기능: 공통 DB 시퀀스를 읽어 6자리 추적 ID 부분을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 paddingDirection()
+string getTraceID() {
+    string traceID;
+    int seqTraceID;
+    table tab = sqlPrepSelect(\"SELECT SEQ_TRACEID.NEXTVAL FROM DUAL WHERE 1=?\", 1, PRF_DB_COMMON);
+    if(tab != null && tableRowCount(tab) > 0) seqTraceID = (int)tableGet(tab, 0, 0);
+    
+    return paddingDirection(seqTraceID, 6, \"0\", \"L\");
+}
+
+
+// 요청데이터 Log UDR 저장
+// 기능: 요청 시간·본문·PI 코드와 추적 ID를 감사 로그 UDR에 담는다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 getTraceID()
+IfData_TI setReqLogUdr(string piCode, string reqDT, any reqBody) {
+    IfData_TI ifLog = udrCreate(IfData_TI);
+
+    string reqDttm;
+    if(reqDT == null) {
+        dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    } else {
+        reqDttm = reqDT;
+    }
+    
+//     debug(\"reqBody ==> \" + reqBody);
+    ifLog.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifLog.piCode = piCode;
+    ifLog.baseYM = strSubstring(reqDttm, 0, 6);
+    ifLog.reqTime = reqDttm;
+    ifLog.reqData = (string)reqBody;    
+//     debug(\"요청 Log UDR(IfData_TI) ==> \" + ifLog);
+    
+    return ifLog;
+}
+
+
+// I/F 로그 저장
+// 기능: 결과 코드에 따라 오류 테이블 또는 인터페이스 로그 테이블에 기록한다. No data found는 I로 처리한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 saveErrorLogTable()
+int saveIfLog(IfData_TI ifData) {
+//     debug(\"I/F 로그 저장용 Data ==> \" + ifData);
+    int rtn = -1;
+    try { 
+        string resultCode = ifData.resultCode;
+        
+        if(resultCode == \"E\") {
+            string msg = ifData.errorMsg;
+            
+            if(isNull(msg) == true) {
+                msg = ifData.resultMsg;
+            }
+
+// No data found는 장애 알람 대상에서 제외하기 위해 결과 코드를 I로 바꾼다.
+            // 오류 내용에 No data found keyword를 포함하고 있는 경우, PISTAT 값을 i로 변경하여 알람 메일에서 제외함.
+            // 오류 테이블(TB_DR_V9_ERROR)에 적재하지 않고 데이터 연동 로그 테이블(TB_IF_DATA)에 기록함.
+            if(isNull(msg) == false && strIndexOf(msg, \"No data found\") > -1) {
+                resultCode = \"I\";
+                ifData.resultMsg = msg;
+            }
+        }
+
+        if(resultCode == \"E\") {
+            if(saveErrorLogTable() == true) {
+
+                if(isNull(ifData.errorMsg) == true) {
+                    ifData.errorMsg = ifData.resultMsg;
+                }
+
+                rtn = sqlPrepUpdate(INSERT_SQL_ERROR, 
+                                    ifData.piCode, ifData.traceID, ifData.wflNm, ifData.instance,
+                                    resultCode, ifData.errorMsg, ifData.errorData, \"\", PRF_DB_COMMON);
+    
+    //            debug(\"result ==> \" + ifData);
+    //            debug(\"result ==> \" + rtn);
+            }
+        } else {
+            string currentTime;
+            dateToString(currentTime, dateCreateNow(), \"yyyyMMddHHmmss.SSS\");  // 오늘
+//            debug(\"today => \" + today);
+            ifData.resTime = currentTime;
+            rtn = sqlPrepUpdate(INSERT_SQL_LOG, ifData.traceID, ifData.seqNo, ifData.wflNm, ifData.instance, ifData.piCode, ifData.baseYM, ifData.reqTime, ifData.reqCnt, 
+                                             ifData.reqData, ifData.resTime, ifData.resCnt, ifData.resData, resultCode, 
+                                             ifData.resultMsg, PRF_DB_COMMON);
+        }
+    } catch (ExceptionDetails exception) { 
+       debug(\"ERROR : \" + exception.message);
+       logError(\"EXCEPTION: \" + exception.message);
+       logError(\"Excepted Data: \" + ifData);
+    } 
+
+    return rtn;
+}
+
+
+
+// 오류 로그 테이블에 SEND_YN 컬럼 Flag UPDATE
+// 기능: 오류 기록의 메일 발송 여부를 지정한 값으로 갱신한다.
+int setSendFlagInErrTable(MailSend_TI errUdr, string flag) {
+    int rtn = -1;
+    try {
+        debug(\"start dttm \" + errUdr.start_dttm);
+        debug(\"picode = \" + errUdr.picode);
+        debug(\"trace id = \" + errUdr.trace_id);
+        rtn = sqlPrepUpdate(UPDATE_SEND_FLAG_IN_SQL_ERROR, 
+                            flag, errUdr.picode, errUdr.trace_id, SYSTEM_MODE, PRF_DB_COMMON);
+    } catch (ExceptionDetails exception) { 
+       debug(\"ERROR : \" + exception.message);
+       logError(\"EXCEPTION: \" + exception.message);
+       logError(\"Excepted Data: \" + errUdr);
+    } finally {
+        debug(\"result = \" + rtn);
+    }
+
+    return rtn;
+}
+
+// IF Error Log 저장
+// 기능: 오류 정보로 감사 로그 UDR을 만들어 저장한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 getTraceID()
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 saveIfLog()
+void saveIFErrLog(string wfNm, string instanceNm, string piCode, string piStat, string errorMsg) {
+    string reqDttm;
+
+    // I/F Log 관련 값 셋팅    
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.wflNm = wfNm;
+    ifData.instance = instanceNm;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = piStat;
+    ifData.errorMsg = errorMsg;
+    
+    int rtn = saveIfLog(ifData);
+}
+
+// IF Error Log 저장
+// 기능: 오류 메시지와 원본 오류 데이터를 함께 저장한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 getTraceID()
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 saveIfLog()
+void saveIFErrLogWithData(string wfNm, string instanceNm, string piCode, string piStat, string errorMsg, string  errorData) {
+    string reqDttm;
+
+    // I/F Log 관련 값 셋팅    
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.wflNm = wfNm;
+    ifData.instance = instanceNm;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = piStat;
+    ifData.errorMsg = errorMsg;
+    ifData.errorData = errorData;
+    
+    int rtn = saveIfLog(ifData);
+}
+
+// 응답포함 Log UDR 저장
+// 기능: 기존 감사 로그 UDR에 응답 시간·본문·결과를 채운다.
+IfData_TI setResLogUdr(IfData_TI ifLog, string resDT, any resBody, string rtnCode, string rtnMsg ) {    
+    ifLog.resTime = resDT;
+    ifLog.resData = (string)resBody;
+    ifLog.resultCode = rtnCode;
+    ifLog.resultMsg = rtnMsg;
+//     debug(\"Log 저장용 Log UDR(IfData_TI) ==> \" + ifLog);
+    
+    return ifLog;
+}
+
+// Python용 Result UDR 생성
+// 기능: 성공 상태를 기본값으로 하는 인터페이스 결과 UDR을 만든다.
+ifResult setCreateResult(string piCode) {
+    ifResult ifRtn = udrCreate(ifResult);
+    ifRtn.piCode = piCode;
+    ifRtn.rtnCd = \"S\";
+    ifRtn.rtnMsg = \"Success\";
+
+    return ifRtn;
+}
+
+
+// 기능: DB 프로필을 찾지 못한 오류 메시지를 만들어 공통 SQL 오류 처리에 전달한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 createSQLErrorMsg()
+bytearray createDBConnFailMsg(string dbname, string location,  string wflNm, string instanceNm, string piCode, string ifname, DRUDR udr) {
+    bytearray ba;
+
+    string errMsg = \"대상 Database를 찾을 수 없습니다. dbname: \" + dbname + \", location: \" + location;
+
+    return createSQLErrorMsg(ifname, \"E\", wflNm, instanceNm, piCode, errMsg, udr);
+}
+
+
+// 기능: SQL 오류를 감사 로그에 저장하고 응답 UDR을 JSON 바이트로 반환한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 saveIfLog()
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 setReqLogUdr()
+bytearray createSQLErrorMsg(string methodNm, string rsltCd, string wfNm, string instanceNm, string piCode, string rsltMsg, DRUDR udr) {
+    bytearray ba;
+
+    IfData_TI ifData = setReqLogUdr(piCode, null, null);
+
+    debug(\"[\" + methodNm + \"] \" + rsltMsg);
+    ifData.resultCode = rsltCd;
+    ifData.wflNm = wfNm;
+    ifData.instance = instanceNm;
+    ifData.resultMsg = rsltMsg;
+    
+    debug(\"[\" + methodNm + \"] SQL Error IF Data: \" + ifData);
+
+    string jsonString = jsonEncodeUdr(udr);
+    strToBA(ba, jsonString, \"UTF-8\");
+    
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"[\" + methodNm + \"] JSON 반환: \" + jsonString);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+    
+}
+
+// DR 오류 발생 시 오류 로그 테이블에 판별
+// 기능: 시스템 설정에 따라 오류 테이블 저장 여부를 반환한다.
+boolean saveErrorLogTable() {
+    return (SAVE_ERROR_LOG == \"Y\");
+}
+
+// 기능: 성공 기본값과 추적 ID를 가진 감사 로그 UDR을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 getTraceID()
+IfData_TI createIFData(string wflNm, string instanceNm, string piCode) {
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.seqNo = 1;
+    ifData.resultMsg  = \"SUCCESS\";
+    ifData.wflNm  = wflNm;
+    ifData.instance  = instanceNm;
+
+    return ifData;
+}
+
+
+// 기능: 감사 로그의 기준 월·요청 시간·순번을 갱신한다.
+IfData_TI setIFDataSeqNo(IfData_TI ifData, int seqNo) {
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.seqNo = seqNo;
+
+    return ifData;
+}
+
+// 기능: 주어진 요청 시간으로 감사 로그의 기준 월과 요청 시간을 갱신한다.
+IfData_TI setIFDataReqTime(IfData_TI ifData, string reqDttm) {
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+
+    return ifData;
+}
+
+// 기능: 개발 환경 외에서 워크플로 상태를 갱신하고 시작 상태면 알람 플래그를 초기화한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Audit의 setNotifyAlarm()
+int setWFStatus(string mdlNm, string wflNm, string instanceNm, string piCode, string status) {
+    int rtn = -1;
+    
+    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV) {
+        try {
+//            debug(\"module => \" + mdlNm + \", workflow = \" + wflNm + \", instance = \" + instanceNm + \", piCode = \" + piCode + \", status = \" + status);
+            rtn = sqlPrepUpdate(UPDATE_WF_STATUS, 
+                                wflNm, instanceNm, piCode, status, PRF_DB_COMMON);
+            if(status == CONST_START) {
+                setNotifyAlarm(mdlNm, wflNm, instanceNm, piCode, NOTIFY_TYPE_PULSE, CONST_UNSET);
+                setNotifyAlarm(mdlNm, wflNm, instanceNm, piCode, NOTIFY_TYPE_ABNORMAL, CONST_UNSET);
+            }
+        } catch (ExceptionDetails exception) { 
+           debug(\"ERROR : \" + exception.message);
+           logError(\"EXCEPTION: \" + exception.message);
+        } 
+    }
+
+    return rtn;
+}
+
+
+// 기능: 공통 DB에서 지정 워크플로 상태와 일치하는 행이 있는지 확인한다.
+boolean isMatchWFStatus(string mdlNm, string wflNm, string instanceNm, string piCode, string status) {
+    string methodNm = \"getWFStatus\";
+    string errMsg = null;
+    table tab;
+    boolean result = false;
+
+    try {
+        tab = sqlPrepSelect(SELECT_WF_STATUS, 
+            wflNm, instanceNm, piCode, status, PRF_DB_COMMON);
+
+        if (tab == null) {
+            errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+        } else {
+            int cnt = tableRowCount(tab);
+            if (cnt == 0) {
+                errMsg = \"[\" + methodNm + \"] 조회 결과 없음(TB_DR_V9_IF_MASTER 테이블 내 기준 데이터 없음)\";
+            } else {
+                result = ((int)tableGet(tab, 0, \"CNT\") > 0);
+            }
+        }
+    } catch(ExceptionDetails dbEx) {
+        errMsg = \"[\" + methodNm + \"] DB SELECT Error!! : \" + \"DB SELECT 실패 : \" + dbEx.message;
+    }
+
+    if(errMsg != null) {
+        debug(errMsg);
+    }
+
+    return result;
+}
+
+// 기능: 현재 시각을 JSON 본문에 담은 200 응답을 만든다.
+Response buildPulseResponse() {
+    Response res = udrCreate(Response);
+    res.statusCode = 200;
+    string resDttm;
+    dateToString(resDttm, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss.S\");
+    res.body = \"{\\\"time\\\":\\\"\" + resDttm + \"\\\"}\";
+    
+    return res;
+}
+
+
+
+// 기능: 개발 환경 외에서 알람 종류별 통지 플래그를 갱신한다.
+int setNotifyAlarm(string mdlNm, string wflNm, string instanceNm, string piCode, string type, string notify) {
+    int rtn = -1;
+
+    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV) {
+        try {
+//            debug(\"module => \" + mdlNm + \", workflow = \" + wflNm + \", instance = \" + instanceNm + \", piCode = \" + piCode + \", notify = \" + notify);
+        if(type == NOTIFY_TYPE_ABNORMAL) {
+            rtn = sqlPrepUpdate(SET_NOTIFY_ABNORMAL_ALARM, 
+                wflNm, instanceNm, piCode, notify, PRF_DB_COMMON);
+        } else if(type == NOTIFY_TYPE_PULSE) {
+            rtn = sqlPrepUpdate(SET_NOTIFY_PULSE_ALARM, 
+               wflNm, instanceNm, piCode,  notify, PRF_DB_COMMON);
+        }
+        } catch (ExceptionDetails exception) { 
+            debug(\"ERROR: \" + exception.message);
+           logError(\"EXCEPTION: \" + exception.message);
+        } 
+    }
+
+    return rtn;
+}
+
+
+// 기능: 알람 종류별 통지 플래그가 요청 값과 일치하는지 조회한다.
+boolean isMatchNotifyAlarm(string mdlNm, string wflNm, string instanceNm, string piCode, string type, string notify) {
+    string methodNm = \"isMatchNotifyAlarm\";
+    string errMsg = null;
+    table tab;
+    boolean result = false;
+
+    try {
+        if(type == NOTIFY_TYPE_ABNORMAL) {
+//            debug(instanceNm);
+//            debug(notify);
+            tab = sqlPrepSelect(CHECK_NOTIFY_ABNORMAL_ALARM, 
+                wflNm, instanceNm, piCode, notify, PRF_DB_COMMON);
+        } else if(type == NOTIFY_TYPE_PULSE) {
+            tab = sqlPrepSelect(CHECK_NOTIFY_PULSE_ALARM, 
+                wflNm, instanceNm, piCode, notify, PRF_DB_COMMON);
+        }
+
+        if (tab == null) {
+            errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+        } else {
+            int cnt = tableRowCount(tab);
+            if (cnt == 0) {
+                errMsg = \"[\" + methodNm + \"] 조회 결과 없음(TB_DR_V9_IF_MASTER 테이블 내 기준 데이터 없음)\";
+            } else {
+                int matched = (int)tableGet(tab, 0, \"CNT\");
+                
+                if(matched > 0) {
+                    result = true;
+                };
+            }
+        }
+    } catch(ExceptionDetails dbEx) {
+        errMsg = \"[\" + methodNm + \"] DB SELECT Error!! : \" + \"DB SELECT 실패 : \" + dbEx.message;
+    }
+
+    if(errMsg != null) {
+        debug(errMsg);
+    }
+
+    return result;
+}
+
+// 기능: 공통 DB에서 메일 수신 허용된 관리자 이메일을 조회한다.
+// 참조: Configuration/Database_APL/APL Code/Database_APL.APL_DBConn_Custom의 getDbProfile()
+list<string> getDRAdminEmailList() {
+    string methodNm = \"getDRAdminEmailList\";
+    list<string>  maillist = listCreate(string);
+    string errMsg = null;
+        
+    try {
+        string database = getDbProfile(CONST_COMMON, null, null);
+        if(database == null) {
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\"; 
+            debug(errMsg);
+        }else {
+            table tab = sqlPrepSelect(SQL_DR_ADMIN_MAIL_LIST, \"Y\", database);
+            if(tab == null) {
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                debug(errMsg);
+            }else {
+                string email = null;
+
+                for(int i=0; i<tableRowCount(tab); i++) {
+                    email = (string)tableGet(tab, i, \"EMAIL\");
+                    
+                    listAdd(maillist, email);
+                }
+            }
+        }
+    } catch(ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    return maillist;
+}
+
+
+list<map<string, string>> getCustomerListByStatus(string status) {
+    string methodNm = \"getCustomerListByStatus\";
+    list<map<string, string>> wflist = listCreate(map<string, string>);
+    table tab;
+    string errMsg;
+
+    try {
+        tab = sqlPrepSelect(SELECT_CONSUMER_LIST_BY_STATUS, status, PRF_DB_COMMON);
+
+        if (tab == null) {
+            errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+        } else {
+            int cnt = tableRowCount(tab);
+            if (cnt == 0) {
+                errMsg = \"[\" + methodNm + \"] 조회 결과 없음(TB_DR_V9_IF_MASTER 테이블 내 기준 데이터 없음)\";
+            } else {
+                for(int i = 0; i < cnt; i++) {
+                    map<string, string> wfmap = mapCreate(string, string);
+                    mapSet(wfmap, MAP_MDL_NAME, (string)tableGet(tab, i, \"MODULE\"));
+                    mapSet(wfmap, MAP_WFL_NAME, (string)tableGet(tab, i, \"WF_NAME\"));
+                    mapSet(wfmap, MAP_INST_NAME, (string)tableGet(tab, i, \"INST_NAME\"));
+                    mapSet(wfmap, MAP_PICODE, (string)tableGet(tab, i, \"PICODE\"));
+                    listAdd(wflist, wfmap);
+                }
+            }
+        }
+    } catch(ExceptionDetails dbEx) {
+        errMsg = \"[\" + methodNm + \"] DB SELECT Error!! : \" + \"DB SELECT 실패 : \" + dbEx.message;
+    }
+
+    if(errMsg != null) {
+        debug(errMsg);
+    }
+
+    return wflist;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

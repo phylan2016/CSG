@@ -1,0 +1,187 @@
+{
+  "Key": "DR1774250580452",
+  "Name": "APL_SD_I_021",
+  "Type": "APL Code",
+  "Version": 16,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleSD_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+
+// SD-I-021 - Mercury PULL shipment info에 대한 응답 데이터 추출
+Response setRespSD_I_021(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespSD_I_021\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    string database, fromDt, toDt, factory, ebeln, ebelp;
+    string jsonString = null;
+    string errMsg = null;
+    date fromDTTM, toDTTM;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200;
+    table tab;
+    
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 응답 UDR 관련 Type 정의
+    Response resp = udrCreate(Response);
+    ResShipInputNav respUDR = udrCreate(ResShipInputNav);
+    ResShipInputNav_D d = udrCreate(ResShipInputNav_D);
+    ResShipInputNav_D_ShipInputToInfoNAV shipInputToInfoNav = udrCreate(ResShipInputNav_D_ShipInputToInfoNAV);
+    list<ShipInputNavItem> results = listCreate(ShipInputNavItem);
+
+    try {
+        // DB Data 조회하기
+        factory = (string)api.d.TargetData.Factory;
+
+//        database = getDbInfo(CONST_MERC, factory);
+        database = getDbProfile(CONST_MERCURY, factory, piCode);
+        if (isNull(database)) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            fromDt = (string)api.d.TargetData.FromDt;
+            toDt = (string)api.d.TargetData.ToDt;
+            ebeln = (string)api.d.TargetData.Ebeln;
+            ebelp = (string)api.d.TargetData.Ebelp;
+            if(isNull(fromDt) && isNull(toDt) && isNull(ebeln)) {
+                statusCode = 400;
+                errMsg = \"[\" + methodNm + \"] 필수 parameter 체크 -  From ~ To 또는 Epeln 값이 입력되지 않았습니다.\";
+                debug(errMsg);
+            };
+            
+            debug(\"[\" + methodNm + \"] parameter  ==> factory : \" + factory + \", fromDt : \" + fromDt + \", toDt : \" + toDt + \", Ebeln : \" + ebeln + \", Ebelp :\" + ebelp + \", database : \" + database);
+            if(isNull(ebeln) == false) { // PO번호로 조회  
+                debug(\"PO번호로 조회\");
+                ebelp = isNull(ebelp) ? \"%\" : ebelp;
+                tab = sqlPrepSelect(SQL_SD_I_021_EBELN, ebeln, ebeln, ebelp, database); 
+            } else {    // 날짜(From~To)로 조회               
+                debug(\"날짜로 조회\")         ;
+                fromDt = (string)api.d.TargetData.FromDt;
+                toDt = (string)api.d.TargetData.ToDt;
+                strToDate(fromDTTM, fromDt, \"yyyyMMddHHmmss\");
+                strToDate(toDTTM, toDt, \"yyyyMMddHHmmss\");
+                dateToString(fromDt, fromDTTM, \"yyyy-MM-dd HH:mm:ss\");
+                dateToString(toDt, toDTTM, \"yyyy-MM-dd HH:mm:ss\");
+                tab = sqlPrepSelect(SQL_SD_I_021_DATE, fromDt, toDt, fromDt, toDt, database);
+            }
+
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                debug(errMsg);
+            } else {
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" +  tableRowCount(tab) + \" 조회 됨.\");
+                ifData.resCnt = tableRowCount(tab);
+                for (int i = 0; i < tableRowCount(tab); i++) {
+                    ShipInputNavItem result = udrCreate(ShipInputNavItem);
+                    result.Factory = (string)tableGet(tab, i, \"Factory\");
+                    result.Tknum = (string)tableGet(tab, i, \"Tknum\");
+                    result.PoNo = (string)tableGet(tab, i, \"PoNo\");
+                    result.PoItem = (string)tableGet(tab, i, \"PoItem\");
+                    result.InvoiceNo = (string)tableGet(tab, i, \"InvoiceNo\");
+                    result.InvoiceDate = (string)tableGet(tab, i, \"InvoiceDate\");
+                    result.LspBkgnNbr = (string)tableGet(tab, i, \"LspBkgnNbr\");
+                    result.Werks = (string)tableGet(tab, i, \"Werks\");
+                    result.Xblnr = (string)tableGet(tab, i, \"Xblnr\");
+                    result.Matnr = (string)tableGet(tab, i, \"Matnr\");
+                    result.Ntgew = (string)tableGet(tab, i, \"Ntgew\");
+                    result.Brgew = (string)tableGet(tab, i, \"Brgew\");
+                    result.Volum = (string)tableGet(tab, i, \"Volum\");
+                    result.GrossWeight = (string)tableGet(tab, i, \"GrossWeight\");
+                    result.NetWeight = (string)tableGet(tab, i, \"NetWeight\");
+                    result.LotNo = (string)tableGet(tab, i, \"LotNo\");
+                    result.CtQty = (string)tableGet(tab, i, \"CtQty\");
+                    result.ShoeQty = (string)tableGet(tab, i, \"ShoeQty\");
+                    result.UccFrom = (string)tableGet(tab, i, \"UccFrom\");
+                    result.UccTo = (string)tableGet(tab, i, \"UccTo\");  
+                    result.BookingId = (string)tableGet(tab, i, \"BOOKINGREQUESTID\");
+                    result.FfsLspCd = (string)tableGet(tab, i, \"FFS_LSP_CD\");
+                    result.FfsLspDesc = (string)tableGet(tab, i, \"FFS_LSP_DESC\");
+                    result.ErdatLo = (string)tableGet(tab, i, \"ERDAT_LO\");
+
+//                     result.Meins = \"\";
+//                     result.Gewei = \"\";
+//                     result.Voleh = \"\";
+
+                    listAdd(results, result);
+                }
+
+                // 최종 응답데이터
+                shipInputToInfoNav.results = results;
+                d.ShipInputToInfoNAV = shipInputToInfoNav;
+                respUDR.d = d;
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.resCnt) + \" 건 처리\";
+            }
+        }
+    } catch (ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+
+    // 에러 발생 시
+    if (errMsg != null) {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+
+        respUDR.resMsg = errMsg;
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+    } else {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+        
+        ifData.resData = jsonString;
+    }
+    // Audit 및 I/F Log
+    int rtn = saveIfLog(ifData); 
+    
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return resp;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

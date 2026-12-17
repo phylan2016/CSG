@@ -1,0 +1,646 @@
+{
+  "Key": "DR1762842632841",
+  "Name": "APL_IMIF006",
+  "Type": "APL Code",
+  "Version": 13,
+  "Folder": "ModuleEX_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleEX_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleEX.OpenApiEX;
+
+
+
+// ==================== 전역 변수 ====================
+// IM-IF006 IMPInput 전용 전송 데이터 목록
+list<map<string, string>> impSentData = listCreate(map<string, string>);
+
+// ==================== 전역 데이터 접근 함수 ====================
+/**
+ * IMPInput 전송 데이터 초기화
+ */
+void clearIMPSentData() {
+    impSentData = listCreate(map<string, string>);
+    debug(\"[clearIMPSentData] 전역 데이터 초기화 완료\");
+}
+
+/**
+ * IMPInput 전송 데이터에 아이템 추가
+ */
+void addIMPSentData(string mstKey, string database) {
+    map<string, string> dataInfo = mapCreate(string, string);
+    mapSet(dataInfo, \"MST_KEY\", mstKey);
+    mapSet(dataInfo, \"DATABASE\", database);
+    listAdd(impSentData, dataInfo);
+    debug(\"[addIMPSentData] 추가: MST_KEY=\" + mstKey);
+}
+
+/**
+ * 현재 저장된 전송 데이터 건수 반환
+ */
+int getIMPSentDataCount() {
+    return listSize(impSentData);
+}
+
+/**
+ * IMPInput 전송 데이터 반환
+ */
+list<map<string, string>> getIMPSentData() {
+    return impSentData;
+}
+
+// ==================== IM-IF006 Request Body 생성 ====================
+bytearray setReqBodyIMIF006(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyIMIF006\";
+    
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    debug(\"[\" + methodNm + \"] [파라미터] dbname: \" + dbname + \", location: \" + location);
+    
+    bytearray ba;
+    string resultBody, database, errMsg, jsonString = null;
+    int statusCode = 200;
+    table tabHeader, tabItem, tabDetail;
+//    string piCode = \"IM-IF006\";
+    
+    // ✅ 전송 데이터 목록 초기화
+    impSentData = listCreate(map<string, string>);
+    
+    // I/F Log 관련 값 셋팅
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // ✅ PIDATE, PITIME 생성
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    // 요청 UDR 정의
+    ReqIMPInput reqUDR = udrCreate(ReqIMPInput);
+    ReqIMPInput_D d = udrCreate(ReqIMPInput_D);
+    ReqIMPInput_D_IMPInputToHInfoNAV hInfoNav = udrCreate(ReqIMPInput_D_IMPInputToHInfoNAV);
+    ReqIMPInput_D_IMPInputToIInfoNAV iInfoNav = udrCreate(ReqIMPInput_D_IMPInputToIInfoNAV);
+    ReqIMPInput_D_IMPInputToIdInfoNAV idInfoNav = udrCreate(ReqIMPInput_D_IMPInputToIdInfoNAV);
+    list<IMPHInfoNAVItem> hItems = listCreate(IMPHInfoNAVItem);
+    list<IMPIInfoNAVItem> iItems = listCreate(IMPIInfoNAVItem);
+    list<IMPIdInfoNAVItem> idItems = listCreate(IMPIdInfoNAVItem);
+    
+    try {
+        // 1️ DB Data 조회
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다. (dbname: \" + dbname + \", location: \" + location + \")\";
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        debug(\"[\" + methodNm + \"] Database 정보: \" + database);
+        
+        // 2️ 헤더 데이터 조회 (WHERE PISTAT = 'R')
+        try {
+            tabHeader = sqlPrepSelect(SQL_ZIMPMST_IMIF006_SEL, \"R\", database);
+        } catch(ExceptionDetails dbEx) {
+            statusCode = 500;
+            errMsg = \"[\" + methodNm + \"] DB SELECT Error!! : \" + \"DB SELECT 실패 (ZIMPMST): \" + dbEx.message;
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        if (tabHeader == null) {
+            statusCode = 500;
+            errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+        }
+        
+        ifData.reqCnt = tableRowCount(tabHeader);
+        debug(\"[\" + methodNm + \"] ZIMPMST 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+        
+        // ✅ 조회 결과가 0건일 때
+        if (ifData.reqCnt == 0) {
+            statusCode = 200;
+            debug(\"[\" + methodNm + \"] 조회 결과 없음 (PISTAT='R' 데이터 없음)\");
+            return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, \"조회 결과 없음\");
+        }
+        
+        // 3️ 헤더 데이터 매핑 (112개 컬럼)
+        for (int i = 0; i < ifData.reqCnt; i++) {
+            IMPHInfoNAVItem hItem = udrCreate(IMPHInfoNAVItem);
+            
+            hItem.MstKey = (string)tableGet(tabHeader, i, \"MST_KEY\");
+            hItem.MstBuho = (string)tableGet(tabHeader, i, \"MST_BUHO\");
+            hItem.MstKey1 = (string)tableGet(tabHeader, i, \"MST_KEY1\");
+            hItem.MstKey2 = (string)tableGet(tabHeader, i, \"MST_KEY2\");
+            hItem.MstChkD = (string)tableGet(tabHeader, i, \"MST_CHK_D\");
+            hItem.MstBodate = (string)tableGet(tabHeader, i, \"MST_BODATE\");
+            hItem.MstImpsan = (string)tableGet(tabHeader, i, \"MST_IMPSAN\");
+            hItem.MstImpNo = (string)tableGet(tabHeader, i, \"MST_IMP_NO\");
+            hItem.MstImpgu = (string)tableGet(tabHeader, i, \"MST_IMPGU\");
+            hItem.MstNaSan = (string)tableGet(tabHeader, i, \"MST_NA_SAN\");
+            hItem.MstNaNam = (string)tableGet(tabHeader, i, \"MST_NA_NAM\");
+            hItem.MstTongno = (string)tableGet(tabHeader, i, \"MST_TONGNO\");
+            hItem.MstTelNo = (string)tableGet(tabHeader, i, \"MST_TEL_NO\");
+            hItem.MstEmail = (string)tableGet(tabHeader, i, \"MST_EMAIL\");
+            hItem.MstSaubno = (string)tableGet(tabHeader, i, \"MST_SAUBNO\");
+            hItem.MstSdSeq = (string)tableGet(tabHeader, i, \"MST_SD_SEQ\");
+            hItem.MstZip = (string)tableGet(tabHeader, i, \"MST_ZIP\");
+            hItem.MstNaAd1 = (string)tableGet(tabHeader, i, \"MST_NA_AD1\");
+            hItem.MstNaAd2 = (string)tableGet(tabHeader, i, \"MST_NA_AD2\");
+            hItem.MstFwdNm = (string)tableGet(tabHeader, i, \"MST_FWD_NM\");
+            hItem.MstFwdCd = (string)tableGet(tabHeader, i, \"MST_FWD_CD\");
+            hItem.MstGonsa1 = (string)tableGet(tabHeader, i, \"MST_GONSA1\");
+            hItem.MstGonsa2 = (string)tableGet(tabHeader, i, \"MST_GONSA2\");
+            hItem.MstGonNo = (string)tableGet(tabHeader, i, \"MST_GON_NO\");
+            hItem.MstGoncon = (string)tableGet(tabHeader, i, \"MST_GONCON\");
+            hItem.MstSupsan = (string)tableGet(tabHeader, i, \"MST_SUPSAN\");
+            hItem.MstSupNo = (string)tableGet(tabHeader, i, \"MST_SUP_NO\");
+            hItem.MstSupiso = (string)tableGet(tabHeader, i, \"MST_SUPISO\");
+            hItem.MstSingo = (string)tableGet(tabHeader, i, \"MST_SINGO\");
+            hItem.MstTongP = (string)tableGet(tabHeader, i, \"MST_TONG_P\");
+            hItem.MstGuGu = (string)tableGet(tabHeader, i, \"MST_GU_GU\");
+            hItem.MstImpJo = (string)tableGet(tabHeader, i, \"MST_IMP_JO\");
+            hItem.MstGyulje = (string)tableGet(tabHeader, i, \"MST_GYULJE\");
+            hItem.MstJingsu = (string)tableGet(tabHeader, i, \"MST_JINGSU\");
+            hItem.MstCarNo = (string)tableGet(tabHeader, i, \"MST_CAR_NO\");
+            hItem.MstShipN = (string)tableGet(tabHeader, i, \"MST_SHIP_N\");
+            hItem.MstConSe = (string)tableGet(tabHeader, i, \"MST_CON_SE\");
+            hItem.MstGumCo = (string)tableGet(tabHeader, i, \"MST_GUM_CO\");
+            hItem.MstWeichi = (string)tableGet(tabHeader, i, \"MST_WEICHI\");
+            hItem.MstSeguan = (string)tableGet(tabHeader, i, \"MST_SEGUAN\");
+            hItem.MstGua = (string)tableGet(tabHeader, i, \"MST_GUA\");
+            hItem.MstImdate = (string)tableGet(tabHeader, i, \"MST_IMDATE\");
+            hItem.MstBanib = (string)tableGet(tabHeader, i, \"MST_BANIB\");
+            hItem.MstJukNo = (string)tableGet(tabHeader, i, \"MST_JUK_NO\");
+            hItem.MstDoNo = (string)tableGet(tabHeader, i, \"MST_DO_NO\");
+            hItem.MstMblNo = (string)tableGet(tabHeader, i, \"MST_MBL_NO\");
+            hItem.MstBLNo = (string)tableGet(tabHeader, i, \"MST_B_L_NO\");
+            hItem.MstBlBun = (string)tableGet(tabHeader, i, \"MST_BL_BUN\");
+            hItem.MstSayucd = (string)tableGet(tabHeader, i, \"MST_SAYUCD\");
+            hItem.MstSayugt = (string)tableGet(tabHeader, i, \"MST_SAYUGT\");
+            hItem.MstUnSu = (string)tableGet(tabHeader, i, \"MST_UN_SU\");
+            hItem.MstUnYo = (string)tableGet(tabHeader, i, \"MST_UN_YO\");
+            hItem.MstUscode = (string)tableGet(tabHeader, i, \"MST_USCODE\");
+            hItem.MstUseSg = (string)tableGet(tabHeader, i, \"MST_USE_SG\");
+            hItem.MstUseday = (string)tableGet(tabHeader, i, \"MST_USEDAY\");
+            hItem.MstUsetim = (string)tableGet(tabHeader, i, \"MST_USETIM\");
+            hItem.MstTukson = (string)tableGet(tabHeader, i, \"MST_TUKSON\");
+            hItem.MstSCCd = (string)tableGet(tabHeader, i, \"MST_S_C_CD\");
+            hItem.MstPoCou = (string)tableGet(tabHeader, i, \"MST_PO_COU\");
+            hItem.MstJongru = (string)tableGet(tabHeader, i, \"MST_JONGRU\");
+            hItem.MstChong = (string)tableGet(tabHeader, i, \"MST_CHONG\");
+            hItem.MstCoYn = (string)tableGet(tabHeader, i, \"MST_CO_YN\");
+            hItem.MstPriYn = (string)tableGet(tabHeader, i, \"MST_PRI_YN\");
+            hItem.MstValNo = (string)tableGet(tabHeader, i, \"MST_VAL_NO\");
+            hItem.MstTongJ = (string)tableGet(tabHeader, i, \"MST_TONG_J\");
+            hItem.MstHwayul = (string)tableGet(tabHeader, i, \"MST_HWAYUL\");
+            hItem.MstGum = (string)tableGet(tabHeader, i, \"MST_GUM\");
+            hItem.MstIndo = (string)tableGet(tabHeader, i, \"MST_INDO\");
+            hItem.MstPriSy = (string)tableGet(tabHeader, i, \"MST_PRI_SY\");
+            hItem.MstUnimK = (string)tableGet(tabHeader, i, \"MST_UNIM_K\");
+            hItem.MstSinngo = (string)tableGet(tabHeader, i, \"MST_SINNGO\");
+            hItem.MstGoKrw = (string)tableGet(tabHeader, i, \"MST_GO_KRW\");
+            hItem.MstGaKrw = (string)tableGet(tabHeader, i, \"MST_GA_KRW\");
+            hItem.MstSingog = (string)tableGet(tabHeader, i, \"MST_SINGOG\");
+            hItem.MstHuDan = (string)tableGet(tabHeader, i, \"MST_HU_DAN\");
+            hItem.MstMudNo = (string)tableGet(tabHeader, i, \"MST_MUD_NO\");
+            hItem.MstGoldYn = (string)tableGet(tabHeader, i, \"MST_GOLD_YN\");
+            hItem.MstKpYn = (string)tableGet(tabHeader, i, \"MST_KP_YN\");
+            hItem.MstGuaWo = (string)tableGet(tabHeader, i, \"MST_GUA_WO\");
+            hItem.MstGuaMi = (string)tableGet(tabHeader, i, \"MST_GUA_MI\");
+            hItem.MstGuanse = (string)tableGet(tabHeader, i, \"MST_GUANSE\");
+            hItem.MstTukso = (string)tableGet(tabHeader, i, \"MST_TUKSO\");
+            hItem.MstGyoton = (string)tableGet(tabHeader, i, \"MST_GYOTON\");
+            hItem.MstJusae = (string)tableGet(tabHeader, i, \"MST_JUSAE\");
+            hItem.MstGyoyuk = (string)tableGet(tabHeader, i, \"MST_GYOYUK\");
+            hItem.MstNongtu = (string)tableGet(tabHeader, i, \"MST_NONGTU\");
+            hItem.MstBuGua = (string)tableGet(tabHeader, i, \"MST_BU_GUA\");
+            hItem.MstBugase = (string)tableGet(tabHeader, i, \"MST_BUGASE\");
+            hItem.MstBuMyn = (string)tableGet(tabHeader, i, \"MST_BU_MYN\");
+            hItem.MstMisingo = (string)tableGet(tabHeader, i, \"MST_MISINGO\");
+            hItem.MstTotal = (string)tableGet(tabHeader, i, \"MST_TOTAL\");
+            hItem.MstKrmkc1 = (string)tableGet(tabHeader, i, \"MST_KRMKC1\");
+            hItem.MstKrmkc2 = (string)tableGet(tabHeader, i, \"MST_KRMKC2\");
+            hItem.MstKrmkc3 = (string)tableGet(tabHeader, i, \"MST_KRMKC3\");
+            hItem.MstKrmk6 = (string)tableGet(tabHeader, i, \"MST_KRMK6\");
+            hItem.MstKrmk7 = (string)tableGet(tabHeader, i, \"MST_KRMK7\");
+            hItem.MstKrmk8 = (string)tableGet(tabHeader, i, \"MST_KRMK8\");
+            hItem.MstKrmk9 = (string)tableGet(tabHeader, i, \"MST_KRMK9\");
+            hItem.MstKrmk1 = (string)tableGet(tabHeader, i, \"MST_KRMK1\");
+            hItem.MstKrmk2 = (string)tableGet(tabHeader, i, \"MST_KRMK2\");
+            hItem.MstKrmk3 = (string)tableGet(tabHeader, i, \"MST_KRMK3\");
+            hItem.MstKrmk4 = (string)tableGet(tabHeader, i, \"MST_KRMK4\");
+            hItem.MstKrmk5 = (string)tableGet(tabHeader, i, \"MST_KRMK5\");
+            hItem.MstChonra = (string)tableGet(tabHeader, i, \"MST_CHONRA\");
+            hItem.MstEcDiv = (string)tableGet(tabHeader, i, \"MST_EC_DIV\");
+            hItem.MstSelNm = (string)tableGet(tabHeader, i, \"MST_SEL_NM\");
+            hItem.MstSelCd = (string)tableGet(tabHeader, i, \"MST_SEL_CD\");
+            hItem.MstActNm = (string)tableGet(tabHeader, i, \"MST_ACT_NM\");
+            hItem.MstActCd = (string)tableGet(tabHeader, i, \"MST_ACT_CD\");
+            hItem.MstAgeNm = (string)tableGet(tabHeader, i, \"MST_AGE_NM\");
+            hItem.MstAgeCd = (string)tableGet(tabHeader, i, \"MST_AGE_CD\");
+            hItem.MstSuriD = (string)tableGet(tabHeader, i, \"MST_SURI_D\");
+            
+            listAdd(hItems, hItem);
+            
+            // ✅ 전역 변수에 저장
+            addIMPSentData(hItem.MstKey, database);
+            
+            debug(\"[\" + methodNm + \"] [ZIMPMST] R → P: MST_KEY=\" + hItem.MstKey);
+        }
+        
+        // 4️ 아이템 데이터 조회 (JOIN, WHERE m.PISTAT = 'R')
+        try {
+            tabItem = sqlPrepSelect(SQL_ZIMPSUB_IMIF006_SEL, \"R\", database);
+        } catch(ExceptionDetails itemEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZIMPSUB 조회 실패 (계속 진행): \" + itemEx.message);
+            tabItem = null;
+        }
+        
+        if (tabItem != null && tableRowCount(tabItem) > 0) {
+            int itemCnt = tableRowCount(tabItem);
+            debug(\"[\" + methodNm + \"] ZIMPSUB 조회결과 : \" + itemCnt + \" 건 조회됨.\");
+            
+            for (int j = 0; j < itemCnt; j++) {
+                IMPIInfoNAVItem iItem = udrCreate(IMPIInfoNAVItem);
+                
+                iItem.MstKey = (string)tableGet(tabItem, j, \"MST_KEY\");
+                iItem.MstBuho = (string)tableGet(tabItem, j, \"MST_BUHO\");
+                iItem.MstKey1 = (string)tableGet(tabItem, j, \"MST_KEY1\");
+                iItem.MstKey2 = (string)tableGet(tabItem, j, \"MST_KEY2\");
+                iItem.MstLineno = (string)tableGet(tabItem, j, \"MST_LINENO\");
+                iItem.MstSebNo = (string)tableGet(tabItem, j, \"MST_SEB_NO\");
+                iItem.MstGuaGu = (string)tableGet(tabItem, j, \"MST_GUA_GU\");
+                iItem.MstPname = (string)tableGet(tabItem, j, \"MST_PNAME\");
+                iItem.MstSpname = (string)tableGet(tabItem, j, \"MST_SPNAME\");
+                iItem.MstGuanG = (string)tableGet(tabItem, j, \"MST_GUAN_G\");
+                iItem.MstGuaYu = (string)tableGet(tabItem, j, \"MST_GUA_YU\");
+                iItem.MstDanSe = (string)tableGet(tabItem, j, \"MST_DAN_SE\");
+                iItem.MstIkmGu = (string)tableGet(tabItem, j, \"MST_IKM_GU\");
+                iItem.MstIkmYu = (string)tableGet(tabItem, j, \"MST_IKM_YU\");
+                iItem.MstMdlcod = (string)tableGet(tabItem, j, \"MST_MDLCOD\");
+                iItem.MstModel = (string)tableGet(tabItem, j, \"MST_MODEL\");
+                iItem.MstAttYn = (string)tableGet(tabItem, j, \"MST_ATT_YN\");
+                iItem.MstTCS = (string)tableGet(tabItem, j, \"MST_T_C_S\");
+                iItem.MstGuaWo = (string)tableGet(tabItem, j, \"MST_GUA_WO\");
+                iItem.MstGuaMi = (string)tableGet(tabItem, j, \"MST_GUA_MI\");
+                iItem.MstSunRy = (string)tableGet(tabItem, j, \"MST_SUN_RY\");
+                iItem.MstSunDa = (string)tableGet(tabItem, j, \"MST_SUN_DA\");
+                iItem.MstSuryan = (string)tableGet(tabItem, j, \"MST_SURYAN\");
+                iItem.MstSuDan = (string)tableGet(tabItem, j, \"MST_SU_DAN\");
+                iItem.MstShGi1 = (string)tableGet(tabItem, j, \"MST_SH_GI1\");
+                iItem.MstShGi2 = (string)tableGet(tabItem, j, \"MST_SH_GI2\");
+                iItem.MstShGi3 = (string)tableGet(tabItem, j, \"MST_SH_GI3\");
+                iItem.MstDocNo = (string)tableGet(tabItem, j, \"MST_DOC_NO\");
+                iItem.MstWsjNo = (string)tableGet(tabItem, j, \"MST_WSJ_NO\");
+                iItem.MstWsjNa = (string)tableGet(tabItem, j, \"MST_WSJ_NA\");
+                iItem.MstWsjGj = (string)tableGet(tabItem, j, \"MST_WSJ_GJ\");
+                iItem.MstWsjPo = (string)tableGet(tabItem, j, \"MST_WSJ_PO\");
+                iItem.MstWsjBa = (string)tableGet(tabItem, j, \"MST_WSJ_BA\");
+                iItem.MstWsjMj = (string)tableGet(tabItem, j, \"MST_WSJ_MJ\");
+                iItem.MstPumCd = (string)tableGet(tabItem, j, \"MST_PUM_CD\");
+                iItem.MstYebi1 = (string)tableGet(tabItem, j, \"MST_YEBI1\");
+                iItem.MstGungu = (string)tableGet(tabItem, j, \"MST_GUNGU\");
+                iItem.MstProdMat = (string)tableGet(tabItem, j, \"MST_PROD_MAT\");
+                iItem.MstProdRan = (string)tableGet(tabItem, j, \"MST_PROD_RAN\");
+                iItem.MstInspGb = (string)tableGet(tabItem, j, \"MST_INSP_GB\");
+                iItem.MstMulyan = (string)tableGet(tabItem, j, \"MST_MULYAN\");
+                iItem.MstMulDa = (string)tableGet(tabItem, j, \"MST_MUL_DA\");
+                iItem.MstGbGu = (string)tableGet(tabItem, j, \"MST_GB_GU\");
+                iItem.MstGbNo = (string)tableGet(tabItem, j, \"MST_GB_NO\");
+                iItem.MstGamYu = (string)tableGet(tabItem, j, \"MST_GAM_YU\");
+                iItem.MstGamAk = (string)tableGet(tabItem, j, \"MST_GAM_AK\");
+                iItem.MstSaeak = (string)tableGet(tabItem, j, \"MST_SAEAK\");
+                iItem.MstNaeGu = (string)tableGet(tabItem, j, \"MST_NAE_GU\");
+                iItem.MstNaeNo = (string)tableGet(tabItem, j, \"MST_NAE_NO\");
+                iItem.MstTGNo = (string)tableGet(tabItem, j, \"MST_T_G_NO\");
+                iItem.MstNaeYu = (string)tableGet(tabItem, j, \"MST_NAE_YU\");
+                iItem.MstNaeAk = (string)tableGet(tabItem, j, \"MST_NAE_AK\");
+                iItem.MstBuGu = (string)tableGet(tabItem, j, \"MST_BU_GU\");
+                iItem.MstBuAk = (string)tableGet(tabItem, j, \"MST_BU_AK\");
+                iItem.MstGamBu = (string)tableGet(tabItem, j, \"MST_GAM_BU\");
+                iItem.MstGuaPo = (string)tableGet(tabItem, j, \"MST_GUA_PO\");
+                iItem.MstMyuPo = (string)tableGet(tabItem, j, \"MST_MYU_PO\");
+                iItem.MstGyoGu = (string)tableGet(tabItem, j, \"MST_GYO_GU\");
+                iItem.MstGyoAk = (string)tableGet(tabItem, j, \"MST_GYO_AK\");
+                iItem.MstNonGu = (string)tableGet(tabItem, j, \"MST_NON_GU\");
+                iItem.MstNonAk = (string)tableGet(tabItem, j, \"MST_NON_AK\");
+                
+                listAdd(iItems, iItem);
+            }
+        }
+        
+        // 5️ 상세 데이터 조회 (JOIN, WHERE m.PISTAT = 'R')
+        try {
+            tabDetail = sqlPrepSelect(SQL_ZIMPSUBDTL_IMIF006_SEL, \"R\", database);
+        } catch(ExceptionDetails detailEx) {
+            debug(\"[\" + methodNm + \"] 경고: ZIMPSUB_DETAIL 조회 실패 (계속 진행): \" + detailEx.message);
+            tabDetail = null;
+        }
+        
+        if (tabDetail != null && tableRowCount(tabDetail) > 0) {
+            int detailCnt = tableRowCount(tabDetail);
+            debug(\"[\" + methodNm + \"] ZIMPSUB_DETAIL 조회결과 : \" + detailCnt + \" 건 조회됨.\");
+            
+            for (int k = 0; k < detailCnt; k++) {
+                IMPIdInfoNAVItem idItem = udrCreate(IMPIdInfoNAVItem);
+                
+                idItem.MstKey = (string)tableGet(tabDetail, k, \"MST_KEY\");
+                idItem.MstLineno = (string)tableGet(tabDetail, k, \"MST_LINENO\");
+                idItem.MstGueNo = (string)tableGet(tabDetail, k, \"MST_GUE_NO\");
+                idItem.MstBuho = (string)tableGet(tabDetail, k, \"MST_BUHO\");
+                idItem.MstKey1 = (string)tableGet(tabDetail, k, \"MST_KEY1\");
+                idItem.MstKey2 = (string)tableGet(tabDetail, k, \"MST_KEY2\");
+                idItem.MstGueke1 = (string)tableGet(tabDetail, k, \"MST_GUEKE1\");
+                idItem.MstGueke2 = (string)tableGet(tabDetail, k, \"MST_GUEKE2\");
+                idItem.MstGueke3 = (string)tableGet(tabDetail, k, \"MST_GUEKE3\");
+                idItem.MstGueke4 = (string)tableGet(tabDetail, k, \"MST_GUEKE4\");
+                idItem.MstGueke5 = (string)tableGet(tabDetail, k, \"MST_GUEKE5\");
+                idItem.MstSbun1 = (string)tableGet(tabDetail, k, \"MST_SBUN1\");
+                idItem.MstSbun2 = (string)tableGet(tabDetail, k, \"MST_SBUN2\");
+                idItem.MstSbun3 = (string)tableGet(tabDetail, k, \"MST_SBUN3\");
+                idItem.MstSuN = (string)tableGet(tabDetail, k, \"MST_SU_N\");
+                idItem.MstSuC = (string)tableGet(tabDetail, k, \"MST_SU_C\");
+                idItem.MstDanga = (string)tableGet(tabDetail, k, \"MST_DANGA\");
+                idItem.MstAmount = (string)tableGet(tabDetail, k, \"MST_AMOUNT\");
+                idItem.MstRepNo = (string)tableGet(tabDetail, k, \"MST_REP_NO\");
+                idItem.MstGueCd = (string)tableGet(tabDetail, k, \"MST_GUE_CD\");
+                
+                listAdd(idItems, idItem);
+            }
+        }
+        
+        // 6️ 상태 UPDATE (R → P)
+        for (int i = 0; i < ifData.reqCnt; i++) {
+            string mstKey = (string)tableGet(tabHeader, i, \"MST_KEY\");
+            
+            try {
+                int updCnt = sqlPrepUpdate(
+                    SQL_ZIMPMST_IMIF006_UP,
+                    \"P\",        // PISTAT = 'P' (Processing)
+                    piDate,     // PIDATE
+                    piTime,     // PITIME
+                    mstKey,     // WHERE MST_KEY = ?
+                    database
+                );
+                
+                if(updCnt < 0) {
+                    debug(\"[\" + methodNm + \"] 경고: UPDATE 실패 (MST_KEY=\" + mstKey + \", rows=\" + updCnt + \")\");
+                }
+            } catch(ExceptionDetails updEx) {
+                debug(\"[\" + methodNm + \"] 경고: UPDATE 예외 (MST_KEY=\" + mstKey + \"): \" + updEx.message);
+                // ✅ UPDATE 실패해도 계속 진행
+            }
+        }
+        
+        debug(\"[\" + methodNm + \"] 상태 업데이트 완료: R → P (\" + ifData.reqCnt + \"건)\");
+        
+        // 7️ 최종 UDR 구성
+        hInfoNav.results = hItems;
+        iInfoNav.results = iItems;
+        idInfoNav.results = idItems;
+        d.IMPInputToHInfoNAV = hInfoNav;
+        d.IMPInputToIInfoNAV = iInfoNav;
+        d.IMPInputToIdInfoNAV = idInfoNav;
+        reqUDR.d = d;
+        
+        ifData.resultCode = \"S\";
+        ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.reqCnt) + \" 건 조회\";
+        
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + \"예외 발생: \" + e.message;
+    }
+    
+    // JSON 생성
+    if(errMsg != null) {
+        return buildResultMsg(wflNm, instanceNm, piCode, methodNm, statusCode, errMsg);
+    } else {
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+
+
+
+bytearray buildResultMsg(string wflNm, string instanceNm, string piCode, string methodNm, int statusCode, string resultMsg) {
+    bytearray ba;
+    string piStat = \"S\";
+    string emptyJson = \"{\\\"d\\\":{\\\"IMPInputToHInfoNAV\\\":{\\\"results\\\":[]},\\\"IMPInputToIInfoNAV\\\":{\\\"results\\\":[]},\\\"IMPInputToIdInfoNAV\\\":{\\\"results\\\":[]}}}\";
+
+    if(statusCode == 200) {
+        piStat = \"S\";
+    } else {
+        piStat = \"E\";
+    }
+
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+    ifData.resultCode = piStat;
+    ifData.resultMsg = resultMsg;
+    debug(resultMsg);
+
+    // ✅ 예외 발생해도 로그만 남기고 더미 JSON 반환
+    int rtn = saveIfLog(ifData);
+
+    // ✅ 더미 JSON 반환
+    strToBA(ba, emptyJson, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 빈 응답 반환: \" + emptyJson);
+    debug(\"[\" + methodNm + \"] end ========\");
+
+    return ba;
+}
+
+
+
+// ==================== IM-IF006 응답 처리 및 상태 업데이트 ====================
+void updateIMPStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateIMPStatus\";
+    
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \", rtnCode: \" + rtnCode + \", rtnMsg: \" + rtnMsg);
+    
+    // setReqBodyIMIF006에서 저장한 전역 데이터 가져오기
+    list<map<string, string>> dataList = getIMPSentData();
+    
+    if(dataList == null || listSize(dataList) == 0) {
+        debug(\"[\" + methodNm + \"] 경고: 업데이트할 데이터가 없습니다.\");
+        debug(\"  → setReqBodyIMIF006에서 impSentData에 데이터를 저장하지 않았거나\");
+        debug(\"  → 이미 초기화되었을 수 있습니다.\");
+        debug(\"========================================\");
+        return;
+    }
+    
+    // ✅ finalStatus에 따라 PISTAT 값 결정
+    string piStat = \"\";
+    if(finalStatus == \"S\") {
+        piStat = \"S\";  // 성공
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 성공 → PISTAT='S'로 업데이트\");
+    } else if(finalStatus == \"E\") {
+        piStat = \"R\";  // 실패 → 재전송 대상
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 실패 → PISTAT='R'로 복원 (재전송 대상)\");
+    } else {
+        debug(\"[\" + methodNm + \"] 경고: 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        piStat = \"R\";
+    }
+    
+    // ✅ PIDATE, PITIME 생성
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    int totalCnt = listSize(dataList);
+    debug(\"[\" + methodNm + \"] 처리 대상: setReqBodyIMIF006에서 SELECT한 \" + totalCnt + \"건\");
+    
+    int successCnt = 0;
+    int failCnt = 0;
+    int skipCnt = 0;
+    
+    // SELECT 결과를 기반으로 각 레코드 UPDATE
+    for(int i = 0; i < totalCnt; i++) {
+        map<string, string> data = listGet(dataList, i);
+        
+        string mstKey = mapGet(data, \"MST_KEY\");
+        string database = mapGet(data, \"DATABASE\");
+        
+        debug(\"----------------------------------------\");
+        debug(\"[\" + methodNm + \"] 처리 중 \" + (i + 1) + \"/\" + totalCnt);
+        debug(\"  MST_KEY: \" + mstKey);
+        debug(\"  PICODE: IM-IF006\");
+        debug(\"  PISTAT: \" + piStat + \" (finalStatus: \" + finalStatus + \")\");
+        debug(\"  PIDATE: \" + piDate);
+        debug(\"  PITIME: \" + piTime);
+        
+        // 필수 필드 검증
+        if(mstKey == null || strTrim(mstKey) == \"\") {
+            debug(\"[\" + methodNm + \"] 스킵: 필수 필드 누락\");
+            skipCnt = skipCnt + 1;
+            continue;
+        }
+        
+        try {
+            int rows = sqlPrepUpdate(
+                SQL_ZIMPMST_IMIF006_RESULT,  // ✅ 응답 전용 쿼리
+                \"IM-IF006\",                  // PICODE
+                piStat,                      // PISTAT (S 또는 R)
+                piDate,                      // PIDATE (YYYYMMDD)
+                piTime,                      // PITIME (HHMMSS)
+                mstKey,                      // WHERE MST_KEY = ?
+                database
+            );
+            
+            // UPDATE 결과 확인
+            if(rows >= 0) {
+                if(rows > 0) {
+                    successCnt = successCnt + 1;
+                    debug(\"[\" + methodNm + \"] 성공: ZIMPMST 업데이트 완료 (\" + rows + \"건) → PISTAT='\" + piStat + \"'\");
+                } else {
+                    debug(\"[\" + methodNm + \"] 경고: 업데이트할 레코드가 없음 (rows=0)\");
+                    skipCnt = skipCnt + 1;
+                }
+            } else {
+                debug(\"[\" + methodNm + \"] 실패: ZIMPMST 업데이트 실패 (rows=\" + rows + \")\");
+                failCnt = failCnt + 1;
+            }
+            
+        } catch(ExceptionDetails e) {
+            debug(\"[\" + methodNm + \"] 예외: ZIMPMST | \" + e.message);
+            failCnt = failCnt + 1;
+        }
+    }
+    
+    // 최종 통계
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"  PISTAT 업데이트: '\" + piStat + \"' (finalStatus: \" + finalStatus + \")\");
+    debug(\"  총 처리: \" + totalCnt + \"건\");
+    debug(\"  성공: \" + successCnt + \"건\");
+    debug(\"  실패: \" + failCnt + \"건\");
+    debug(\"  스킵: \" + skipCnt + \"건\");
+    debug(\"========================================\");
+    
+    // I/F 로그 저장
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = piDate + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(piDate, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    if(failCnt > 0) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = \"IMPInput 상태 업데이트 실패 - 성공:\" + printIntPrettyFormat(successCnt) + \" 실패:\" + printIntPrettyFormat(failCnt);
+    } else {
+        if(finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.resultMsg = \"SUCCESS : IMPInput 상태 업데이트 완료(S) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = \"IMPInput SAP 전송 실패(R 복원) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        }
+    }
+    
+    ifData.resData = \"finalStatus=\" + finalStatus + \", piStat=\" + piStat + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] I/F 로그 saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    
+    // ✅ UPDATE 완료 후 전역 데이터 초기화
+    clearIMPSentData();
+    debug(\"[\" + methodNm + \"] 초기화: UPDATE 완료 - 전역 데이터 초기화 (다음 요청 준비)\");
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

@@ -1,0 +1,322 @@
+{
+  "Key": "DR1789696891827",
+  "Name": "APL_Mailing_Html_Format",
+  "Type": "APL Code",
+  "Version": 9,
+  "Folder": "Monitor_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+final string PROVIDER_STATUS_REPORT_HTML_FORMAT = 
+    \"<!DOCTYPE html>\\n\" + 
+    \"<html>\\n\" + 
+    \"<head>\\n\" + 
+    \"    <meta charset=\\\"UTF-8\\\">\\n\" + 
+    \"    <title>_TITLE_</title>\\n\" + 
+    \"</head>\\n\" + 
+    \"<body style=\\\"margin:0; padding:20px; font-family:Arial, 'Malgun Gothic', sans-serif; color:#333333; background-color:#ffffff;\\\">\\n\" + 
+    \"\\n\" + 
+    \"<div style=\\\"max-width:700px; margin:0 auto;\\\">\\n\" + 
+    \"\\n\" + 
+    \"    <h2 style=\\\"margin-bottom:20px; color:#222222;\\\">_HEADER_</h2>\\n\" + 
+    \"\\n\" + 
+    \"    <div style=\\\"margin-bottom:15px; padding:12px 15px; background-color:#f5f5f5; border-left:4px solid #555555;\\\">\\n\" + 
+    \"        <strong>DR 시스템 : </strong>_SYSTEM_ID_(_SYSTEM_NAME_)</div>\\n\" + 
+    \"\\n\" + 
+    \"    <table style=\\\"width:100%; border-collapse:collapse; font-size:14px;\\\">\\n\" + 
+    \"        <thead>\\n\" + 
+    \"            <tr style=\\\"background-color:#eeeeee;\\\">\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:left;\\\">\\n\" + 
+    \"                    Module\\n\" + 
+    \"                </th>\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:center;\\\">\\n\" + 
+    \"                    상태\\n\" + 
+    \"                </th>\\n\" + 
+    \"            </tr>\\n\" + 
+    \"        </thead>\\n\" + 
+    \"\\n\" + 
+    \"        <tbody>\\n\" + 
+    \"        _BODY_CONTENT_\\n\" + 
+    \"        </tbody>\\n\" + 
+    \"    </table>\\n\" + 
+    \"</div>\\n\" + 
+    \"</body>\\n\" + 
+    \"</html> \";
+
+final string PROVIDER_STATUS_REPORT_BODY_CONTENT_HTML_FORMAT = 
+    \"            <tr>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd;\\\">_WORKFLOW_NAME_</td>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd; text-align:center; color:#d32f2f; font-weight:bold;\\\">_STATUS_</td>\\n\" + 
+    \"            </tr>\\n\";
+
+
+final string NEED_TO_CHECK_PROVIDER_SERVICE =
+    \"<!DOCTYPE html> \" + 
+    \"<html> \" + 
+    \"<head> \" + 
+    \"    <meta charset=\\\"UTF-8\\\"> \" + 
+    \"    <title>_TITLE_</title> \" + 
+    \"</head> \" + 
+    \"<body style=\\\"margin:0; padding:20px; font-family:Arial, 'Malgun Gothic', sans-serif; color:#333333; background-color:#ffffff;\\\"> \" + 
+    \"<div style=\\\"max-width:700px; margin:0 auto;\\\"> \" + 
+    \"    <h2 style=\\\"margin:0 0 20px 0; color:#222222;\\\"> \" + 
+    \"        DigitalRoute _TITLE_ \" + 
+    \"    </h2> \" + 
+    \"    <div style=\\\"margin-bottom:20px; padding:14px 16px; background-color:#f5f5f5; border-left:4px solid #555555;\\\"> \" + 
+    \"        <strong>DR 시스템 :</strong> _SYSTEM_ \" + 
+    \"    </div> \" + 
+    \"    <table style=\\\"width:100%; border-collapse:collapse; font-size:14px; margin-bottom:20px;\\\"> \" + 
+    \"        <tr> \" + 
+    \"            <th style=\\\"width:30%; padding:12px; border:1px solid #dddddd; background-color:#eeeeee; text-align:left;\\\"> \" + 
+    \"                항목 \" + 
+    \"            </th> \" + 
+    \"            <th style=\\\"padding:12px; border:1px solid #dddddd; background-color:#eeeeee; text-align:left;\\\"> \" + 
+    \"                내용 \" + 
+    \"            </th> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Service \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _WORKFLOW_NAME_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Service 상태 \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd; color:#2e7d32; font-weight:bold;\\\"> \" + 
+    \"                _STATUS_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                응답 메시지 \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd; color:#c62828; font-weight:bold;\\\"> \" + 
+    \"                _RESPONSE_MESSAGE_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"    </table> \" + 
+    \"    <div style=\\\"padding:14px 16px; background-color:#fff8e1; border:1px solid #ffe082; border-radius:4px; color:#5d4037;\\\"> \" + 
+    \"        <strong>점검 요청 :</strong> \" + 
+    \"        Service는 실행중 상태이나 요청 메시지에 대한 응답이 확인되지 않습니다. \" + 
+    \"        _WORKFLOW_NAME_ Service 및 관련 통신 상태를 점검해 주시기 바랍니다. \" + 
+    \"    </div> \" + 
+    \"    <p style=\\\"margin-top:25px; font-size:12px; color:#888888;\\\"> \" + 
+    \"        ※ 본 메일은 DigitalRoute 시스템에서 자동으로 발송되는 Service 상태 점검 알림입니다. \" + 
+    \"    </p> \" + 
+    \"</div> \" + 
+    \"</body> \" + 
+    \"</html> \";
+
+
+
+final string LONG_TIME_RUNNING_CONSUMER_SERVICE_REPORT_HTML_FORMAT = 
+    \"<!DOCTYPE html>\\n\" + 
+    \"<html>\\n\" + 
+    \"<head>\\n\" + 
+    \"    <meta charset=\\\"UTF-8\\\">\\n\" + 
+    \"    <title>_TITLE_</title>\\n\" + 
+    \"</head>\\n\" + 
+    \"<body style=\\\"margin:0; padding:20px; font-family:Arial, 'Malgun Gothic', sans-serif; color:#333333; background-color:#ffffff;\\\">\\n\" + 
+    \"\\n\" + 
+    \"<div style=\\\"max-width:700px; margin:0 auto;\\\">\\n\" + 
+    \"\\n\" + 
+    \"    <h2 style=\\\"margin-bottom:20px; color:#222222;\\\">_TITLE_</h2>\\n\" + 
+    \"\\n\" + 
+    \"    <div style=\\\"margin-bottom:15px; padding:12px 15px; background-color:#f5f5f5; border-left:4px solid #555555;\\\">\\n\" + 
+    \"        <strong>DR 시스템 : </strong>_SYSTEM_ID_(_SYSTEM_NAME_)</div>\\n\" + 
+    \"\\n\" + 
+    \"    <table style=\\\"width:100%; border-collapse:collapse; font-size:14px;\\\">\\n\" + 
+    \"        <thead>\\n\" + 
+    \"            <tr style=\\\"background-color:#eeeeee;\\\">\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:left;\\\">\\n\" + 
+    \"                    Module\\n\" + 
+    \"                </th>\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:center;\\\">\\n\" + 
+    \"                    상태\\n\" + 
+    \"                </th>\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:center;\\\">\\n\" + 
+    \"                    Running Time\\n\" + 
+    \"                </th>\\n\" + 
+    \"            </tr>\\n\" + 
+    \"        </thead>\\n\" + 
+    \"\\n\" + 
+    \"        <tbody>\\n\" + 
+    \"        _BODY_CONTENT_\\n\" + 
+    \"        </tbody>\\n\" + 
+    \"    </table>\\n\" + 
+    \"</div>\\n\" + 
+    \"</body>\\n\" + 
+    \"</html> \";
+
+final string LONG_TIME_RUNNING_CONSUMER_SERVICE_REPORT_BODY_CONTENT_HTML_FORMAT = 
+    \"            <tr>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd;\\\">_WORKFLOW_NAME_</td>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd; text-align:center; color:#d32f2f; font-weight:bold;\\\">_STATUS_</td>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd; text-align:center; color:#d32f2f; font-weight:bold;\\\">_RUNNING_TIME_</td>\\n\" + 
+    \"            </tr>\\n\";
+
+
+
+final string ABNORMAL_STATUS_SERVICE_REPORT_HTML_FORMAT = 
+    \"<!DOCTYPE html>\\n\" + 
+    \"<html>\\n\" + 
+    \"<head>\\n\" + 
+    \"    <meta charset=\\\"UTF-8\\\">\\n\" + 
+    \"    <title>_TITLE_</title>\\n\" + 
+    \"</head>\\n\" + 
+    \"<body style=\\\"margin:0; padding:20px; font-family:Arial, 'Malgun Gothic', sans-serif; color:#333333; background-color:#ffffff;\\\">\\n\" + 
+    \"\\n\" + 
+    \"<div style=\\\"max-width:700px; margin:0 auto;\\\">\\n\" + 
+    \"\\n\" + 
+    \"    <h2 style=\\\"margin-bottom:20px; color:#222222;\\\">_TITLE_</h2>\\n\" + 
+    \"\\n\" + 
+    \"    <div style=\\\"margin-bottom:15px; padding:12px 15px; background-color:#f5f5f5; border-left:4px solid #555555;\\\">\\n\" + 
+    \"        <strong>DR 시스템 : </strong>_SYSTEM_ID_(_SYSTEM_NAME_)</div>\\n\" + 
+    \"\\n\" + 
+    \"    <table style=\\\"width:100%; border-collapse:collapse; font-size:14px;\\\">\\n\" + 
+    \"        <thead>\\n\" + 
+    \"            <tr style=\\\"background-color:#eeeeee;\\\">\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:left;\\\">\\n\" + 
+    \"                    Module\\n\" + 
+    \"                </th>\\n\" + 
+    \"                <th style=\\\"padding:12px; border:1px solid #dddddd; text-align:center;\\\">\\n\" + 
+    \"                    상태\\n\" + 
+    \"                </th>\\n\" + 
+    \"            </tr>\\n\" + 
+    \"        </thead>\\n\" + 
+    \"\\n\" + 
+    \"        <tbody>\\n\" + 
+    \"        _BODY_CONTENT_\\n\" + 
+    \"        </tbody>\\n\" + 
+    \"    </table>\\n\" + 
+    \"</div>\\n\" + 
+    \"</body>\\n\" + 
+    \"</html> \";
+
+final string ABNORMAL_STATUS_SERVICE_REPORT_BODY_CONTENT_HTML_FORMAT = 
+    \"            <tr>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd;\\\">_WORKFLOW_NAME_</td>\\n\" + 
+    \"                <td style=\\\"padding:10px; border:1px solid #dddddd; text-align:center; color:#d32f2f; font-weight:bold;\\\">_STATUS_</td>\\n\" + 
+    \"            </tr>\\n\";
+
+
+final string ALARM_REPORT_HTML_FORMAT =
+    \"<!DOCTYPE html> \" + 
+    \"<html> \" + 
+    \"<head> \" + 
+    \"    <meta charset=\\\"UTF-8\\\"> \" + 
+    \"    <title>DigitalRoute 인터페이스 처리결과</title> \" + 
+    \"</head> \" + 
+    \"<body style=\\\"margin:0; padding:20px; font-family:Arial, 'Malgun Gothic', sans-serif; color:#333333; background-color:#ffffff;\\\"> \" + 
+    \"<div style=\\\"max-width:750px; margin:0 auto;\\\"> \" + 
+    \"    <h2 style=\\\"margin:0 0 20px 0; color:#222222;\\\"> \" + 
+    \"        DigitalRoute 인터페이스 처리결과 공유 \" + 
+    \"    </h2> \" + 
+    \"    <div style=\\\"margin-bottom:20px; padding:14px 16px; background-color:#f5f5f5; border-left:4px solid #555555;\\\"> \" + 
+    \"        <strong>DR 시스템 : </strong>_SYSTEM_ID_(_SYSTEM_NAME_)</div> \" + 
+    \"    <div style=\\\"margin-bottom:20px; padding:16px; background-color:#fff3f3; border:1px solid #efb0b0; border-radius:4px;\\\"> \" + 
+    \"        <div style=\\\"font-size:16px; font-weight:bold; color:#c62828; margin-bottom:10px;\\\"> \" + 
+    \"            🔴 인터페이스 처리 오류 발생 \" + 
+    \"        </div> \" + 
+    \"        <div style=\\\"line-height:1.7;\\\"> \" + 
+    \"            <strong>_SERVICE_NAME_</strong> 인터페이스 처리 시 에러가 발생하였습니다. \" + 
+    \"        </div> \" + 
+    \"    </div> \" + 
+    \"    <table style=\\\"width:100%; border-collapse:collapse; font-size:14px; margin-bottom:20px;\\\"> \" + 
+    \"        <tr> \" + 
+    \"            <th style=\\\"width:30%; padding:12px; border:1px solid #dddddd; background-color:#eeeeee; text-align:left;\\\"> \" + 
+    \"                항목 \" + 
+    \"            </th> \" + 
+    \"            <th style=\\\"padding:12px; border:1px solid #dddddd; background-color:#eeeeee; text-align:left;\\\"> \" + 
+    \"                내용 \" + 
+    \"            </th> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                I/F 발생시각 \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _OCCURRED_TIME_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Workflow Name \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _WORKFLOW_NAME_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Instance Name \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _INSTANCE_NAME_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                PI Code \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd; font-weight:bold;\\\"> \" + 
+    \"                _PI_CODE_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Source System \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _SRC_SYSTEM_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"        <tr> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                Target System \" + 
+    \"            </td> \" + 
+    \"            <td style=\\\"padding:12px; border:1px solid #dddddd;\\\"> \" + 
+    \"                _TRGT_SYSTEM_ \" + 
+    \"            </td> \" + 
+    \"        </tr> \" + 
+    \"    </table> \" + 
+    \"    <div style=\\\"margin-bottom:20px;\\\"> \" + 
+    \"        <div style=\\\"padding:12px 15px; background-color:#eeeeee; border:1px solid #dddddd; font-weight:bold;\\\"> \" + 
+    \"            오류 메시지 \" + 
+    \"        </div> \" + 
+    \"        <div style=\\\"padding:15px; background-color:#fafafa; border:1px solid #dddddd; border-top:none; font-family:Consolas, 'Courier New', monospace; font-size:13px; line-height:1.6; word-break:break-word; color:#b71c1c;\\\"> \" + 
+    \"            _ERROR_MSG_ \" + 
+    \"        </div> \" + 
+    \"    </div> \" + 
+    \"    <div style=\\\"margin-bottom:20px;\\\"> \" + 
+    \"        <div style=\\\"padding:12px 15px; background-color:#eeeeee; border:1px solid #dddddd; font-weight:bold;\\\"> \" + 
+    \"            오류 데이터 \" + 
+    \"        </div> \" + 
+    \"        <div style=\\\"padding:15px; background-color:#fafafa; border:1px solid #dddddd; border-top:none; font-family:Consolas, 'Courier New', monospace; font-size:13px; line-height:1.6; word-break:break-word; color:#b71c1c;\\\"> \" + 
+    \"            _ERROR_DATA_ \" + 
+    \"        </div> \" + 
+    \"    </div> \" + 
+    \"</div> \" + 
+    \"</body> \" + 
+    \"</html> \";
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

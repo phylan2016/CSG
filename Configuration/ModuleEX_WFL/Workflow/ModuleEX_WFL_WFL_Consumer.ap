@@ -1,0 +1,1752 @@
+{
+  "Key": "DR1760319692613",
+  "Name": "WFL_Consumer",
+  "Type": "Workflow",
+  "Version": 42,
+  "Folder": "ModuleEX_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "12"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Code",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "DESC",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "URI",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "UserID",
+        "fieldType": "String",
+        "name": "UserID",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "UserPWD",
+        "fieldType": "String",
+        "name": "UserPWD",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "sap-client",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetSystem",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "DbName",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetSystem",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Location",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "externalReferenceProfile": {
+      "folder": "Common_External",
+      "key": "DR1780903467817",
+      "name": "EXT_Workflow",
+      "type": "External Reference Profile",
+      "$Version": 1.0
+    },
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Code",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "DESC",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "URI",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserID",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserPWD",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "sap-client",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "DbName",
+        "nodeId": 284174678,
+        "nodeName": "TargetSystem",
+        "section": "TargetSystem",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Location",
+        "nodeId": 284174678,
+        "nodeName": "TargetSystem",
+        "section": "TargetSystem",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "baseURL",
+        "nodeId": 1692236541,
+        "nodeName": "SAP",
+        "section": "main",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF004",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "송신 건 전송 결과 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/RESULTInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 1,
+        "instanceName": "TransResult",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF003",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "입금통지서 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/CREADVInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 2,
+        "instanceName": "CREADVInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF005",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "수수료 납부 내역서 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/FINBILInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 3,
+        "instanceName": "FINBILInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF001",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "일반응답(오류통보)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/GENRESInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "CSG",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 4,
+        "instanceName": "GENRESInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF008",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "입금통지서",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/CREADVSHInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 5,
+        "instanceName": "CREADVSHInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF011",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥)GENRES일반응답(오류통보)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/GENRESSHInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 6,
+        "instanceName": "GENRESSHInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF010",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥) FINBIL계산서 수신(KTNET(은행)-> ERP) 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/FINBILSHInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 7,
+        "instanceName": "FINBILSHInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "IM-IF003",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥)관세환급 지급통지(eCis -> ERP) 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/RES381InputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ECIS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 8,
+        "instanceName": "RES381Input",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "IM-IF006",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥)수입신고필증(ECIS-> ERP) 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/IMPInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ECIS",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 9,
+        "instanceName": "IMPInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF012",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥)외화획득용 구매확인서(KTNET(은행)-> ERP) 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/PCRLICInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 10,
+        "instanceName": "PCRLICInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF009",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥)출금통지서(KTNET(은행)-> ERP) 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/DEBADVInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 11,
+        "instanceName": "DEBADVInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "EX-IF013",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "(서흥) 송신 건 전송 결과 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZEX_EDI_DR_ODATA_SRV/RESULTSHInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_EX_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "KNET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "SH",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 12,
+        "instanceName": "SHInput",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "// import ultra.json;
+import ultra.http;
+import ultra.RESTClient;
+import ultra.openapi.ModuleEX.OpenApiEX;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_SetHTTP;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+//import apl.ModuleEX_APL.APL_SetReqBodyEX;
+//import apl.ModuleEX_APL.APL_SetResBodyEX;
+import apl.ModuleEX_APL.APL_ModuleEX;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+string token;
+list<string> cookieLst = listCreate(string);
+RESTRequest restReq;
+
+map<string, string> pathMap = mapCreate(string, string);
+string mdlNm, wflNm, instanceNm, uri, location, dbname;
+string clientID;
+string baseUrl, host;
+string piCode;
+string userID, userPWD;
+
+
+mimPublish(global, CONST_CODE, string);
+
+
+void stopWorkflow() {
+    setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_FINISH);
+    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+    debug(\"[wfStop 결과] \" + stopRtn);
+}
+
+
+// POST/GET 메세지 전송시 필요한 Token 저장
+synchronized void setToken(string newToken) {
+    debug(\"이전 Token : \" + token + \",  신규 Token : \" + newToken);
+    token = newToken;
+}
+
+
+// SAP 인증에 필요한 cookie 저장
+synchronized void setCookie(list<string> responseCookies) {
+    cookieLst = parseCookieHIneaderV2(responseCookies);
+}
+
+// Build one Cookie request header from every cookie returned with the token.
+synchronized string getCookieHeader() {
+    return getCookieInHeaderV2(cookieLst);
+}
+
+
+// Redirection을 위해 Request 메세지 저장
+synchronized void setRestReq(RESTRequest req) {
+    restReq = req;
+} 
+
+
+initialize {
+    pathMap = setPathMap();
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));    
+    convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    // DB 별 요청
+    dbname = (string)dynamicFieldGet(CONST_TARGETSYSTEM, CONST_DBNAME);
+    location = (string)dynamicFieldGet(CONST_TARGETSYSTEM, CONST_LOCATION);
+    
+    debug(\"[initialize] dbname: \" + dbname + \", location: \" + location);
+    // Instance별 URI 설정
+    userID = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERID);
+    userPWD = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERPWD);
+    uri = (string)dynamicFieldGet(CONST_IFINFO, CONST_URI); 
+    clientID = (string)dynamicFieldGet(CONST_IFINFO, CONST_SAP_CLIENT); 
+    piCode = (string)dynamicFieldGet(CONST_IFINFO, CONST_CODE);
+
+    mimSet(CONST_CODE, piCode);
+
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        
+        baseUrl = getSapLoadBalanceURL(mdlNm, wflNm, instanceNm, clientID);
+        host = getSapHostURL(mdlNm, wflNm, instanceNm, clientID);
+        debug(\"host : \" + host + \",  baseUrl : \" + baseUrl);
+        
+        setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_START);
+    }
+
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \",   piCode = \" + piCode + \",   uri : \" + uri + \",   sap-client : \" + clientID);
+}
+
+
+consume {
+    string reqDT;
+    reqDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    
+    if(instanceOf(input, PulseUDR)) {
+        debug(\"[trigger 발동] get token...\");
+        getToken(uri);
+    } else if(instanceOf(input, RESTCycleUDR)) {
+        RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+                
+        if(rcUDR.Error.ErrorCode != 0) {
+            debug(\"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage);
+            logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Error occurred - ErrorCode: \" + rcUDR.Error.ErrorCode + \", ErrorMessage: \" + rcUDR.Error.ErrorMessage);
+            udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+            
+            debug(\"========== 에러로 인한 인터페이스 처리 종료 ==========\");
+            stopWorkflow();
+            return;
+            
+        } else {
+            // 200/201 정상 응답 처리
+            if(rcUDR.Response.ResponseCode == 200 || rcUDR.Response.ResponseCode == 201) {
+                
+                // HEAD 요청 응답 (Token 발급)
+                if(rcUDR.Request.Method == CONST_HEAD) {
+                    debug(\"[Token 요청(Method: HEAD)에 대한 정상 응답]\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Token response OK - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    setToken(mapGet(rcUDR.Response.Header, \"x-csrf-token\"));
+                    debug(\"===== 정상 응답에서 Header의 key 값 추출 =====> \" + mapKeys(rcUDR.Response.Header));
+                    setCookie(mapGet(rcUDR.Response.HeaderV2, \"Set-Cookie\"));
+                    sendReq();
+                    return;  // Token 발급 후 종료 (상태 업데이트 없음)
+                    
+                // POST 요청 응답 (데이터 전송 결과) - 상태 업데이트 필요
+                } else if(rcUDR.Request.Method == CONST_POST) {
+                    debug(\"[POST 요청에 대한 정상 응답]\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Data response OK - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    string responseStr = baToStr(rcUDR.Response.Body, \"UTF-8\");
+                    debug(\"[POST 성공] ResponseCode: \" + rcUDR.Response.ResponseCode);
+                    
+                    // 응답 Body 로깅 (안전한 길이 체크)
+                    int bodyLen = strLength(responseStr);
+                    if(bodyLen > 500) {
+                        debug(\"[POST 응답 Body (처음 500자)] \" + strSubstring(responseStr, 0, 500) + \"...\");
+                    } else {
+                        debug(\"[POST 응답 Body] \" + responseStr);
+                    }
+                    
+                    // 200대 응답 = 성공 (S), 나머지 = 실패 (E)
+                    string finalStatus = \"S\";
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    string rtnMsg = \"SUCCESS\";
+                    
+                    debug(\"[SAP 전송 결과] 상태: 성공 (S) | ResponseCode: \" + rtnCode);
+                    
+                    // Instance별 상태 업데이트 처리 (POST 응답만 처리)
+                    updateTransResultStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+                    
+                    debug(\"========== 인터페이스 처리 완료 (성공) ==========\");
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Interface completed successfully\");
+                    stopWorkflow();
+                    return;
+                    
+                // 기타 Method 응답
+                } else {
+                    debug(\"[기타 Method 응답] Method: \" + rcUDR.Request.Method);
+                    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Other method response - Method: \" + rcUDR.Request.Method);
+                    
+                    debug(\"========== 인터페이스 처리 완료 (기타 Method) ==========\");
+                    stopWorkflow();
+                    return;
+                }
+            
+            // 400 Bad Request 처리
+            } else if(rcUDR.Response.ResponseCode == 400) {
+                logHTTP400Response(wflNm, instanceNm, rcUDR);
+                
+                // 400 에러 시에도 상태 업데이트 (실패 처리)
+                if(rcUDR.Request.Method == CONST_POST) {
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    updateTransResultStatus(wflNm, instanceNm, piCode, \"E\", rtnCode, \"Bad Request\");
+                }
+                
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+                
+                debug(\"========== 인터페이스 처리 완료 (400 에러) ==========\");
+                stopWorkflow();
+                return;
+            
+            // 기타 응답 코드 처리
+            } else {
+                debug(\"[기타 응답] ResponseCode: \" + rcUDR.Response.ResponseCode);
+                logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Other response - ResponseCode: \" + rcUDR.Response.ResponseCode);
+                
+                // POST 요청의 기타 에러 응답 처리
+                if(rcUDR.Request.Method == CONST_POST) {
+                    string rtnCode = (string)rcUDR.Response.ResponseCode;
+                    string rtnMsg = \"HTTP Error: \" + rtnCode;
+                    updateTransResultStatus(wflNm, instanceNm, piCode, \"E\", rtnCode, rtnMsg);
+                }
+                
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+                
+                debug(\"========== 인터페이스 처리 완료 (기타 에러) ==========\");
+                stopWorkflow();
+                return;
+            }
+        }
+    }
+}
+
+void getToken(string reqURI) {
+        RESTCycleUDR rcUDR = getCSRFToken(wflNm, instanceNm, host, reqURI, clientID, userID, userPWD);
+
+        if(rcUDR == null) {
+            debug(\"========== 에러로 인한 인터페이스 처리 종료 (URI 없음) ==========\");
+            stopWorkflow();
+            return;
+        } else {
+            setRestReq(rcUDR.Request);
+            udrRoute(rcUDR, CONST_ROUTE_REQ);
+        }
+}
+
+
+// POST Request 전송 함수
+void sendReq() {
+    string cookieHeader = getCookieInHeaderV2(cookieLst);
+
+    if(cookieHeader == null || strLength(cookieHeader) == 0) {
+        debug(\"[sendReq()] SAP session cookie is empty\");
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] SAP session cookie is empty\");
+        stopWorkflow();
+        return;
+    }
+
+    map<string,string> header = setHeaderPOST(clientID, userID, userPWD, host, token, cookieHeader);
+
+    // body Setting
+    bytearray body = setReqBodyEX(wflNm, instanceNm, piCode, dbname, location);
+
+    RESTCycleUDR rcUDR = sendData(wflNm, instanceNm, host, uri, null, clientID, userID, userPWD, CONST_POST, header, body, 5);
+
+    if(rcUDR == null) {
+        debug(\"========== 요청 Body 없음으로 인터페이스 처리 종료 ==========\");
+        stopWorkflow();
+        return;
+    }
+
+    setRestReq(rcUDR.Request);
+
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] data request start...\");
+    udrRoute(rcUDR, CONST_ROUTE_REQ);
+    logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] data requested..\");
+}",
+              "udrTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 210,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Trigger",
+        "ID": 33159177,
+        "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+            "Data": {
+              "center": 1.0,
+              "data": "",
+              "dataEntered": true,
+              "dataRandomData": false,
+              "dataRandomOrderSeq": false,
+              "dataRangeEnd": 10,
+              "dataRangeStart": 0,
+              "dataSequentialOrder": true,
+              "dataSequentialRange": false,
+              "dataSize": 1,
+              "dataUnit": "Bytes",
+              "intervalFixed": 1,
+              "intervalType": "Single",
+              "poissonRate": 1.0,
+              "rate": 1,
+              "start": 1,
+              "stop": 10,
+              "unit": "SECONDS",
+              "width": 1.0,
+              "$Type": "dr.PulseData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 80,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "SAP",
+        "ID": 1692236541,
+        "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+            "Data": {
+              "accessTokenURI": "",
+              "authenticationType": "Basic",
+              "baseURL": "http://localhost.com",
+              "clientAuthType": "client_secret_basic",
+              "clientID": "",
+              "clientSecret": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "grantType": "Client Credentials",
+              "maxOutStandingRequests": 100,
+              "oauthParameterList": [],
+              "oauthPassword": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "oauthUsername": "",
+              "overrideBaseURL": "",
+              "password": "DR-4-E6C2C6C6BF6AB66C797F6193CF91C165E22FF51376892C53FFC8D34139950B66",
+              "timeout": 5000,
+              "useKeyProfile": false,
+              "useTLS": false,
+              "username": "IFDR",
+              "$Type": "dr.RestData",
+              "$Version": 8.08
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 400,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Error",
+        "ID": 391832524,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+
+string wflNm, instanceNm, picode;
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));   
+    picode = (string) mimGet(CONST_MAPPING, CONST_CODE);
+}
+
+consume {
+    string piStat = \"E\";
+    string errorMsg;
+
+    RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+
+    debug(\"error response => \" + rcUDR);
+
+    if(rcUDR.Error.ErrorCode != 0) {
+        errorMsg = \"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage;
+    } else if(
+       rcUDR.Response.ResponseCode != 307
+    && rcUDR.Response.ResponseCode != 200 
+    && rcUDR.Response.ResponseCode != 201
+    ) {
+        errorMsg = \"[응답 에러] ==> 응답코드 : \" + rcUDR.Response.ResponseCode + \",  응답메세지 : \" + rcUDR.Response.Body;
+    }
+
+    saveIFErrLog(wflNm, instanceNm, picode, piStat, errorMsg);
+}",
+              "udrTypes": [
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 140,
+          "y": 280,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": 33159177,
+        "stroke": [
+          {
+            "x": 110,
+            "y": 83,
+            "$Version": 1.0
+          },
+          {
+            "x": 181,
+            "y": 83,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 1692236541,
+        "id": -5,
+        "name": "req",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 66,
+            "$Version": 1.0
+          },
+          {
+            "x": 267,
+            "y": 49,
+            "$Version": 1.0
+          },
+          {
+            "x": 314,
+            "y": 39,
+            "$Version": 1.0
+          },
+          {
+            "x": 371,
+            "y": 63,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -540133671,
+        "id": -6,
+        "name": "res",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 1692236541,
+        "stroke": [
+          {
+            "x": 371,
+            "y": 86,
+            "$Version": 1.0
+          },
+          {
+            "x": 321,
+            "y": 110,
+            "$Version": 1.0
+          },
+          {
+            "x": 280,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 239,
+            "y": 94,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 391832524,
+        "id": -7,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 215,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 222,
+            "y": 157,
+            "$Version": 1.0
+          },
+          {
+            "x": 203,
+            "y": 205,
+            "$Version": 1.0
+          },
+          {
+            "x": 166,
+            "y": 247,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_ex05"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 12,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

@@ -1,0 +1,99 @@
+{
+  "Key": "DR1753916396402",
+  "Name": "UFL_Error",
+  "Type": "Ultra Format",
+  "Version": 4,
+  "Folder": "Common_Ultra",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "external ErrDetl_Ext : terminated_by(0xA) { 
+   ascii ErrDttm      : terminated_by(\";\");
+   ascii WflNm        : terminated_by(\";\");
+   ascii AgentNm      : terminated_by(\";\");
+   ascii Module       : terminated_by(\";\");
+   ascii srcSystem    : terminated_by(\";\");
+   ascii trgtSystem   : terminated_by(\";\");
+   ascii InterfaceId  : terminated_by(\";\");
+   ascii PiCode       : terminated_by(\";\");
+   ascii PiDate       : terminated_by(\";\");
+   ascii PiTime       : terminated_by(\";\");
+   ascii ErrCd        : terminated_by(\";\");
+   ascii ErrMsg       : terminated_by(\";\"), character_encoding(\"UTF-8\");
+   ascii ErrDetlMsg   : terminated_by(\";\"), character_encoding(\"UTF-8\");
+   ascii ErrData      : terminated_by(\";\"), character_encoding(\"UTF-8\");
+   ascii CreateDT     : terminated_by(\";\");
+   ascii UpdateDT     : terminated_by(\";\");
+   ascii UserID       : terminated_by(0xA);
+};
+
+in_map ErrDetl_InMap   : external(ErrDetl_Ext), target_internal(ErrDetl_TI) { automatic; };
+decoder ErrDetl_Dec    : in_map(ErrDetl_InMap);
+
+out_map ErrDetl_OutMap : external(ErrDetl_Ext), internal(ErrDetl_TI) { automatic; };
+encoder ErrDetl_Enc    : out_map(ErrDetl_OutMap);
+
+external Error_Ext : terminated_by(0xA) { 
+   ascii wflNm        : terminated_by(\";\");
+   ascii instance     : terminated_by(\";\");
+   ascii startDttm    : terminated_by(\";\"); 
+   ascii picode       : terminated_by(\";\");
+   ascii fromSystem   : terminated_by(\";\");
+   ascii toSystem     : terminated_by(\";\");
+   ascii trgtTbl      : terminated_by(\";\");
+   ascii errSeq       : int(base10), terminated_by(\";\");
+   ascii yyyymm       : terminated_by(\";\");
+   ascii errCode      : terminated_by(\";\");
+   ascii errMsg       : terminated_by(\";\");
+   ascii errData      : terminated_by(0xA);
+};
+
+in_map Error_InMap   : external(Error_Ext), target_internal(Error_TI) { automatic; };
+decoder Error_Dec    : in_map(Error_InMap);
+
+out_map Error_OutMap : external(Error_Ext), internal(Error_TI) { automatic; };
+encoder Error_Enc    : out_map(Error_OutMap);
+
+
+
+
+
+external MailSend_Ext : terminated_by(0xA) { 
+   ascii picode         : terminated_by(\";\");
+   ascii start_dttm     : terminated_by(\";\");
+   ascii trace_id       : terminated_by(\";\"); 
+   ascii err_code       : terminated_by(\";\");
+   ascii err_msg        : terminated_by(\";\");
+   ascii err_data       : terminated_by(\";\");
+   ascii piname         : terminated_by(\";\");
+   ascii module         : terminated_by(\";\");
+   ascii wf_name        : terminated_by(\";\");
+   ascii inst_name      : terminated_by(\";\");
+   ascii src_system     : terminated_by(\";\");
+   ascii trgt_system    : terminated_by(\";\");
+   ascii wfl_type       : terminated_by(\";\");
+   ascii system         : terminated_by(\";\");
+   ascii email          : terminated_by(0xA);   
+};
+
+in_map MailSend_InMap   : external(MailSend_Ext), target_internal(MailSend_TI) { automatic; };
+decoder MailSend_Dec    : in_map(MailSend_InMap);
+
+out_map MailSend_OutMap : external(MailSend_Ext), internal(MailSend_TI) { automatic; };
+encoder MailSend_Enc    : out_map(MailSend_OutMap);
+
+",
+    "$Type": "dr.UltraFormatConfig",
+    "$Version": 2.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

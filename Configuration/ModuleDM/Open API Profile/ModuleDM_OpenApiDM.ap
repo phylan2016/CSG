@@ -1,0 +1,3221 @@
+{
+  "Key": "DR1758075452006",
+  "Name": "OpenApiDM",
+  "Type": "Open API Profile",
+  "Version": 37,
+  "Folder": "ModuleDM",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: DM Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared DM Module API specifications.
+paths:
+  # DM-IF001 기능위치 수신
+  /DR/DM/FLocationSet:
+    $ref: \"./FLocationSet.yaml#/paths/~1DR~1DM~1FLocationSet\"
+  # DM-IF002 워크센터 수신
+  /DR/DM/WCenterInfoSet:
+    $ref: \"./WCenterInfoSet.yaml#/paths/~1DR~1DM~1WCenterInfoSet\"
+  # DM-IF003 설비마스터 수신
+  /DR/DM/EquipmentSet:
+    $ref: \"./EquipmentSet.yaml#/paths/~1DR~1DM~1EquipmentSet\"
+  # DM-IF004 Dispatching 수신
+  /DR/DM/DispatchingInfoSet:
+    $ref: \"./DispatchingInfoSet.yaml#/paths/~1DR~1DM~1DispatchingInfoSet\"
+  # DM-IF005 설비 타입 수신
+  /DR/DM/StandardSet:
+    $ref: \"./StandardSet.yaml#/paths/~1DR~1DM~1StandardSet\"
+  # DM-IF006 공정 마스터 수신
+  /DR/DM/OperationSet:
+    $ref: \"./OperationSet.yaml#/paths/~1DR~1DM~1OperationSet\"
+  # DM-IF007 생산 실적 송신
+  /DR/DM/ConfirmInfoSet:
+    $ref: \"./ConfirmInfoSet.yaml#/paths/~1DR~1DM~1ConfirmInfoSet\"
+  # DM-IF008 생산 오더 수신(*******미사용*******)
+  /DR/DM/ProductionOrderSet:
+    $ref: \"./ProductionOrderSet.yaml#/paths/~1DR~1DM~1ProductionOrderSet\"
+  # DM-IF009 자재 마스터 수신
+  /DR/DM/MatDMListSet:
+    $ref: \"./MatDMListSet.yaml#/paths/~1DR~1DM~1MatDMListSet\"
+  # DM-IF010 BOM 정보 수신
+  /DR/DM/BomDMInfoSet:
+    $ref: \"./BomDMInfoSet.yaml#/paths/~1DR~1DM~1BomDMInfoSet\"
+  # DM-IF011 Routing 정보 수신
+  /DR/DM/RoutingInputSet:
+    $ref: \"./RoutingInputSet.yaml#/paths/~1DR~1DM~1RoutingInputSet\"
+  # DM-IF012 Move List 입/출고
+  /DR/DM/MoveList:
+    $ref: \"./MoveList.yaml#/paths/~1DR~1DM~1MoveList\"
+  # DM-IF013 자재 특성치 수신(Material Characteristic)
+  /DR/DM/MatClaInfoSet:
+    $ref: \"./MatClaInfoSet.yaml#/paths/~1DR~1DM~1MatClaInfoSet\"
+  # DM-IF014 Working Calendar 수신
+  /DR/DM/HdayInfoSet:
+    $ref: \"./HdayInfoSet.yaml#/paths/~1DR~1DM~1HdayInfoSet\"
+  # DM-IF015 Production Order Detail 송신
+  /DR/DM/ProductionOrderDtl:
+    $ref: \"./ProductionOrderDtl.yaml#/paths/~1DR~1DM~1ProductionOrderDtl\"
+  # DM-IF016 Get Product Master'
+  /DR/DM/ProductMaster:
+    $ref: \"./ProductMaster.yaml#/paths/~1DR~1DM~1ProductMaster\"
+  # DM-IF017 Get Model Master'
+  /DR/DM/ModelMaster:
+    $ref: \"./ModelMaster.yaml#/paths/~1DR~1DM~1ModelMaster\"
+  # DM-IF022 Due List - Inbound / Outbound Delivery 전송
+  /DR/DM/DueListSend:
+    $ref: \"./DueListSend.yaml#/paths/~1DR~1DM~1DueListSend\"
+  # DM-IF008 Production Order Header Info 전송
+  /DR/DM/ProdOrderHeader:
+    $ref: \"./ProdOrderHeader.yaml#/paths/~1DR~1DM~1ProdOrderHeader\"
+  # DM-IF018 get MSC Code 수신
+  /DR/DM/MscCodeGet:
+    $ref: \"./MscCodeGet.yaml#/paths/~1DR~1DM~1MscCodeGet\"
+  # DM-IF019 get MSC Option 수신
+  /DR/DM/MscOptionGet:
+    $ref: \"./MscOptionGet.yaml#/paths/~1DR~1DM~1MscOptionGet\"
+  # DM-IF020 설비 스테이션 가용정보 수신
+  /DR/DM/StationSet:
+    $ref: \"./StationSet.yaml#/paths/~1DR~1DM~1StationSet\"
+  # DM-IF025 Production Order Header Info 조회
+  /DR/DM/GetProdOrderHeader:
+    $ref: \"./GetProdOrderHeader.yaml#/paths/~1DR~1DM~1GetProdOrderHeader\"
+  # DM-IF026 Production Last Material Info 조회
+  /DR/DM/LastMaterialInfo:
+    $ref: \"./LastMaterialInfo.yaml#/paths/~1DR~1DM~1LastMaterialInfo\"
+  /DR/PULSE:
+    $ref: \"./Pulse.yaml#/paths/~1DR~1PULSE\"
+  /DR/DM/LastMaterialLineInfo:
+    $ref: \"./LastMaterialLineinfo.yaml#/paths/~1DR~1DM~1LastMaterialLineInfo\"
+  /DR/DM/GetProdOrderConfirm:
+    $ref: \"./GetProdOrderConfirm.yaml#/paths/~1DR~1DM~1GetProdOrderConfirm\"
+  # DM-IF029 VendorlistRecv
+  /DR/DM/VendorlistRecv:
+    $ref: \"./VendorlistRecv.yaml#/paths/~1DR~1DM~1VendorlistRecv\"
+  # DM-IF030 MoldShotCountAgg
+  /DR/DM/MoldShotCountAgg:
+    $ref: \"./MoldShotCountAgg.yaml#/paths/~1DR~1DM~1MoldShotCountAgg\"
+  # DM-IF033 Shortage Summary
+  /DR/DM/ShortageSummary:
+    $ref: \"./ShortageSummary.yaml#/paths/~1DR~1DM~1ShortageSummary\"
+  # DM-IF034 DispatchingBottomStationList
+  /DR/DM/DispatchingBottomStationList:
+    $ref: \"./DispatchingBottomStationList.yaml#/paths/~1DR~1DM~1DispatchingBottomStationList\"
+  # DM-IF035 DispatchingDataPool
+  /DR/DM/DispatchingDataPool:
+    $ref: \"./DispatchingDataPool.yaml#/paths/~1DR~1DM~1DispatchingDataPool\"
+  # DM-IF036 DispAdjHeadToHist
+  /DR/DM/DispAdjHeadToHist:
+    $ref: \"./DispAdjHeadToHist.yaml#/paths/~1DR~1DM~1DispAdjHeadToHist\"",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "BomDMInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/BomDMInfoSet:\r
+    get:\r
+      summary: 'DM-IF010 BOM 정보 수신'\r
+      description: 'DM-IF010 BOM 정보 수신(BOM INFO I/F(ODATA))결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqBomDMInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResBomDMInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqBomDMInfoSet:\r
+      type: object\r
+      properties:\r
+        Matnr:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResBomDMInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/BomDMInfoSetItem'\r
+    \r
+    #응답데이터(result)\r
+    BomDMInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        Zimat:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Maktx:\r
+          type: string\r
+        Mtart:\r
+          type: string\r
+        Wgbez:\r
+          type: string\r
+        Stlty:\r
+          type: string\r
+        Stlal:\r
+          type: string\r
+        Stlnr:\r
+          type: string\r
+        Xtlnr:\r
+          type: string\r
+        Bmeng:\r
+          type: string\r
+        Bmein:\r
+          type: string\r
+        Stlkn:\r
+          type: string\r
+        Idnrk:\r
+          type: string\r
+        Imaktx:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Stufe:\r
+          type: string\r
+        Wegxx:\r
+          type: string\r
+        Vwegx:\r
+          type: string\r
+        Imtart:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ConfirmInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ConfirmInfoSet:\r
+    post:\r
+      summary: 'DM-IF007 생산 실적 송신'\r
+      description: 'DM-IF007 생산 실적 송신 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqConfirmInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResConfirmInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqConfirmInfoSet:\r
+      type: object\r
+      properties:\r
+        ConfirmInfoSet:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ConfirmInfoSetItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResConfirmInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Zifno:\r
+              type: string\r
+            ResultType:\r
+              type: string\r
+            ResultMessage:\r
+              type: string\r
+            ConfirmInfoSet:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ConfirmInfoSetItem'\r
+\r
+    # 데이터 Item 구조\r
+    ConfirmInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Zifno:\r
+          type: string\r
+        Zgubun:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Aufnr:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Budat:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Lgort:\r
+          type: string\r
+        Zfinal:\r
+          type: string\r
+        Zdsht:\r
+          type: string\r
+        Zscdt:\r
+          type: string\r
+        Zsctm:\r
+          type: string\r
+        Zorbqty:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DispAdjHeadToHist.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/DispAdjHeadToHist:\r
+    post:\r
+      summary: 'DM-IF036 Dispatching Adjustment History'\r
+      description: 'DM-IF036 Dispatching Adjustment History 정보를 제공합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDispAdjHeadToHist'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispAdjHeadToHist'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDispAdjHeadToHist:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Adjid:\r
+              type: string\r
+            Zaseq:\r
+              type: string\r
+            Poid:\r
+              type: string\r
+            Apsid:\r
+              type: string\r
+            Dspid:\r
+              type: string\r
+            DispAdjHeadToHistNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DispAdjHeadToHistItem'\r
+\r
+    # 요청데이터 구조 정의\r
+    ResDispAdjHeadToHist:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Adjid:\r
+              type: string\r
+            Zaseq:\r
+              type: string\r
+            Poid:\r
+              type: string\r
+            Apsid:\r
+              type: string\r
+            Dspid:\r
+              type: string\r
+            ResultType:\r
+              type: string\r
+            ResultMessage:\r
+              type: string\r
+            DispAdjHeadToHistNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DispAdjHeadToHistItem'\r
+\r
+    # 데이터 Item 구조\r
+    DispAdjHeadToHistItem:\r
+      type: object\r
+      required: [Adjid, Zaseq, Poid, Apsid, Dspid]\r
+      properties:\r
+        Adjid:\r
+          type: string\r
+        Zaseq:\r
+          type: string\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Dspid:\r
+          type: string\r
+        Dsdat:\r
+          type: string\r
+        Dtype:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Zmac:\r
+          type: string\r
+        StationType:\r
+          type: string\r
+        Station:\r
+          type: string\r
+        Layer:\r
+          type: string\r
+        Shift:\r
+          type: string\r
+        Zsseq:\r
+          type: string\r
+        Rapsid:\r
+          type: string\r
+        Equnr:\r
+          type: string\r
+        Parbpl:\r
+          type: string\r
+        Pline:\r
+          type: string\r
+        Pzmac:\r
+          type: string\r
+        Pstation:\r
+          type: string\r
+        Pshift:\r
+          type: string\r
+        OrgDate:\r
+          type: string\r
+        ChgDate:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Zmold:\r
+          type: string\r
+        Zsize:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DispatchingBottomStationList.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/DispatchingBottomStationList:\r
+    post:\r
+      summary: 'DM-IF034 Dispatching Bottom Station List 수신 Interface API'\r
+      description: 'DM-IF034 Dispatching Bottom Station List 정보(DispatchingBottomStation)를 전달합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDispatchingBottomStationList'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingBottomStationList'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingBottomStationList'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingBottomStationList'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDispatchingBottomStationList:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            DispatchingBottomStationListSet:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DispatchingBottomStationListItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResDispatchingBottomStationList:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        result:\r
+          type: string\r
+    \r
+    #요청데이터(DispatchingInfoSet)\r
+    DispatchingBottomStationListItem:\r
+      type: object\r
+      properties:\r
+        Budat:\r
+          type: string\r
+        Zdsht:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Zmac:\r
+          type: string\r
+        Zch04:\r
+          type: string\r
+        Station:\r
+          type: string\r
+        Station_type:\r
+          type: string\r
+        Layer:\r
+          type: string\r
+        Equnr:\r
+          type: string\r
+        Stn_num:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DispatchingDataPool.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/DispatchingDataPool:\r
+    post:\r
+      summary: 'DM-IF035 Dispatching Data Pool 수신 Interface API'\r
+      description: 'DM-IF035 Dispatching Data Pool 정보(DispatchingDataPool)를 전달합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDispatchingDataPool'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingDataPool'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingDataPool'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingDataPool'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDispatchingDataPool:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            DispatchingDataPoolListSet:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DispatchingDataPoolItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResDispatchingDataPool:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        result:\r
+          type: string\r
+    \r
+    #요청데이터(DispatchingInfoSet)\r
+    DispatchingDataPoolItem:\r
+      type: object\r
+      properties:\r
+        Dspid: \r
+          type: string\r
+        Dsdat: \r
+          type: string\r
+        Zdsht: \r
+          type: string\r
+        Apsid: \r
+          type: string\r
+        Matnr: \r
+          type: string\r
+        Matnr_c: \r
+          type: string\r
+        Werks: \r
+          type: string\r
+        Mcs: \r
+          type: string\r
+        Color: \r
+          type: string\r
+        Ctime: \r
+          type: string\r
+        Psttr: \r
+          type: string\r
+        Meins: \r
+          type: string\r
+        Zdseq: \r
+          type: string\r
+        Arbpl: \r
+          type: string\r
+        Line: \r
+          type: string\r
+        Zmac: \r
+          type: string\r
+        Zch04: \r
+          type: string\r
+        Zmold: \r
+          type: string\r
+        Zsize: \r
+          type: string\r
+        Zsseq: \r
+          type: string\r
+        Rapsid: \r
+          type: string\r
+        Npart: \r
+          type: string\r
+        Tpart: \r
+          type: string\r
+        Ndisp: \r
+          type: string\r
+        Partno: \r
+          type: string\r
+        Aufnr: \r
+          type: string\r
+        Wsecd: \r
+          type: string\r
+        Sfcap: \r
+          type: string\r
+        Men01: \r
+          type: string\r
+        Men04: \r
+          type: string\r
+        Style: \r
+          type: string\r
+        Zsize_t: \r
+          type: string\r
+        Stmold: \r
+          type: string\r
+        Ztool: \r
+          type: string\r
+        Zpim: \r
+          type: string\r
+        Fdate: \r
+          type: string\r
+        Fline: \r
+          type: string\r
+        Gender: \r
+          type: string\r
+        Zairbag_cd: \r
+          type: string\r
+        Zairbag_col: \r
+          type: string\r
+        Zairbag_size: \r
+          type: string\r
+        Ztcount: \r
+          type: string\r
+\r
+\r
+",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DispatchingInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/DispatchingInfoSet:\r
+    post:\r
+      summary: 'DM-IF004 Dispatching 수신'\r
+      description: 'DM-IF004 Dispatching 정보(DispatchingInfo)를 전달합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDispatchingInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingInfoSet'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingInfoSet'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDispatchingInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDispatchingInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            DispatchingInfoSet:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DispatchingInfoSetItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResDispatchingInfoSet:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        result:\r
+          type: string\r
+    \r
+    #요청데이터(DispatchingInfoSet)\r
+    DispatchingInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Dspid:\r
+          type: string\r
+        Aufnr:\r
+          type: string\r
+        Zdseq:\r
+          type: string\r
+        Dsdat:\r
+          type: string\r
+        Dsseq:\r
+          type: string\r
+        Zsseq:\r
+          type: string\r
+        Rapsid:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Equnr:\r
+          type: string\r
+        Station:\r
+          type: string\r
+        Station_type:\r
+          type: string\r
+        Dmeng:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Zmold:\r
+          type: string\r
+        Ztool:\r
+          type: string\r
+        Zpim:\r
+          type: string\r
+        Ctime:\r
+          type: string\r
+        Zsizet:\r
+          type: string\r
+        Zsize:\r
+          type: string\r
+        Fdate:\r
+          type: string\r
+        Fline:\r
+          type: string\r
+        Style:\r
+          type: string\r
+        Zdsht:\r
+          type: string\r
+        Npart:\r
+          type: string\r
+        Tpart:\r
+          type: string\r
+        Zclay:\r
+          type: string\r
+        Zdcut:\r
+          type: string\r
+        Gender:\r
+          type: string\r
+        Dstdt:\r
+          type: string\r
+        Dstim:\r
+          type: string\r
+        Layer:\r
+          type: string\r
+        Partno:\r
+          type: string\r
+        Pair_qty:\r
+          type: string\r
+        Ndisp:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Matnr_c:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Zcutlr:\r
+          type: string\r
+        Zcompo_tpu:\r
+          type: string\r
+        Zairbag_cd:\r
+          type: string\r
+        Zairbag_col:\r
+          type: string\r
+        Zairbag_size:\r
+          type: string\r
+        Ztcount:\r
+          type: string\r
+        Stn_num:\r
+          type: string\r
+        Zmac:\r
+          type: string\r
+        Mcs:\r
+          type: string\r
+        Color:\r
+          type: string\r
+        Stmold:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DueListSend.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/DueListSend:\r
+    get:\r
+      summary: 'DM-IF022 Due List - STO Inbound / Outbound Delivery 전송, DM-IF023 Due List - SCO Outbound Delivery 전송'\r
+      description: 'DM-IF022 Due List - Inbound / Outbound Delivery 전송, DM-IF023 Due List - SCO Outbound Delivery 전송 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDueListSend'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDueListSend'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDueListSend:\r
+      type: object\r
+      properties:\r
+        werks:\r
+          type: string\r
+        vbeln:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResDueListSend:\r
+      type: object\r
+      properties:\r
+        odata_context:\r
+          type: string\r
+          x-json-name: \"@odata.context\"\r
+        odata_metadataEtag:\r
+          type: string\r
+          x-json-name: \"@odata.metadataEtag\"\r
+        value:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/DueListSendItem'\r
+        odata_nextLink:\r
+          type: string\r
+          x-json-name: \"@odata.nextLink\"\r
+    \r
+    #응답데이터(result)\r
+    DueListSendItem:\r
+      type: object\r
+      properties:\r
+        ebeln:\r
+          type: string\r
+        ebelp:\r
+          type: string\r
+        zinnout:\r
+          type: string\r
+        zscosto:\r
+          type: string\r
+        vgbel:\r
+          type: string\r
+        zz_seqnc:\r
+          type: string\r
+        vbeln:\r
+          type: string\r
+        posnr:\r
+          type: string\r
+        pstyv:\r
+          type: string\r
+        matnr:\r
+          type: string\r
+        lifnr:\r
+          type: string\r
+        name1:\r
+          type: string\r
+        reswk:\r
+          type: string\r
+        zz_farbpl:\r
+          type: string\r
+        zz_fline:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        zz_tarbpl:\r
+          type: string\r
+        zz_tline:\r
+          type: string\r
+        menge:\r
+          type: integer\r
+        meins:\r
+          type: string\r
+        lfdat:\r
+          type: string\r
+        uzeit:\r
+          type: string\r
+        verur:         #DM-IF022 만 사용\r
+          type: string\r
+        maktx1:\r
+          type: string\r
+        zz_style:\r
+          type: string\r
+        maktx2:\r
+          type: string\r
+        groes:\r
+          type: string\r
+        atwrt:\r
+          type: string\r
+        atwtb:\r
+          type: string\r
+        zz_vbeln:\r
+          type: string\r
+        zz_posnr:\r
+          type: string\r
+        zz_buydt:\r
+          type: string\r
+        satnr:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "EquipmentSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/EquipmentSet:\r
+    get:\r
+      summary: 'DM-IF003 설비마스터 수신'\r
+      description: 'DM-IF003 설비마스터 수신(Get Equipment Master)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqEquipmentSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResEquipmentSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqEquipmentSet:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResEquipmentSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/EquipmentSetItem'\r
+    \r
+    #응답데이터(result)\r
+    EquipmentSetItem:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+        ARBPL:\r
+          type: string\r
+        LINE:\r
+          type: string\r
+        EQTYP:\r
+          type: string\r
+        EQART:\r
+          type: string\r
+        EQUNR:\r
+          type: string\r
+        EQKTX:\r
+          type: string\r
+        ZSTAT:\r
+          type: string\r
+        TXT04:\r
+          type: string\r
+        TXT30:\r
+          type: string\r
+        TPLNR:\r
+          type: string\r
+        ZMAC:\r
+          type: string\r
+        SUBMT:\r
+          type: string\r
+        ZZ_EQ_STLV1:\r
+          type: string\r
+        ZZ_EQ_STLV2:\r
+          type: string\r
+        ZZ_EQ_STN_TYPE:\r
+          type: string\r
+        ZZ_EQ_STN_QTY:\r
+          type: string\r
+        ZZ_EQ_LAY_QTY:\r
+          type: string\r
+        ZZ_EQ_INJ_QTY:\r
+          type: string\r
+        ZZ_EQ_SCR_QTY:\r
+          type: string\r
+        ZZ_EQ_MCHEAD:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "FLocationSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/FLocationSet:\r
+    get:\r
+      summary: 'DM-IF001 기능위치 수신(Get Functional Location)'\r
+      description: 'DM-IF001 기능위치 수신(Get Functional Location)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFLocationSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFLocationSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqFLocationSet:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+        AEDAT:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResFLocationSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/FLocationSetItem'\r
+    \r
+    #응답데이터(result)\r
+    FLocationSetItem:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+        TPLNR:\r
+          type: string\r
+        PLTXT:\r
+          type: string\r
+        HERST:\r
+          type: string\r
+        LEVEL:\r
+          type: string\r
+        LVCD:\r
+          type: string\r
+        LVTXT:\r
+          type: string\r
+        PROCESS:\r
+          type: string\r
+        TPLMA:\r
+          type: string\r
+        ARBPL:\r
+          type: string\r
+        LVORM:\r
+          type: string\r
+        AEDAT:\r
+          type: string\r
+        AEZET:\r
+          type: string\r
+        ZZ_DATUV:\r
+          type: string\r
+        ZZ_ASSYLINE:\r
+          type: string\r
+        ZZ_REMARK:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GetProdOrderConfirm.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/GetProdOrderConfirm:\r
+    post:\r
+      summary: 'DM-IF028 Production Order Confirm Info'\r
+      description: 'DM-IF028 Production Order Confirm Info를 조회'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProdOrderConfirm'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderConfirm'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderConfirm'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderConfirm'\r
+\r
+components:\r
+  schemas:          \r
+    # 요청데이터 구조 정의\r
+    ReqProdOrderConfirm:\r
+      type: object\r
+      properties:\r
+        SearchType:\r
+          type: string\r
+        PlantInfoSet:\r
+          type: object\r
+          properties:\r
+            Plant:\r
+              type: string\r
+        PlndtInfoSet:\r
+          type: array\r
+          items:\r
+            type: object\r
+            properties:\r
+              PlndtFrom:\r
+                type: string\r
+              PlndtTo:\r
+                type: string\r
+\r
+    ResProdOrderConfirm:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        ProdOrderConfirm:\r
+          type: object\r
+          properties:\r
+            Items:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ProdOrderConfirmItem'\r
+\r
+\r
+   # 데이터 Item 구조\r
+    ProdOrderConfirmItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        PlantCd:\r
+          type: string\r
+        Workcenter:\r
+          type: string\r
+        LineCd:\r
+          type: string\r
+        Date:\r
+          type: string\r
+        MaterialCd:\r
+          type: string\r
+        ApsIdQty:\r
+          type: number\r
+        DmQty:\r
+          type: number\r
+        Uom:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GetProdOrderHeader.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/GetProdOrderHeader:\r
+    post:\r
+      summary: 'DM-IF025 Production Order Header Info'\r
+      description: 'DM-IF025 Production Order Header Info를 조회'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProdOrderHeader'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+\r
+components:\r
+  schemas:          \r
+    # 요청데이터 구조 정의\r
+    ReqProdOrderHeader:\r
+      type: object\r
+      properties:\r
+        SearchType:\r
+          type: string\r
+        PlantInfoSet:\r
+          type: object\r
+          properties:\r
+            Werks:\r
+              type: string\r
+        PlndtInfoSet:\r
+          type: array\r
+          items:\r
+            type: object\r
+            properties:\r
+              PlndtFrom:\r
+                type: string\r
+              PlndtTo:\r
+                type: string\r
+\r
+    ResProdOrderHeader:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        ProdOrderHeader:\r
+          type: object\r
+          properties:\r
+            Items:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ProdOrderHeaderItem'\r
+\r
+\r
+   # 데이터 Item 구조\r
+    ProdOrderHeaderItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Menge:\r
+          type: number\r
+        YeildQty:\r
+          type: number\r
+        ScrapQty:\r
+          type: number\r
+        Meins:\r
+          type: string\r
+        OrderStatus:\r
+          type: string\r
+        CreateDate:\r
+          type: string\r
+        CreateTime:\r
+          type: string\r
+        CreateUser:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "HdayInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/HdayInfoSet:\r
+    get:\r
+      summary: 'DM-IF014 Working Calendar 수신'\r
+      description: 'DM-IF014 Working Calendar 수신 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqHdayInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResHdayInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqHdayInfoSet:\r
+      type: object\r
+      properties:\r
+        BudatFrom:\r
+          type: string\r
+        BudatTo:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResHdayInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/HdayInfoSetItem'\r
+    \r
+    #응답데이터(result)\r
+    HdayInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Zmac:\r
+          type: string\r
+        Nosht:\r
+          type: string\r
+        Budat:\r
+          type: string\r
+        Hoday:\r
+          type: string\r
+        TxtLong:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "LastMaterialInfo.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/LastMaterialInfo:\r
+    get:\r
+      summary: DM-IF026 Receive Interface API\r
+      description: \r
+      parameters:\r
+        - name: plant\r
+          in: query\r
+          schema:\r
+          type: string\r
+        - name: work_center\r
+          in: query\r
+          schema:\r
+          type: string\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialInfo'\r
+        '400':\r
+          description: Error response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialInfo'\r
+        '500':\r
+          description: Error response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialInfo'\r
+\r
+components:\r
+  schemas:\r
+# 응답 전체 구조\r
+    ResLastMaterialInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        data:\r
+          type: array\r
+          items:\r
+          $ref: '#/components/schemas/LastMaterialInfoItem'\r
+\r
+    # 개별 데이터 항목 구조\r
+    LastMaterialInfoItem:\r
+      type: object\r
+      properties:\r
+        werks:\r
+          type: string\r
+        work_center:\r
+          type: string\r
+        equnr:\r
+          type: string\r
+        stn_no:\r
+          type: string\r
+        zch02:\r
+          type: string\r
+        zch04:\r
+          type: string\r
+        zz_eq_lay_qty:\r
+          type: string\r
+        material:\r
+          type: string\r
+        prod_order:\r
+          type: string\r
+        shift:\r
+          type: string\r
+        last_date:\r
+          type: string\r
+        last_time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "LastMaterialLineinfo.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/LastMaterialLineInfo:\r
+    get:\r
+      summary: DM-IF027 Receive Interface API\r
+      description: \r
+      parameters:\r
+        - name: plant\r
+          in: query\r
+          schema:\r
+          type: string\r
+        - name: work_center\r
+          in: query\r
+          schema:\r
+          type: string\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialLineInfo'\r
+        '400':\r
+          description: Error response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialLineInfo'\r
+        '500':\r
+          description: Error response\r
+          content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ResLastMaterialLineInfo'\r
+\r
+components:\r
+  schemas:\r
+# 응답 전체 구조\r
+    ResLastMaterialLineInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        data:\r
+          type: array\r
+          items:\r
+          $ref: '#/components/schemas/LastMaterialLineInfo'\r
+\r
+    # 개별 데이터 항목 구조\r
+    LastMaterialLineInfo:\r
+      type: object\r
+      properties:\r
+        werks:\r
+          type: string\r
+        work_center:\r
+          type: string\r
+        tplnr:\r
+          type: string\r
+        material_code:\r
+          type: string\r
+        last_date:\r
+          type: string\r
+        last_time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MatClaInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MatClaInfoSet:\r
+    get:\r
+      summary: 'DM-IF013N 자재 특성치 수신'\r
+      description: 'DM-IF013 자재 특성치 수신(Material Characteristic I/F)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMatClaInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMatClaInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMatClaInfoSet:\r
+      type: object\r
+      properties:\r
+        Ersdaf:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResMatClaInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/MatClaInfoSetItem'\r
+    \r
+    #응답데이터(result)\r
+    MatClaInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Matnr:\r
+          type: string\r
+        Atnam:\r
+          type: string\r
+        Atwrt:\r
+          type: string\r
+        Atbez:\r
+          type: string\r
+        Lvorm:\r
+          type: string\r
+        Ersdaf:\r
+          type: string\r
+        Ersdat:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MatDMListSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MatDMListSet:\r
+    get:\r
+      summary: 'DM-IF009 자재 마스터 수신'\r
+      description: 'DM-IF009 자재 마스터 수신(Material Generic I/F)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMatDMListSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMatDMListSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMatDMListSet:\r
+      type: object\r
+      properties:\r
+        Ersdaf:\r
+          type: string\r
+        Ersdat:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResMatDMListSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/MatDMListSetItem'\r
+    \r
+    #응답데이터(result)\r
+    MatDMListSetItem:\r
+      type: object\r
+      properties:\r
+        Matnr:\r
+          type: string\r
+        Mtart:\r
+          type: string\r
+        Matkl:\r
+          type: string\r
+        Wgbez:\r
+          type: string\r
+        ZzMaktx:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Attyp:\r
+          type: string\r
+        Attynm:\r
+          type: string\r
+        Lvorm:\r
+          type: string\r
+        Laeda:\r
+          type: string\r
+        Ersda:\r
+          type: string\r
+        Ersdaf:\r
+          type: string\r
+        Ersdat:\r
+          type: string\r
+        Maktx:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ModelMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ModelMaster:\r
+    post:\r
+      summary: 'DM-IF017 Get Model Master'\r
+      description: 'DM-IF017 Get Model Master 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqModelMaster'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResModelMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqModelMaster:\r
+      type: object\r
+      properties:\r
+        modifiedOn:\r
+          type: string\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+          \r
+    # 응답데이터 구조 정의\r
+    ResModelMaster:\r
+      type: object\r
+      properties:\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+        totalCount:\r
+          type: integer\r
+        data:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ModelMasterItem'\r
+\r
+   # 데이터 Item 구조\r
+    ModelMasterItem:\r
+      type: object\r
+      properties:\r
+        _model_cd:\r
+          type: string\r
+        _model_name:\r
+          type: string\r
+        _model_short_nm:\r
+          type: string\r
+        _model_id:\r
+          type: string\r
+        _use_yn:\r
+          type: string\r
+        _create_dttm:\r
+          type: string\r
+        _update_dttm:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MoldShotCountAgg.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MoldShotCountAgg:\r
+    post:\r
+      summary: 'DM-IF030 Mold Shot Count Aggregation'\r
+      description: 'DM-IF030 Mold Shot Count Aggregation 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMoldShotCountAgg'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMoldShotCountAgg'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMoldShotCountAgg:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            WERKS:\r
+              type: string\r
+            MoldShotInputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/MoldShotCountAggItem'\r
+\r
+    # 요청데이터 구조 정의\r
+    ResMoldShotCountAgg:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            WERKS:\r
+              type: string\r
+            ResultType:\r
+              type: string\r
+            ResultMessage:\r
+              type: string\r
+            MoldShotInputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/MoldShotCountAggItem'\r
+\r
+    # 데이터 Item 구조\r
+    MoldShotCountAggItem:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+        WORK_DATE:\r
+          type: string\r
+        START_TIME:\r
+          type: string\r
+        END_TIME:\r
+          type: string\r
+        STN_NUM:\r
+          type: string\r
+        ZZ_PROCESS:\r
+          type: string\r
+        ZZ_LINE:\r
+          type: string\r
+        ZZ_MO_CURCNT:\r
+          type: string\r
+        PICODE:\r
+          type: string\r
+        PISTAT:\r
+          type: string\r
+        PIDATE:\r
+          type: string\r
+        PITIME:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MoveList.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MoveList:\r
+    post:\r
+      summary: Move List 입/출고\r
+      description: 'Move List 입/출고 정보를 송한 후 SAP 처리결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMoveList'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMoveList'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMoveList:\r
+      type: object\r
+      properties:\r
+        IT_INPUT:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/MoveListItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResMoveList:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            result:\r
+              type: string\r
+    \r
+    #요청데이터(MoveList)\r
+    MoveListItem:\r
+      type: object\r
+      properties:\r
+        vbeln:\r
+          type: string\r
+        posnr:\r
+          type: string\r
+        move_io_cd:\r
+          type: string\r
+        zseq:\r
+          type: string\r
+        matnr:\r
+          type: string\r
+        lfdat:\r
+          type: string\r
+        uzeit:\r
+          type: string\r
+        reswk:\r
+          type: string\r
+        farbpl:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        menge:\r
+          type: integer\r
+        meins:\r
+          type: string\r
+        arbpl:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MscCodeGet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MscCodeGet:\r
+    post:\r
+      summary: 'DM-IF018 get MSC Code'\r
+      description: 'DM-IF018 get MSC Code 전일 및 당일 변경데이터를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMscCodeGet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMscCodeGet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMscCodeGet:\r
+      type: object\r
+      properties:\r
+        FromDate:\r
+          type: string\r
+        ToDate:\r
+          type: string\r
+         \r
+    #응답데이터 구조 정의\r
+    ResMscCodeGet:\r
+      type: object\r
+      properties:\r
+        Envelope:\r
+          type: object\r
+          properties:\r
+           Body:\r
+              type: object\r
+              properties:\r
+                ApplyItemResponse:\r
+                  type: object\r
+                  properties:\r
+                    Result:\r
+                      type: object\r
+                      properties:\r
+                        Item:\r
+                          type: array\r
+                          items:\r
+                            $ref: '#/components/schemas/MscCodeGetItem'\r
+\r
+    MscCodeGetItem:\r
+      type: object\r
+      properties:\r
+        _nike_mcs_number:\r
+          type: string\r
+        modified_on:\r
+          type: string\r
+        created_on:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MscOptionGet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/MscOptionGet:\r
+    post:\r
+      summary: 'DM-IF019 get MSC Option'\r
+      description: 'DM-IF019 get MSC Option 전일 및 당일 변경데이터를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMscOptionGet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMscOptionGet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqMscOptionGet:\r
+      type: object\r
+      properties:\r
+        FromDate:\r
+          type: string\r
+        ToDate:\r
+          type: string\r
+          \r
+    #응답데이터 구조 정의\r
+    ResMscOptionGet:\r
+      type: object\r
+      properties:\r
+        Envelope:\r
+          type: object\r
+          properties:\r
+            Body:\r
+              type: object\r
+              properties:\r
+                ApplyItemResponse:\r
+                  type: object\r
+                  properties:\r
+                    Result:\r
+                      type: object\r
+                      properties:\r
+                        Item:\r
+                          type: array\r
+                          items:\r
+                            $ref: '#/components/schemas/MscOptionGetItem'\r
+\r
+    MscOptionGetItem:\r
+      type: object \r
+      properties:\r
+        mcs_option:\r
+          type: string\r
+        modified_on:\r
+          type: string\r
+        created_on:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "OperationSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/OperationSet:\r
+    post:\r
+      summary: 'DM-IF006 공정 마스터 수신(Get Operation Master)'\r
+      description: 'DM-IF006 공정 마스터 (Get Operation Master) 정보를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqOperationSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResOperationSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqOperationSet:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResOperationSet:\r
+      type: object\r
+      properties:\r
+        Envelope:\r
+          type: object\r
+          properties:\r
+            Body:\r
+              type: object\r
+              properties:\r
+                ApplyItemResponse:\r
+                  type: object\r
+                  properties:\r
+                    Result:\r
+                      type: object\r
+                      properties:\r
+                        Item:\r
+                          type: array\r
+                          items:\r
+                            $ref: '#/components/schemas/ApplyItem'\r
+    \r
+    #응답데이터(ApplyItem)\r
+    ApplyItem:\r
+      type: object\r
+      properties:\r
+        _operation_code:\r
+          type: string\r
+        _operation_name:\r
+          type: string\r
+        _sub_op_code:\r
+          type: string\r
+        _sub_op_name:\r
+          type: string\r
+        _sub_op_seq:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ProdOrderHeader.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ProdOrderHeader:\r
+    post:\r
+      summary: 'DM-IF008 Production Order Header Info'\r
+      description: 'DM-IF008 Production Order Header Info를 수신받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProdOrderHeader'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProdOrderHeader'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqProdOrderHeader:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            ProdOrderHeader:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ProdOrderHeaderItem'\r
+          \r
+    # 응답데이터 구조 정의\r
+    ResProdOrderHeader:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        result:\r
+          type: string\r
+\r
+   # 데이터 Item 구조\r
+    ProdOrderHeaderItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Podt:\r
+          type: string\r
+        Poseq:\r
+          type: string\r
+        Ptype:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Lgort:\r
+          type: string\r
+        Auart:\r
+          type: string\r
+        Zgubn:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Psttr:\r
+          type: string\r
+        Pedtr:\r
+          type: string\r
+        Gsuzs:\r
+          type: string\r
+        Gluzs:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Xmnga:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ProductMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ProductMaster:\r
+    post:\r
+      summary: 'DM-IF016 Get Product Master'\r
+      description: 'DM-IF016 Get Product Master 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProductMaster'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProductMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqProductMaster:\r
+      type: object\r
+      properties:\r
+        modifiedOn:\r
+          type: string\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+          \r
+    # 응답데이터 구조 정의\r
+    ResProductMaster:\r
+      type: object\r
+      properties:\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+        totalCount:\r
+          type: integer\r
+        data:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ProductMasterItem'\r
+\r
+   # 데이터 Item 구조\r
+    ProductMasterItem:\r
+      type: object\r
+      properties:\r
+        _product_code:\r
+          type: string\r
+        _prod_factory:\r
+          type: string\r
+        _br_prod_desc:\r
+          type: string\r
+        _br_category:\r
+          type: string\r
+        _br_dev_season:\r
+          type: string\r
+        _br_dev_style:\r
+          type: string\r
+        _br_dev_year:\r
+          type: string\r
+        classification:\r
+          type: string\r
+        _model_id:\r
+          type: string\r
+        created_on:\r
+          type: string\r
+        modified_on:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ProductionOrderDtl.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ProductionOrderDtl:\r
+    post:\r
+      summary: \"DM-IF015 Production Order Detail 송신\"\r
+      description: \"DM-IF015 Production Order Detail 송신(Production Order Detail) 정보를 송신합니다.\"\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: \"#/components/schemas/ReqProductionOrderDtl\"\r
+      responses:\r
+        \"200\":\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: \"#/components/schemas/ResProductionOrderDtl\"\r
+        \"400\":\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: \"#/components/schemas/ResProductionOrderDtl\"\r
+        \"500\":\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: \"#/components/schemas/ResProductionOrderDtl\"\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqProductionOrderDtl:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            ProductionOrderDtl:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: \"#/components/schemas/ProductionOrderDtlItem\"\r
+\r
+    #응답데이터 구조 정의\r
+    ResProductionOrderDtl:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    #요청데이터(ProductionOrderDtl)\r
+    ProductionOrderDtlItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Plndt:\r
+          type: string\r
+        Pseqe:\r
+          type: string\r
+        Ptype:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Zdseq:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Gamng:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Lgort:\r
+          type: string\r
+        Dsdat:\r
+          type: string\r
+        Zdsht:\r
+          type: string\r
+        Zdhh:\r
+          type: string\r
+        Dispo:\r
+          type: string\r
+        Disnm:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Lnnm:\r
+          type: string\r
+        Zmac:\r
+          type: string\r
+        Zmnm:\r
+          type: string\r
+        Znauf:\r
+          type: string\r
+        Znqua:\r
+          type: string\r
+        Nwerks:\r
+          type: string\r
+        Narbpl:\r
+          type: string\r
+        Zsize:\r
+          type: string\r
+        Model:\r
+          type: string\r
+        Mname:\r
+          type: string\r
+        Style:\r
+          type: string\r
+        Sname:\r
+          type: string\r
+        Gender:\r
+          type: string\r
+        Npart:\r
+          type: string\r
+        Tpart:\r
+          type: string\r
+        Mcs:\r
+          type: string\r
+        Color:\r
+          type: string\r
+        Tcolor:\r
+          type: string\r
+        Mcs_opt:\r
+          type: string\r
+        Bstmi:\r
+          type: string\r
+        Zidnr:\r
+          type: string\r
+        Maktx:\r
+          type: string\r
+        Ziroh:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Fline:\r
+          type: string\r
+        Fdate:\r
+          type: string\r
+        Farbpl:\r
+          type: string\r
+        Stlal:\r
+          type: string\r
+        Ztcount:\r
+          type: string\r
+        Patnr:\r
+          type: string\r
+        Zvendor_yn:\r
+          type: string\r
+        Zext01:\r
+          type: string\r
+        Zext02:\r
+          type: string\r
+        Zext03:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ProductionOrderSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/ProductionOrderSet:\r
+    get:\r
+      summary: 'DM-IF008 생산 오더 수신'\r
+      description: 'DM-IF008 생산 오더 수신 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProductionOrderSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProductionOrderSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqProductionOrderSet:\r
+      type: object\r
+      properties:\r
+        Plant:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResProductionOrderSet:\r
+      type: object\r
+      properties:\r
+        content:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ContentItem'\r
+        pageable:\r
+          $ref: '#/components/schemas/PageableItem'\r
+        totalElements:\r
+          type: integer\r
+        totalPages:\r
+          type: integer\r
+        last:\r
+          type: string\r
+        sort:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/SortItem'\r
+        first:\r
+          type: string\r
+        size:\r
+          type: integer\r
+        number:\r
+          type: integer\r
+        numberOfElements:\r
+          type: integer\r
+        empty:\r
+          type: string\r
+\r
+    #응답데이터(content)\r
+    ContentItem:\r
+      type: object\r
+      properties:\r
+        plant:\r
+          type: string\r
+        order:\r
+          type: string\r
+        status:\r
+          type: string\r
+        releaseStatus:\r
+          type: string\r
+        executionStatus:\r
+          type: string\r
+        orderType:\r
+          type: string\r
+        orderCategory:\r
+          type: string\r
+        material:\r
+          $ref: '#/components/schemas/MaterialItem'\r
+        bom:\r
+          $ref: '#/components/schemas/BomItem'\r
+        routing:\r
+          $ref: '#/components/schemas/RoutingItem'\r
+        productionQuantity:\r
+          type: double\r
+        productionUnitOfMeasure:\r
+          type: string\r
+        productionUnitOfMeasureObject:\r
+          $ref: '#/components/schemas/ProductionUnitOfMeasureObjectItem'\r
+        buildQuantity:\r
+          type: double\r
+        orderedQuantity:\r
+          type: double\r
+        releasedQuantity:\r
+          type: double\r
+        doneQuantity:\r
+          type: double\r
+        doneQuantityInProductionUom:\r
+          type: double\r
+        goodsReceiptQuantity:\r
+          type: double\r
+        goodsReceiptQuantityInProductionUom:\r
+          type: double\r
+        erpUnitOfMeasure:\r
+          type: string\r
+        baseUnitOfMeasureObject:\r
+          $ref: '#/components/schemas/BaseUnitOfMeasureObjectItem'\r
+        batchNumber:\r
+          type: string\r
+        priority:\r
+          type: integer\r
+        plannedStartDate:\r
+          type: string\r
+        plannedCompletionDate:\r
+          type: string\r
+        scheduledStartDate:\r
+          type: string\r
+        scheduledCompletionDate:\r
+          type: string\r
+        customValues:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/CustomValuesItem'\r
+        sfcs:\r
+          type: array\r
+          items:\r
+            sfcs: string\r
+        toleranceUnder:\r
+          type: double\r
+        minDeliveryQuantity:\r
+          type: double\r
+        toleranceOver:\r
+          type: double\r
+        maxDeliveryQuantity:\r
+          type: double\r
+        workCenters:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/WorkCentersItem'\r
+        productionVersion:\r
+          type: string\r
+        putawayStorageLocation:\r
+          type: string\r
+        erpRoutingGroup:\r
+          type: string\r
+        warehouseNumber:\r
+          type: string\r
+    \r
+    #응답데이터(material)\r
+    MaterialItem:\r
+      type: object\r
+      properties:\r
+        material:\r
+          type: string\r
+        version:\r
+          type: string\r
+        description:\r
+          type: string\r
+    \r
+    #응답데이터(bom)\r
+    BomItem:\r
+      type: object\r
+      properties:\r
+        bom:\r
+          type: string\r
+        version:\r
+          type: string\r
+        bomType:\r
+          type: string\r
+        type:\r
+          type: string\r
+    \r
+    #응답데이터(routing)\r
+    RoutingItem:\r
+      type: object\r
+      properties:\r
+        routing:\r
+          type: string\r
+        version:\r
+          type: string\r
+        routingType:\r
+          type: string\r
+        type:\r
+          type: string\r
+    \r
+    #응답데이터(productionUnitOfMeasureObject)\r
+    ProductionUnitOfMeasureObjectItem:\r
+      type: object\r
+      properties:\r
+        uom:\r
+          type: string\r
+        internalUom:\r
+          type: string\r
+        shortText:\r
+          type: string\r
+        longText:\r
+          type: string\r
+        isPrimary:\r
+          type: string\r
+    \r
+    #응답데이터(baseUnitOfMeasureObject)\r
+    BaseUnitOfMeasureObjectItem:\r
+      type: object\r
+      properties:\r
+        uom:\r
+          type: string\r
+        internalUom:\r
+          type: string\r
+        shortText:\r
+          type: string\r
+        longText:\r
+          type: string\r
+        isPrimary:\r
+          type: string\r
+    \r
+    #응답데이터(customValues)\r
+    CustomValuesItem:\r
+      type: object\r
+      properties:\r
+        attribute:\r
+          type: string\r
+        value:\r
+          type: string\r
+    \r
+    #응답데이터(workCenters)\r
+    WorkCentersItem:\r
+      type: object\r
+      properties:\r
+        workCenterRef:\r
+          type: string\r
+        workCenter:\r
+          type: string\r
+        description:\r
+          type: string\r
+    \r
+    #응답데이터(pageable)\r
+    PageableItem:\r
+      type: object\r
+      properties:\r
+        pageNumber:\r
+          type: integer\r
+        pageSize:\r
+          type: integer\r
+        sort:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/PageableSortItem'\r
+        offset:\r
+          type: integer\r
+        paged:\r
+          type: string\r
+        unpaged:\r
+          type: string\r
+    \r
+    #응답데이터(sort)\r
+    PageableSortItem:\r
+      type: object\r
+      properties:\r
+        direction:\r
+          type: string\r
+        property:\r
+          type: string\r
+        ignoreCase:\r
+          type: string\r
+        nullHandling:\r
+          type: string\r
+        descending:\r
+          type: string\r
+        ascending:\r
+          type: string\r
+    \r
+    #응답데이터(sort)\r
+    SortItem:\r
+      type: object\r
+      properties:\r
+        direction:\r
+          type: string\r
+        property:\r
+          type: string\r
+        ignoreCase:\r
+          type: string\r
+        nullHandling:\r
+          type: string\r
+        descending:\r
+          type: string\r
+        ascending:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "RoutingInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/RoutingInputSet:\r
+    get:\r
+      summary: 'DM-IF011 Routing 정보 수신'\r
+      description: 'DM-IF011 Routing 정보 수신 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqRoutingInputSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResRoutingInputSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqRoutingInputSet:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResRoutingInputSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RoutingInputSetItem'\r
+    \r
+    #응답데이터(result)\r
+    RoutingInputSetItem:\r
+      type: object\r
+      properties:\r
+        Matnr:\r
+          type: string\r
+        Plnal:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Verwe:\r
+          type: string\r
+        Statu:\r
+          type: string\r
+        Vornr:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Steus:\r
+          type: string\r
+        Ktsch:\r
+          type: string\r
+        Ltxa1:\r
+          type: string\r
+        Bmsch:\r
+          type: string\r
+        Vgw01:\r
+          type: string\r
+        Vgw02:\r
+          type: string\r
+        Vgw03:\r
+          type: string\r
+        Vgw04:\r
+          type: string\r
+        Vgw05:\r
+          type: string\r
+        Vgw06:\r
+          type: string\r
+        Usr00:\r
+          type: string\r
+        Usr01:\r
+          type: string\r
+        Usr02:\r
+          type: string\r
+        Prt01:\r
+          type: string\r
+        Prt02:\r
+          type: string\r
+        Prt03:\r
+          type: string\r
+        Prt04:\r
+          type: string\r
+        Prt05:\r
+          type: string\r
+        Prt06:\r
+          type: string\r
+        Prt07:\r
+          type: string\r
+        Prt08:\r
+          type: string\r
+        Prt09:\r
+          type: string\r
+        Prt10:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ShortageSummary.yaml",
+        "fileContent": "\r
+paths:\r
+  /DR/DM/ShortageSummary:\r
+    get:\r
+      summary: DM-IF033 Shortage Summary Interface API\r
+      description:\r
+      parameters:\r
+        - name: sumDate\r
+          in: query\r
+          schema:\r
+            type: string\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ShortageSummaryInfo'\r
+        '400':\r
+          description: Invalid request\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ShortageSummaryInfo'\r
+        '500':\r
+          description: Processing error\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ShortageSummaryInfo'\r
+\r
+components:\r
+  schemas:\r
+    # 응답 전체 구조\r
+    ShortageSummaryInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        data:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ShortageSummaryItem'\r
+\r
+    # 개별 데이터 항목 구조\r
+    ShortageSummaryItem:\r
+      type: object\r
+      properties:\r
+        sumDate:\r
+          type: string\r
+        dyseqDate:\r
+          type: string\r
+        poId:\r
+          type: string\r
+        lineCd:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        workCenter:\r
+          type: string\r
+        matnr:\r
+          type: string\r
+        poQty:\r
+          type: number\r
+        dyseqQty:\r
+          type: number\r
+        dyseqShortageQty:\r
+          type: number\r
+        dyseqYieldQty:\r
+          type: number\r
+        dyseqRemainQty:\r
+          type: number",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "StandardSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/StandardSet:\r
+    get:\r
+      summary: 'DM-IF005 설비 타입 수신(Get EQUIP TYPE)'\r
+      description: 'DM-IF005 설비 타입 수신(Get EQUIP TYPE)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqStandardSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResStandardSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqStandardSet:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResStandardSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/StandardSetItem'\r
+    \r
+    #응답데이터(result)\r
+    StandardSetItem:\r
+      type: object\r
+      properties:\r
+        STD_CODE:\r
+          type: string\r
+        STD_CODE_DESC:\r
+          type: string\r
+        STD_CODE2:\r
+          type: string\r
+        STD_CODE_DESC1:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "StationSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/StationSet:\r
+    get:\r
+      summary: 'DM-IF020 설비 스테이션 가용정보 수신'\r
+      description: 'DM-IF020 설비 스테이션 가용정보 수신(Get Equipment Station Info)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqStationSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResStationSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqStationSet:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResStationSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/StationSetItem'\r
+    \r
+    #응답데이터(result)\r
+    StationSetItem:\r
+      type: object\r
+      properties:\r
+        WERKS:\r
+            type: string\r
+        ARBPL:\r
+            type: string\r
+        LINE:\r
+            type: string\r
+        PROCESS:\r
+            type: string\r
+        TPLMA:\r
+            type: string\r
+        ZMAC:\r
+            type: string\r
+        EQUNR:\r
+            type: string\r
+        STN_NUM:\r
+            type: string\r
+        ZCH01:\r
+            type: string\r
+        ZCH02:\r
+            type: string\r
+        ZCH03:\r
+            type: string\r
+        ZCH04:\r
+            type: string\r
+        ZCH05:\r
+            type: string\r
+        ZCH06:\r
+            type: string\r
+        ZCH07:\r
+            type: string\r
+        ZCH08:\r
+            type: string\r
+        STN_LAY:\r
+            type: string\r
+        ZSTAT:\r
+            type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "VendorlistRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/VendorlistRecv:\r
+    post:\r
+      summary: 'DM-IF029 VendorlistRecv'\r
+      description: 'DM-IF029 VendorlistRecv.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqVendorlistRecv'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResVendorlistRecv'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResVendorlistRecv'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResVendorlistRecv'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqVendorlistRecv:\r
+      type: object\r
+      properties:\r
+        value:\r
+          type: array             \r
+          items:\r
+            $ref: '#/components/schemas/VendorlistRecvItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResVendorlistRecv:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+    \r
+    #요청데이터(VendorlistRecv)\r
+    VendorlistRecvItem:\r
+      type: object\r
+      properties:\r
+        Vendor:\r
+          type: string\r
+        Vendorname:\r
+          type: string\r
+       ",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "WCenterInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/DM/WCenterInfoSet:\r
+    get:\r
+      summary: 'DM-IF002 워크센터 수신(Get Work Center)'\r
+      description: 'DM-IF002 워크센터 수신(Get Work Center)결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqWCenterInfoSet'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResWCenterInfoSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqWCenterInfoSet:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+    \r
+    #응답데이터 구조 정의\r
+    ResWCenterInfoSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/WCenterInfoSetItem'\r
+    \r
+    #응답데이터(result)\r
+    WCenterInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Ktext:\r
+          type: string\r
+        Begzt:\r
+          type: string\r
+        Endzt:\r
+          type: string\r
+        Pause:\r
+          type: string\r
+        Stand:\r
+          type: string\r
+        Ortgr:\r
+          type: string\r
+        Txt:\r
+          type: string\r
+        Kostl:\r
+          type: string\r
+        Lgort:\r
+          type: string\r
+        Lvorm:\r
+          type: string\r
+        ",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

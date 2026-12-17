@@ -1,0 +1,161 @@
+{
+  "Key": "DR1774251650073",
+  "Name": "APL_SD_I_151",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleSD_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+// SD-I-151 - LMES PULL NBY GR_GI에 대한 응답 데이터 추출
+Response setRespSD_I_151(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespSD_I_151\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    string database, factory, scanDate, jsonString = null;
+    string errMsg = null;
+    date fromDTTM, toDTTM;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200;
+    table tab;
+    
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 응답 UDR 관련 Type 정의
+    Response resp = udrCreate(Response);
+    ResGRInputSet respUDR = udrCreate(ResGRInputSet);
+    ResGRInputSet_D d = udrCreate(ResGRInputSet_D);
+    ResGRInputSet_D_GRInputToGRInfoNav grInfoNav = udrCreate(ResGRInputSet_D_GRInputToGRInfoNav);
+    list<GRInputSetItem> results = listCreate(GRInputSetItem);
+
+    try {
+        // DB Data 조회하기
+        factory = (string)api.d.TargetData.Factory;
+        scanDate = (string)api.d.TargetData.ScanDate;
+//        database = PRF_DB_LMES;
+        database = getDbProfile(CONST_LMES, null, piCode);        
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            tab = sqlPrepSelect(SQL_SD_I_151, factory, scanDate, database);
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                debug(errMsg);
+            } else {
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" +  tableRowCount(tab) + \" 조회 됨.\");
+                ifData.resCnt = tableRowCount(tab);
+                for (int i = 0; i < tableRowCount(tab); i++) {
+                    GRInputSetItem result = udrCreate(GRInputSetItem);
+                    
+                    result.Factory      = (string)tableGet(tab, i, \"FAC_CODE\");
+                    result.Shipgroupid  = (string)tableGet(tab, i, \"SHP_GRP\");
+                    result.Workorderid  = (string)tableGet(tab, i, \"WORK_ORDER\");
+                    result.Orderid      = (string)tableGet(tab, i, \"ORD_ID\");
+                    result.RecvDate     = (string)tableGet(tab, i, \"REC_DATE\");
+                    result.IniShipDate  = (string)tableGet(tab, i, \"ETS_DATE\");
+                    result.ReqShipDate  = (string)tableGet(tab, i, \"RSD_DATE\");
+                    result.CGacDate     = (string)tableGet(tab, i, \"CGAC\");
+                    result.PlanDate     = (string)tableGet(tab, i, \"PLAN_DATE\");
+                    result.FinishDate   = (string)tableGet(tab, i, \"COMPLETE_DATE\");
+                    result.ScanDate     = (string)tableGet(tab, i, \"SCAN_DATE\");
+                    result.Shiptoregion = (string)tableGet(tab, i, \"DEST_CODE\");
+                    result.Billtoregion = (string)tableGet(tab, i, \"RE_COUNTRY\");
+                    result.StyleCd      = (string)tableGet(tab, i, \"STYLE_CD\");
+                    result.Gender       = (string)tableGet(tab, i, \"GEN\");
+                    result.J3asize      = (string)tableGet(tab, i, \"ORGSIZE\");
+                    result.Maktx        = (string)tableGet(tab, i, \"PO_CODE\");
+                    result.Qty          = (int)tableGet(tab, i, \"QTY\"); 
+                    result.PackQty      = (int)tableGet(tab, i, \"PACK_QTY\");
+                    strToDouble(result.DsFob, (string)tableGet(tab, i, \"DS_FOB\"));
+                    strToDouble(result.FacFob, (string)tableGet(tab, i, \"FAC_FOB\"));
+                    result.Zterm        = (string)tableGet(tab, i, \"PAY_TRM\");
+                    result.InvDate      = (string)tableGet(tab, i, \"INV_DATE\");
+                    result.InvNo        = (string)tableGet(tab, i, \"INV_NO\");
+                    result.ConNo        = (string)tableGet(tab, i, \"CON_NO\");
+                    result.Brgew        = (double)tableGet(tab, i, \"G_WEIGHT\");
+                    result.Ntgew        = (double)tableGet(tab, i, \"N_WEIGHT\");
+                    result.CbmVol       = (double)tableGet(tab, i, \"CBM_VOL\");
+
+                    listAdd(results, result);
+                }
+
+                // 최종 응답데이터
+                grInfoNav.results = results;
+                d.GRInputToGRInfoNav = grInfoNav;
+                respUDR.d = d;
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.resCnt) + \" 건 처리\";
+            }
+        }
+    } catch (ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+
+    // 에러 발생 시
+    if (errMsg != null) {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+
+        respUDR.resMsg = errMsg;
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+    } else {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+        
+        ifData.resData = jsonString;
+    }
+    // Audit 및 I/F Log
+    int rtn = saveIfLog(ifData); 
+    
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return resp;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

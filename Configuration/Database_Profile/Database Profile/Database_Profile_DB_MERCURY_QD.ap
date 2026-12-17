@@ -1,0 +1,69 @@
+{
+  "Key": "DR1755479854038",
+  "Name": "DB_MERCURY_QD",
+  "Type": "Database Profile",
+  "Version": 1,
+  "Folder": "Database_Profile",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "accessKeyID": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "advancedProperties": "",
+    "extRefData": {
+      "extRefMap": [
+        {
+          "Key": {
+            "$Value": "password",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "MERCURY_QD_PWD",
+            "$Type": "string"
+          }
+        },
+        {
+          "Key": {
+            "$Value": "url",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "MERCURY_QD_DB",
+            "$Type": "string"
+          }
+        },
+        {
+          "Key": {
+            "$Value": "username",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "MERCURY_QD_UID",
+            "$Type": "string"
+          }
+        }
+      ],
+      "extRefProfile": "DR1755478965941",
+      "$Version": 1.0
+    },
+    "genericConnection": false,
+    "ons": "",
+    "password": "DR-4-3041F8A3B92A9681B192AF5EF495DC36",
+    "port": 0,
+    "secretAccessKey": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "type": 2,
+    "url": "jdbc:sqlserver://20.20.100.20:1433;databaseName=MercuryFFSdb",
+    "userName": "sa",
+    "$Type": "dr.DRDBProfileExtRef",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from ./export_dev.20260305_160000.zip"
+}

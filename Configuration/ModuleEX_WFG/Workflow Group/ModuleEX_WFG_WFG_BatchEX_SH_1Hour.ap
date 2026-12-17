@@ -1,0 +1,290 @@
+{
+  "Key": "DR1772181700103",
+  "Name": "WFG_BatchEX_SH_1Hour",
+  "Type": "Workflow Group",
+  "Version": 4,
+  "Folder": "ModuleEX_WFG",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "member list": [
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 5,
+            "$Version": 2.0
+          },
+          "Workflow name": "CREADVSHInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 6,
+            "$Version": 2.0
+          },
+          "Workflow name": "GENRESSHInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 7,
+            "$Version": 2.0
+          },
+          "Workflow name": "FINBILSHInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 8,
+            "$Version": 2.0
+          },
+          "Workflow name": "RES381Input",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 9,
+            "$Version": 2.0
+          },
+          "Workflow name": "IMPInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 10,
+            "$Version": 2.0
+          },
+          "Workflow name": "PCRLICInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 11,
+            "$Version": 2.0
+          },
+          "Workflow name": "DEBADVInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleEX_WFL",
+          "key": "DR1760319692613",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleEX_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1760319692613",
+            "INSTANCE_ID": 12,
+            "$Version": 2.0
+          },
+          "Workflow name": "SHInput",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      }
+    ],
+    "group sched": {
+      "Dayplans, run": [
+        {
+          "Start t. o. d.": {
+            "Hour": 0,
+            "Minute": 0,
+            "Second": 0,
+            "$Version": 1.0
+          },
+          "Stop t. o. d. ": {
+            "Hour": 23,
+            "Minute": 59,
+            "Second": 59,
+            "$Version": 1.0
+          },
+          "Interval hours": 1,
+          "Interval minutes": 0,
+          "Interval seconds": 3600,
+          "Interval milli seconds": 3600000,
+          "Shall execute ": true,
+          "Start t. o. d seconds": 0,
+          "Start t. o. d milli seconds": 0,
+          "Stop t. o. d seconds": 86399,
+          "$Type": "dr.DailyDP",
+          "$Version": 1.0
+        }
+      ],
+      "Dayplans, not run": [],
+      "$Version": 1.0
+    },
+    "max running": 0,
+    "delay": 0,
+    "primary type": "Realtime",
+    "exeSetting": {
+      "distributionType": "Round Robin",
+      "enabled": false,
+      "executionGroups": [],
+      "$Version": 1.0
+    },
+    "continuous exec": false,
+    "ecd": "",
+    "$Type": "dr.GroupData",
+    "$Version": 5.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

@@ -1,0 +1,179 @@
+{
+  "Key": "DR1761898215034",
+  "Name": "APL_DMIF012",
+  "Type": "APL Code",
+  "Version": 10,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import apl.Common_APL.APL_Func_Common;
+
+
+// ==================== Move List 입/출고 응답 처리 메인 함수 ====================
+void procesDMIF012(string wflNm, string instanceNm, string  piCode, int resCode, bytearray baBody) {
+    string methodNm = \"procesDMIF012\";
+    int rtn;
+//    string piCode = \"DM-IF012\";
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);    
+
+    // 응답 Body 파싱
+    string strBody = baToStr(baBody, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 응답 Body ==> \" + strBody);
+
+    if(resCode == 200) {
+        rtn = sqlPrepUpdate(SQL_DMIF012_RESULT, \"S\", \"P\", database);  
+    } else {
+        string errMsg = \"HTTP Error!! resCode ==> \" + resCode;
+        debug(\"[\" + methodNm + \"] \" + errMsg);
+        rtn = sqlPrepUpdate(SQL_DMIF012_RESULT, \"R\", \"P\", database);
+        string piStat = \"E\";
+
+        if(isNull(strBody) == true) {
+            strBody = errMsg;
+        }
+
+        saveIFErrLog(null, null, piCode, piStat, strBody);
+    }
+
+    return;
+}
+
+
+// MMIF001 Move List 입/출고에 대한 요청 Body 생성
+bytearray setReqBodyDMIF012(string wflNm,  string instanceNm, string piCode, string tmp) {
+    string methodNm = \"setReqBodyDMIF012\";
+    debug(\"[\" + methodNm + \"] start ========\");
+    bytearray ba;
+    string reqDttm;
+    string resultBody, database, errMsg, jsonString = null;
+    string ifDate, ifTime;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200, reqCnt;
+    table tab;
+    int fetchedCount = 0;
+
+    // I/F Log 관련 값 셋팅    
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+
+    ifDate = strSubstring(reqDttm, 0,8);
+    ifTime = strSubstring(reqDttm, 8,14);
+    // 요청 UDR 관련 Type 정의
+    ReqMoveList respUDR = udrCreate(ReqMoveList);
+    
+    list<MoveListItem> results = listCreate(MoveListItem);
+    
+    try {
+        // DB Data 조회하기
+//        database = \"Database_Profile.DB_POSTGRE_MESEDU\";
+        database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+
+        debug(\"[\" + methodNm + \"] DB database : \" + database) ;
+
+
+        if(database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        }else {
+            int rtn = sqlPrepUpdate(SQL_DMIF012_STAT, \"P\", ifDate, ifTime,\"R\", database); 
+            debug(\"[\" + methodNm + \"] DB 처리대상 Update 결과 (rtn) ==> \"+ rtn) ;
+            tab = sqlPrepSelect(SQL_DMIF012, \"P\", database);
+            if(tab == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다\";
+                debug(debugMsg);
+            }else {
+                fetchedCount = tableRowCount(tab);
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" + tableRowCount(tab) + \" 조회 됨.\");
+                // 처리중으로 Update
+                for(int i=0; i<tableRowCount(tab); i++) {
+                    MoveListItem result = udrCreate(MoveListItem);
+
+                    result.vbeln   = (string)tableGet(tab, i, \"vbeln\");
+                    result.posnr   = (string)tableGet(tab, i, \"posnr\");
+                    result.move_io_cd = (string)tableGet(tab, i, \"move_io_cd\");
+                    result.zseq    = (string)tableGet(tab, i, \"zseq\");
+                    result.matnr   = (string)tableGet(tab, i, \"matnr\");
+                    result.lfdat   = (string)tableGet(tab, i, \"lfdat\");
+                    result.uzeit   = (string)tableGet(tab, i, \"uzeit\");
+                    result.reswk   = (string)tableGet(tab, i, \"reswk\");
+                    result.farbpl  = (string)tableGet(tab, i, \"farbpl\");
+                    result.werks   = (string)tableGet(tab, i, \"werks\");
+                    result.menge   = (int)tableGet(tab, i, \"menge\");
+                    result.meins   = (string)tableGet(tab, i, \"meins\");
+                    result.arbpl   = (string)tableGet(tab, i, \"arbpl\");
+                    
+                    listAdd(results, result);
+                }
+
+                // 최종 요청데이터
+                respUDR.IT_INPUT = results;
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+        jsonString = errMsg;
+        ifData.reqData = jsonString;
+        int rtn = saveIfLog(ifData);    
+        return null;
+    } else {
+        if(fetchedCount > 0) {
+            jsonString = jsonEncodeUdr(respUDR);
+        }
+        ifData.resultMsg = \"SUCCESS : 총 \" + fetchedCount + \" 건 처리\";
+    }
+
+    strToBA(ba, jsonString);
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);    
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

@@ -1,0 +1,61 @@
+{
+  "Key": "DR1781502663852",
+  "Name": "APL_DBConn_Custom",
+  "Type": "APL Code",
+  "Version": 9,
+  "Folder": "Database_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Database_APL.APL_DB_Constraints;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.System_Dependency;
+
+// Database > Profile에서 system/factory 에 부합되는 Profile 가져오기
+// 기능: PI 코드에 따른 프로필·공장 재정의를 적용하고 기본 DB 프로필을 찾는다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 changeToOtherFactory() ,changeToOtherProfile()
+// 참조: Configuration/Database_APL/APL Code/Database_APL.APL_DB_Constraints의 getDbInfo()
+string getDbProfile(string system, string factory, string piCode) {
+    string profile = changeToOtherProfile(system, factory, piCode);
+    string new_factory = changeToOtherFactory(system, factory, piCode);
+
+    // do not nodify -- load default db info if the value of profile is null
+    if(profile == null || profile == \"\") {
+        profile = getDbInfo(system, new_factory);
+    }
+
+    debug(\"getDbProfile method : system = \" + system + \", factory = \" + new_factory + \", piCode = \" + piCode + \", loaded profile ==> \" + profile);
+    
+    return profile;
+}
+
+// Database > External > External_Database 에서 JDBC Connect String 정보 가져오기
+// 기능: PI 코드에 따른 공장 재정의를 적용해 JDBC 접속 문자열을 찾는다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 changeToOtherFactory()
+// 참조: Configuration/Database_APL/APL Code/Database_APL.APL_DB_Constraints의 getJdbcConnectionString()
+string getJdbcConnStr(string system, string factory, string piCode) {
+    string new_factory = changeToOtherFactory(system, factory, piCode);
+    string connstr = getJdbcConnectionString(system, new_factory);
+    
+    debug(\"getJdbcConnStr method : system = \" + system + \", factory = \" + new_factory + \", piCode = \" + piCode);
+    if(SYSTEM_TYPE == SYSTEM_TYPE_DEV || SYSTEM_TYPE == SYSTEM_TYPE_QA) {
+        debug(\"loaded connstr ==> \" + connstr);
+    }
+    
+    return connstr;
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

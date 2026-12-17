@@ -1,0 +1,676 @@
+{
+  "Key": "DR1761725359278",
+  "Name": "APL_CO_I_060",
+  "Type": "APL Code",
+  "Version": 16,
+  "Folder": "ModuleCO_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleCO_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleCO.OpenApiCO;
+
+
+
+// ========== 배치 처리 전역 변수 ==========
+int g_batchCount = 0;      // 총 배치 실행 횟수
+int g_totalProcessed = 0;  // 총 처리 건수
+final int g_batchSize = 10000;  // 배치 크기
+int g_remainCount = 0; // 남은 데이터건수 - 0: 10,000미만 / -1: 10,000이상
+
+
+
+// ==================== 응답 처리: XMLTABLE Bulk UPDATE ====================
+void processCO_I_060(string wflNm, string instanceNm, string piCode, bytearray baBody) {
+    string strBody = baToStr(baBody, \"UTF-8\");
+    string piDate, piTime;
+    string piStat = \"S\";
+//    string piCode = \"CO-I-060\";
+    string factory;
+    // DB Profile 결정
+    string dbProfile = \"\";
+    string methodNm = \"processCO_I_060\";
+    string errMsg = null;
+    
+    debug(\"[\" + methodNm + \"] START | instanceNm: \" + instanceNm);
+    debug(\"[\" + methodNm + \"] Response Body Length: \" + strLength(strBody));
+
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\");
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg  = \"SUCCESS\";
+    ifData.instance = instanceNm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    {
+        list<string> arr = strSplit(instanceNm, \"_\");
+        if(arr != null && listSize(arr) > 1) {
+            debug(\"second str ==> \" + arr[1]);
+            factory = arr[1];
+        } else {
+            errMsg = \"could not parse instance name with _ separator\";
+            debug(errMsg);
+            ifData.resultCode = \"E\";
+            ifData.resultMsg  = errMsg;
+            int rtn = saveIfLog(ifData);
+            debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+            debug(\"[\" + methodNm + \"] END | 최종 상태: \" + \"E\");
+            return;
+        }
+    }
+    
+    dbProfile = getDbProfile(CONST_HUBIC, factory, piCode);
+
+    int totalRows = 0;
+    int totalRows2 = 0;
+
+    ResEmpMaster udr = udrCreate(ResEmpMaster);
+    try {
+        jsonDecodeUdr(strBody, udr, false);
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] \" + \" 예외 | 오류: \" + e.message;
+        debug(errMsg);
+        piStat = \"E\";
+        saveIFErrLogWithData(null, null, piCode, piStat, errMsg, strBody);
+        return;
+    }
+    debug(\"[\" + methodNm + \"] jsonDecodeUdr 변환 완료\");
+    
+/*    
+    if (instanceNm == \"EmpMaster_HQ\") dbProfile = PRF_DB_HUBIC_HQ;
+    else if (instanceNm == \"EmpMaster_VJ\") dbProfile = PRF_DB_HUBIC_VJ;
+    else if (instanceNm == \"EmpMaster_JJ\") dbProfile = PRF_DB_HUBIC_JJ;
+    else if (instanceNm == \"EmpMaster_RJ\") dbProfile = PRF_DB_HUBIC_RJ;
+    else if (instanceNm == \"EmpMaster_QD\") dbProfile = PRF_DB_HUBIC_QD;
+    else if (instanceNm == \"EmpMaster_SH\") dbProfile = PRF_DB_HUBIC_SH;
+*/
+
+        
+    // ⭐⭐⭐ Oracle 버전별 배치 크기 결정
+    int BATCH_SIZE;
+    if (instanceNm == \"EmpMaster_VJ\" || 
+        instanceNm == \"EmpMaster_JJ\" || 
+        instanceNm == \"EmpMaster_RJ\") {
+        BATCH_SIZE = 30;  // Oracle 11g
+        debug(\"[\" + methodNm + \"] Oracle 11g 환경 - 배치 크기: 30건\");
+    } else {
+        BATCH_SIZE = 100;  // Oracle 19c
+        debug(\"[\" + methodNm + \"] Oracle 19c 환경 - 배치 크기: 100건\");
+    }
+    
+    // ========== HeaderToReturn 처리 (XMLTABLE Bulk) ==========
+    if (udr != null && udr.d != null && udr.d.HeaderToReturn != null && udr.d.HeaderToReturn.results != null) {
+        list<HeaderToReturnItem_1> items = udr.d.HeaderToReturn.results;
+        int itemCount = listSize(items);
+        debug(\"[\" + methodNm + \"] HeaderToReturn 처리할 아이템 수: \" + itemCount);
+        
+        if (itemCount > 0) {
+            int batchCount = (itemCount + BATCH_SIZE - 1) / BATCH_SIZE;
+            
+            debug(\"[\" + methodNm + \"] XML Bulk UPDATE 시작 (\" + batchCount + \" 배치, 배치당 최대 \" + BATCH_SIZE + \"건)\");
+            
+            for (int batchIdx = 0; batchIdx < batchCount; batchIdx = batchIdx + 1) {
+                int startIdx = batchIdx * BATCH_SIZE;
+                int endIdx = startIdx + BATCH_SIZE;
+                if (endIdx > itemCount) endIdx = itemCount;
+                
+                int currentBatchSize = endIdx - startIdx;
+                
+                // XML 문자열 생성
+                string xmlBuffer = \"<items>\";
+                
+                for (int i = startIdx; i < endIdx; i = i + 1) {
+                    HeaderToReturnItem_1 item = listGet(items, i);
+                    
+                    string zrtncd = strTrim(item.Zrtncd == null ? \"\" : item.Zrtncd);
+                    string zrtnmg = strTrim(item.Zrtnmg == null ? \"\" : item.Zrtnmg);
+                    string bukrs = strTrim(item.Bukrs == null ? \"\" : item.Bukrs);
+                    string zempid = strTrim(item.Zempid == null ? \"\" : item.Zempid);
+                    
+                    // 특수문자 처리
+                    zrtnmg = strREReplaceAll(zrtnmg, \"&\", \"&amp;\");
+                    zrtnmg = strREReplaceAll(zrtnmg, \"<\", \"&lt;\");
+                    zrtnmg = strREReplaceAll(zrtnmg, \">\", \"&gt;\");
+                    zrtnmg = strREReplaceAll(zrtnmg, \"\\\"\", \"&quot;\");
+                    zrtnmg = strREReplaceAll(zrtnmg, \"'\", \"&apos;\");
+                    
+                    // 메시지 길이 제한 (20자)
+                    if (strLength(zrtnmg) > 20) {
+                        zrtnmg = strSubstring(zrtnmg, 0, 20);
+                    }
+                                                
+                    xmlBuffer = xmlBuffer + \"<r>\" +
+                        \"<zrtncd>\" + zrtncd + \"</zrtncd>\" +
+                        \"<zrtnmg>\" + zrtnmg + \"</zrtnmg>\" +
+                        \"<bukrs>\" + bukrs + \"</bukrs>\" +
+                        \"<zempid>\" + zempid + \"</zempid>\" +
+                        \"</r>\";
+                }
+                
+                xmlBuffer = xmlBuffer + \"</items>\";
+                
+                int xmlSizeKB = strLength(xmlBuffer) / 1024;
+                int xmlSizeBytes = strLength(xmlBuffer);
+                
+                // Bulk UPDATE 실행
+                try {
+                    int rows = 0;
+                    
+                    if (instanceNm == \"EmpMaster_HQ\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_HQ, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_VJ\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_VJ, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_JJ\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_JJ, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_RJ\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_RJ, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_QD\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_QD, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_SH\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_SH, xmlBuffer, dbProfile);
+                    }
+                    // 운영 데이터로 테스트 완료될 때까지 디버그 유지 ===========================================
+                    // 테스트 DB 데이터 부정확(260130)
+                    if (rows == -1) {
+                            errMsg = \"[오류] SQL 실행 실패! MERGE 쿼리 오류 발생\";
+                            debug(errMsg);
+                            debug(\"[오류] Batch: \" + (batchIdx + 1) + \"/\" + batchCount);
+                            debug(\"[오류] 범위: 인덱스 \" + startIdx + \" ~ \" + (endIdx - 1));
+                            debug(\"[오류] 배치 크기: \" + currentBatchSize + \"건\");
+                            debug(\"[오류] XML 크기: \" + xmlSizeBytes + \" bytes (\" + xmlSizeKB + \" KB)\");
+                            debug(\"[오류] XML 전체 내용:\\n\" + xmlBuffer);
+                            piStat = \"E\";
+                    } else if (rows == 0) {
+                            debug(\"[경고️] 매칭 실패! 테이블에 해당 데이터 없음\");
+                            debug(\"[경고] Batch: \" + (batchIdx + 1) + \"/\" + batchCount);
+                            debug(\"[경고] XML 레코드 수: \" + currentBatchSize + \"건\");
+                            
+                            // XML 파싱해서 각 레코드 출력
+                            debug(\"[경고] 매칭 실패 레코드 상세:\");
+                            for (int i = startIdx; i < endIdx; i = i + 1) {
+                                HeaderToReturnItem_1 item = listGet(items, i);
+                                debug(\"  [\" + (i - startIdx + 1) + \"] BUKRS:\" + item.Bukrs + 
+                                      \" | ZEMPID:\" + item.Zempid + 
+                                      \" | ZRTNCD:\" + item.Zrtncd + 
+                                      \" | ZRTNMG:\" + item.Zrtnmg);
+                            }
+                    } else if (rows != currentBatchSize) {
+                        debug(\"[경고️] 부분 업데이트! 예상: \" + currentBatchSize + \", 실제: \" + rows);
+                        debug(\"[경고] Batch: \" + (batchIdx + 1) + \"/\" + batchCount);
+                        debug(\"[경고] 누락 가능성: \" + (currentBatchSize - rows) + \"건\");
+                        
+                        if (instanceNm == \"EmpMaster_VJ\") {
+                            debug(\"[경고] VJ 업데이트 실패 가능 레코드 확인:\");
+                            for (int i = startIdx; i < endIdx; i = i + 1) {
+                                HeaderToReturnItem_1 item = listGet(items, i);
+                                table checkTab = sqlPrepSelect(SQL_CO_IF060_SEL, item.Bukrs, item.Zempid, dbProfile);
+                                if (checkTab == null || tableRowCount(checkTab) == 0) {
+                                    debug(\" BUKRS:\" + item.Bukrs + \" | ZEMPID:\" + item.Zempid + \" (DB에 없음)\");
+                                } else {
+                                    string currentPistat = (string)tableGet(checkTab, 0, \"PISTAT\");
+                                    if (currentPistat != \"S\") {
+                                        debug(\"️ BUKRS:\" + item.Bukrs + \" | ZEMPID:\" + item.Zempid + 
+                                              \" (PISTAT=\" + currentPistat + \", 업데이트 안됨)\");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // 운영 데이터로 테스트 완료될 때까지 디버그 유지 ===========================================
+                    totalRows = totalRows + rows;
+                    
+                    debug(\"[\" + methodNm + \"] Batch \" + (batchIdx + 1) + \"/\" + batchCount + 
+                          \" 완료 | 업데이트: \" + rows + \"건 (배치: \" + currentBatchSize + \"건) | XML: \" + xmlSizeBytes + \" bytes\");
+                    
+                } catch (ExceptionDetails e) {
+                    errMsg = \"[\" + methodNm + \"] 오류: \" + e.message;
+                    debug(\"[\" + methodNm + \"] Batch \" + (batchIdx + 1) + \"/\" + batchCount + \" 실패!\");
+                    debug(errMsg);
+                    debug(\"[\" + methodNm + \"] 실패 범위: 인덱스 \" + startIdx + \" ~ \" + (endIdx - 1) + \" (\" + currentBatchSize + \"건)\");
+                    debug(\"[\" + methodNm + \"] XML 크기: \" + xmlSizeBytes + \" bytes\");
+                    piStat = \"E\";
+                }
+            }
+
+            debug(\"[\" + methodNm + \"] HeaderToReturn DB UPDATE 완료 | 총 처리 건수: \" + totalRows + \"/\" + itemCount);
+        }
+    }
+
+    // ========== HeaderToReturn2 처리 (겸직정보 - XMLTABLE Bulk) ==========
+    if ((instanceNm == \"EmpMaster_HQ\" || instanceNm == \"EmpMaster_SH\") && 
+        udr != null && udr.d != null && 
+        udr.d.HeaderToReturn2 != null && 
+        udr.d.HeaderToReturn2.results != null) {
+        
+        list<HeaderToReturn2Item> items2 = udr.d.HeaderToReturn2.results;
+        int itemCount2 = listSize(items2);
+        debug(\"[\" + methodNm + \"] HeaderToReturn2 처리할 아이템 수: \" + itemCount2);
+        
+        if (itemCount2 > 0) {
+            // ⭐⭐⭐ 겸직도 작은 배치 크기 (안전)
+            int BATCH_SIZE2 = 15;
+            int batchCount = (itemCount2 + BATCH_SIZE2 - 1) / BATCH_SIZE2;
+            
+            debug(\"[\" + methodNm + \"] 겸직 XML Bulk UPDATE 시작 (\" + batchCount + \" 배치, 배치당 \" + BATCH_SIZE2 + \"건)\");
+            
+            for (int batchIdx = 0; batchIdx < batchCount; batchIdx = batchIdx + 1) {
+                int startIdx = batchIdx * BATCH_SIZE2;
+                int endIdx = startIdx + BATCH_SIZE2;
+                if (endIdx > itemCount2) endIdx = itemCount2;
+                
+                int currentBatchSize = endIdx - startIdx;
+                
+                string xmlBuffer = \"<items>\";
+                
+                for (int i = startIdx; i < endIdx; i = i + 1) {
+                    HeaderToReturn2Item item = listGet(items2, i);
+                    
+                    string zrtncd = strTrim(item.Zrtncd == null ? \"\" : item.Zrtncd);
+                    string bukrs = strTrim(item.Bukrs == null ? \"\" : item.Bukrs);
+                    string zempid = strTrim(item.Zempid == null ? \"\" : item.Zempid);
+                    string zdepid = strTrim(item.Zdepid == null ? \"\" : item.Zdepid);
+                    
+                    xmlBuffer = xmlBuffer + \"<r>\" +
+                        \"<zrtncd>\" + zrtncd + \"</zrtncd>\" +
+                        \"<bukrs>\" + bukrs + \"</bukrs>\" +
+                        \"<zempid>\" + zempid + \"</zempid>\" +
+                        \"<zdepid>\" + zdepid + \"</zdepid>\" +
+                        \"</r>\";
+                }
+                
+                xmlBuffer = xmlBuffer + \"</items>\";
+                
+                try {
+                    int rows = 0;
+                    
+                    if (instanceNm == \"EmpMaster_HQ\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_CON_HQ, xmlBuffer, dbProfile);
+                    } else if (instanceNm == \"EmpMaster_SH\") {
+                        rows = sqlPrepUpdate(SQL_MERGE_XML_CON_SH, xmlBuffer, dbProfile);
+                    }
+                    
+                    totalRows2 = totalRows2 + rows;
+                    
+                    debug(\"[\" + methodNm + \"] 겸직 Batch \" + (batchIdx + 1) + \"/\" + batchCount + 
+                          \" 완료 | \" + rows + \"건 업데이트 (배치: \" + currentBatchSize + \"건)\");
+                    
+                } catch (ExceptionDetails e) {
+                    errMsg = \"[\" + methodNm + \"] 겸직 Batch \" + (batchIdx + 1) + \" 실패 | 오류: \" + e.message;
+                    debug(errMsg);
+                    piStat = \"E\";
+                }
+            }
+
+            debug(\"[\" + methodNm + \"] HeaderToReturn2 DB UPDATE 완료 | 총 처리 건수: \" + totalRows2 + \"/\" + itemCount2);
+        }
+    }
+
+    // I/F 로그 저장
+    if (piStat == \"E\") {
+        ifData.resultCode = piStat;
+        ifData.errorMsg = errMsg;
+        ifData.resultMsg  = \"Database Error - 기본:\" + printIntPrettyFormat(totalRows) + \"건, 겸직:\" + printIntPrettyFormat(totalRows2) + \"건\";
+    } else {
+        ifData.resultMsg = \"SUCCESS : 기본 \" + printIntPrettyFormat(totalRows) + \"건, 겸직 \" + printIntPrettyFormat(totalRows2) + \"건 처리\";
+    }
+
+    ifData.resData = strBody;
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+    debug(\"[\" + methodNm + \"] END | 최종 상태: \" + piStat);
+    return;
+}
+
+
+
+// 배치 상태 초기화
+void initCOI060BatchState() {
+    g_batchCount = 0;
+    g_totalProcessed = 0;
+    debug(\"[initEmpMasterBatchState] 배치 상태 초기화\");
+    debug(\"[initEmpMasterBatchState] BatchSize: \" + g_batchSize);
+}
+
+// 배치 카운터 증가
+void increaseBatchCount() {
+    g_batchCount++;
+    debug(\"[increaseEmpMasterBatchCount] Batch #\" + g_batchCount);
+}
+
+// 배치 정보 로깅
+void logBatchInfo() {
+    debug(\"========================================\");
+    debug(\"[EmpMaster 배치 정보]\");
+    debug(\"  - Batch #: \" + g_batchCount);
+    debug(\"  - 이번 배치: \" + g_batchSize + \"건\");
+    debug(\"  - 누적 처리: \" + g_totalProcessed + \"건\");
+    debug(\"========================================\");
+}
+
+// ==================== ROWNUM 방식: 10,000건씩 순차 처리 ====================
+bytearray setReqBodyCO_I_060(string wflNm, string instanceNm, string piCode, string factory) {
+    string methodNm = \"setReqBodyCO_I_060\";
+    
+    debug(\"[\" + methodNm + \"] START | factory: \" + factory + \" (ROWNUM 10,000건씩)\");
+    
+    string piStat = \"R\", piDate, piTime;
+    bytearray ba;
+    string jsonString = \"\";
+    int BATCH_SIZE = 10000;  // ⭐ 10,000건씩
+    int rtn = 0;
+    string errMsg = null;
+
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");    
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg  = \"SUCCESS\";
+    ifData.instance = instanceNm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\"); 
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+    
+    // DB Profile 결정
+    string dbProfile = \"\";
+/*    
+    if(factory == CONST_HQ) dbProfile = PRF_DB_HUBIC_HQ;
+    else if(factory == CONST_VJ) dbProfile = PRF_DB_HUBIC_VJ;
+    else if(factory == CONST_JJ) dbProfile = PRF_DB_HUBIC_JJ;
+    else if(factory == CONST_RJ) dbProfile = PRF_DB_HUBIC_RJ;
+    else if(factory == CONST_QD) dbProfile = PRF_DB_HUBIC_QD;
+    else if(factory == CONST_SH) dbProfile = PRF_DB_HUBIC_SH;
+*/
+    dbProfile = getDbProfile(CONST_HUBIC, factory, piCode);
+    
+            
+    try {
+        // 1단계: 배치 크기만큼만 조회 (ROWNUM 제한)
+        debug(\"[\" + methodNm + \"] \" + factory + \" 배치 \" + BATCH_SIZE + \"건 조회 시작...\");
+        
+        table tabMaster = null;
+        if(factory == CONST_HQ) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_HQ_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        } else if(factory == CONST_VJ) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_VJ_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        } else if(factory == CONST_JJ) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_JJ_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        } else if(factory == CONST_RJ) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_RJ_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        } else if(factory == CONST_QD) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_QD_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        } else if(factory == CONST_SH) {
+            tabMaster = sqlPrepSelect(SQL_CO_IF060_SH_BATCH, \"R\", BATCH_SIZE, dbProfile);
+        }
+        
+        if (tabMaster == null || tableRowCount(tabMaster) == 0) {
+            debug(\"[\" + methodNm + \"] \" + factory + \" 전송 대상 없음\");
+            
+            // 빈 요청 생성
+            ReqEmpMaster reqUDR = udrCreate(ReqEmpMaster);
+            reqUDR.Bukrs = \"\";
+            reqUDR.HeaderToItem = listCreate(HeaderToItem);
+            reqUDR.HeaderToItem2 = listCreate(HeaderToItem2);
+            reqUDR.HeaderToReturn = listCreate(HeaderToReturnItem_1);
+            reqUDR.HeaderToReturn2 = listCreate(HeaderToReturn2Item);
+            
+            jsonString = jsonEncodeUdr(reqUDR);
+            strToBA(ba, jsonString, \"UTF-8\");
+            return ba;
+        }
+        
+        int batchRows = tableRowCount(tabMaster);
+        debug(\"[\" + methodNm + \"] \" + factory + \" \" + batchRows + \"건 조회 완료\");
+        
+                // ========== 1-2단계: 범위 조건으로 R→P 업데이트 ==========
+        debug(\"[\" + methodNm + \"] PISTAT 'R' → 'P' 업데이트 시작...\");
+        
+        string firstEmpId = (string)tableGet(tabMaster, 0, \"ZEMPID\");
+        string lastEmpId = (string)tableGet(tabMaster, batchRows - 1, \"ZEMPID\");
+        
+        debug(\"[\" + methodNm + \"] 업데이트 범위: \" + firstEmpId + \" ~ \" + lastEmpId);
+        
+        int updatedRows = 0;
+        if(factory == CONST_HQ) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_PISTAT_HQ, \"P\", piDate, piTime, firstEmpId, lastEmpId, dbProfile);
+        } else if(factory == CONST_VJ) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_SUB_VJ, \"R\", BATCH_SIZE, \"P\", piDate, piTime, dbProfile);
+        } else if(factory == CONST_JJ) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_SUB_JJ, \"R\", BATCH_SIZE, \"P\", piDate, piTime, dbProfile);
+        } else if(factory == CONST_RJ) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_SUB_RJ, \"R\", BATCH_SIZE, \"P\", piDate, piTime, dbProfile);
+        } else if(factory == CONST_QD) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_SUB_QD, \"R\", BATCH_SIZE, \"P\", piDate, piTime, dbProfile);
+        } else if(factory == CONST_SH) {
+            updatedRows = sqlPrepUpdate(SQL_UPDATE_PISTAT_SH, \"P\", piDate, piTime, firstEmpId, lastEmpId, dbProfile);
+        }
+        
+        debug(\"[\" + methodNm + \"] 기본정보 PISTAT 업데이트: \" + updatedRows + \"건\");
+        
+        if (updatedRows != batchRows) {
+            debug(\"[경고] 업데이트 건수 불일치 - 조회: \" + batchRows + \", 업데이트: \" + updatedRows);
+        }
+        
+        // 겸직정보 R→P 업데이트
+        if (factory == CONST_HQ || factory == CONST_SH) {
+            int updatedCon = 0;
+            if(factory == CONST_HQ) {
+                updatedCon = sqlPrepUpdate(SQL_UPDATE_PISTAT_CON_HQ, \"P\", piDate, piTime, firstEmpId, lastEmpId, dbProfile);
+            } else if(factory == CONST_SH) {
+                updatedCon = sqlPrepUpdate(SQL_UPDATE_PISTAT_CON_SH, \"P\", piDate, piTime, firstEmpId, lastEmpId, dbProfile);
+            }
+            debug(\"[\" + methodNm + \"] 겸직정보 PISTAT 업데이트: \" + updatedCon + \"건\");
+        }
+        
+        // 2단계: 이 배치의 사원번호 리스트 생성
+        list<string> empIdList = listCreate(string);
+        for (int i = 0; i < batchRows; i++) {
+            string empId = (string)tableGet(tabMaster, i, \"ZEMPID\");
+            listAdd(empIdList, empId);
+        }
+        
+        // ========== 3단계: 겸직정보 조회 (범위 조건, PISTAT='P') ==========
+        map<string, list<string>> concurrentMap = mapCreate(string, list<string>);
+        int concurrentCount = 0;
+        
+        if (factory == CONST_HQ || factory == CONST_SH) {
+            debug(\"[\" + methodNm + \"] 겸직정보 조회 시작...\");
+            
+            // 범위 조건으로 조회
+            table tabCon = null;
+            if(factory == CONST_HQ) {
+                tabCon = sqlPrepSelect(SQL_SELECT_CON_HQ, \"P\", firstEmpId, lastEmpId, dbProfile);
+            } else if(factory == CONST_SH) {
+                tabCon = sqlPrepSelect(SQL_SELECT_CON_SH, \"P\", firstEmpId, lastEmpId, dbProfile);
+            }
+            
+            if (tabCon != null && tableRowCount(tabCon) > 0) {
+                concurrentCount = tableRowCount(tabCon);
+                debug(\"[\" + methodNm + \"] 겸직정보 \" + concurrentCount + \"건 조회\");
+                
+                // 매핑
+                for (int j = 0; j < concurrentCount; j++) {
+                    string concBukrs = (string)tableGet(tabCon, j, \"BUKRS\");
+                    string concEmpid = (string)tableGet(tabCon, j, \"ZEMPID\");
+                    string concDeptid = (string)tableGet(tabCon, j, \"ZDEPID\");
+                    
+                    string key = concBukrs + \"-\" + concEmpid;
+                    
+                    if (mapContains(concurrentMap, key)) {
+                        list<string> deptList = mapGet(concurrentMap, key);
+                        listAdd(deptList, concDeptid);
+                    } else {
+                        list<string> deptList = listCreate(string);
+                        listAdd(deptList, concDeptid);
+                        mapSet(concurrentMap, key, deptList);
+                    }
+                }
+            }
+            
+            debug(\"[\" + methodNm + \"] 겸직정보 해시맵 생성 완료 (키: \" + mapSize(concurrentMap) + \"개)\");
+        }
+        
+        // 4단계: 데이터 처리
+        list<HeaderToItem> batchMasterLst = listCreate(HeaderToItem);
+        list<HeaderToItem2> batchSubLst = listCreate(HeaderToItem2);
+        
+        debug(\"[\" + methodNm + \"] 데이터 처리 시작...\");
+        
+        for (int i = 0; i < batchRows; i++) {
+            HeaderToItem item = udrCreate(HeaderToItem);
+            item.Bukrs   = (string)tableGet(tabMaster,i,\"BUKRS\");
+            item.Zempid  = (string)tableGet(tabMaster,i,\"ZEMPID\");
+            item.Zempnm  = (string)tableGet(tabMaster,i,\"ZEMPNM\");
+            item.Zdepid  = (string)tableGet(tabMaster,i,\"ZDEPID\");
+            item.Zdepnm  = (string)tableGet(tabMaster,i,\"ZDEPNM\");
+            item.Zpphcd  = (string)tableGet(tabMaster,i,\"ZPPHCD\");
+            item.Zbnkct  = (string)tableGet(tabMaster,i,\"ZBNKCT\");
+            item.Zbnkid  = (string)tableGet(tabMaster,i,\"ZBNKID\");
+            item.Zbacno  = (string)tableGet(tabMaster,i,\"ZBACNO\");
+            item.Zemail  = (string)tableGet(tabMaster,i,\"ZEMAIL\");
+            item.Zjobrk  = (string)tableGet(tabMaster,i,\"ZJOBRK\");
+            item.Zjobps  = (string)tableGet(tabMaster,i,\"ZJOBPS\");
+            item.Zsupty  = (string)tableGet(tabMaster,i,\"ZSUPTY\");
+            item.Zempst  = (string)tableGet(tabMaster,i,\"ZEMPST\");
+            item.Zfore0  = (string)tableGet(tabMaster,i,\"ZFORE0\");
+            item.Zfore1  = (string)tableGet(tabMaster,i,\"ZFORE1\");
+            item.Zfore2  = (string)tableGet(tabMaster,i,\"ZFORE2\");
+            item.Zfore3  = (string)tableGet(tabMaster,i,\"ZFORE3\");
+            item.Zfore4  = (string)tableGet(tabMaster,i,\"ZFORE4\");
+            item.Zfore5  = (string)tableGet(tabMaster,i,\"ZFORE5\");
+            item.Zeffdt  = (string)tableGet(tabMaster,i,\"ZEFFDT\");
+            item.Zjobcd  = (string)tableGet(tabMaster,i,\"ZJOBCD\");
+            item.Zeffst  = (string)tableGet(tabMaster,i,\"ZEFFST\");
+            item.Zstats  = (string)tableGet(tabMaster,i,\"ZSTATS\");
+            item.Zforei  = (string)tableGet(tabMaster,i,\"ZFOREI\");
+            item.Picode  = piCode;
+            item.Pistat  = piStat;
+            item.Pidate  = piDate;
+            item.Pitime  = piTime;
+            listAdd(batchMasterLst, item);
+            
+            // 겸직정보 매칭
+            if (mapSize(concurrentMap) > 0) {
+                string key = item.Bukrs + \"-\" + item.Zempid;
+                
+                if (mapContains(concurrentMap, key)) {
+                    list<string> deptList = mapGet(concurrentMap, key);
+                    int deptCount = listSize(deptList);
+                    
+                    for (int k = 0; k < deptCount; k++) {
+                        string deptId = listGet(deptList, k);
+                        
+                        HeaderToItem2 item2 = udrCreate(HeaderToItem2);
+                        item2.Bukrs   = item.Bukrs;
+                        item2.Zempid  = item.Zempid;
+                        item2.Zdepid  = deptId;
+                        item2.Picode  = piCode;
+                        item2.Pistat  = piStat;
+                        item2.Pidate  = piDate;
+                        item2.Pitime  = piTime;
+                        listAdd(batchSubLst, item2);
+                    }
+                }
+            }
+        }
+        
+        debug(\"[\" + methodNm + \"] 데이터 처리 완료 | 사원: \" + batchRows + \"건, 겸직: \" + listSize(batchSubLst) + \"건\");
+        
+        // 5단계: PISTAT 업데이트 생략
+        // ⚠️ R→P 업데이트는 SAP 응답 받은 후 processFI00460에서 처리
+        //debug(\"[\" + methodNm + \"] PISTAT 업데이트 생략 (응답 후 처리)\");
+        
+        // 6단계: JSON 생성
+        debug(\"[\" + methodNm + \"] JSON 생성 시작...\");
+        ReqEmpMaster reqUDR = udrCreate(ReqEmpMaster);
+        reqUDR.Bukrs = \"\";
+        reqUDR.HeaderToItem = batchMasterLst;
+        reqUDR.HeaderToItem2 = batchSubLst;
+        reqUDR.HeaderToReturn = listCreate(HeaderToReturnItem_1);
+        reqUDR.HeaderToReturn2 = listCreate(HeaderToReturn2Item);
+        
+        jsonString = jsonEncodeUdr(reqUDR);
+        
+        int jsonSizeKB = strLength(jsonString) / 1024;
+        int jsonSizeMB = jsonSizeKB / 1024;
+        debug(\"[\" + methodNm + \"] JSON 생성 완료 | JSON 크기: \" + jsonSizeKB + \" KB (\" + jsonSizeMB + \" MB)\");
+        debug(\"[\" + methodNm + \"] 배치 처리 완료 | 사원: \" + batchRows + 
+              \"건, 겸직: \" + listSize(batchSubLst) + \"건\");
+              
+        // 배치 통계 업데이트
+        g_totalProcessed = g_totalProcessed + batchRows;
+        increaseBatchCount();
+        
+        // batchRows가 10,000 미만이면 마지막 배치
+        g_remainCount = (batchRows < g_batchSize) ? 0 : -1; 
+        logBatchInfo();
+        
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] Exception: \" + e.message;
+        debug(errMsg);
+        
+        // 빈 요청 생성
+        ReqEmpMaster reqUDR = udrCreate(ReqEmpMaster);
+        reqUDR.Bukrs = \"\";
+        reqUDR.HeaderToItem = listCreate(HeaderToItem);
+        reqUDR.HeaderToItem2 = listCreate(HeaderToItem2);
+        reqUDR.HeaderToReturn = listCreate(HeaderToReturnItem_1);
+        reqUDR.HeaderToReturn2 = listCreate(HeaderToReturn2Item);
+        
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    if (errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.errorMsg = errMsg;
+    } else {
+        ifData.resultCode = \"S\";
+        ifData.resultMsg = \"SUCCESS\";
+    }
+    
+    ifData.resData = jsonString;
+    rtn = saveIfLog(ifData);
+
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] END | factory: \" + factory + \" | 크기: \" + (baSize(ba) / 1024) + \" KB\");
+    
+    return ba;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

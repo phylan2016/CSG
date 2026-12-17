@@ -1,0 +1,180 @@
+{
+  "Key": "DR1755830303658",
+  "Name": "APL_EX10021",
+  "Type": "APL Code",
+  "Version": 10,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleSD_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+// EX10021 - Packing Read 수신에 대한 응답 데이터 추출
+Response setRespEX10021(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespEX10021\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    string database, lifnr, ebeln, trgtSys, jsonString = null;
+    string errMsg = null;
+    int resCnt = 0;
+    list<any> defaultLst = listCreate(any, 1);
+    int ebelp, statusCode = 200;
+    table tab;
+//    string piCode = \"EX10021\";
+
+    // I/F Log 관련 값 셋팅
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 응답 UDR 관련 Type 정의
+    Response resp = udrCreate(Response);
+    ResPackingInfo respUDR = udrCreate(ResPackingInfo);
+    ResPackingInfo_D d = udrCreate(ResPackingInfo_D);
+    ResPackingInfo_D_PackingInfo packingInfo = udrCreate(ResPackingInfo_D_PackingInfo);
+    list<PackingInfoItem> results = listCreate(PackingInfoItem);    
+    
+    try {
+        // 조회대상
+        lifnr   = (string)api.d.TargetData.LiFnr;
+        ebeln   = (string)api.d.TargetData.EbEln;
+        strToInt(ebelp, (string)api.d.TargetData.EbElp);
+        trgtSys = (string)api.d.TargetData.TargetSys;
+    
+        debug(\"[\" + methodNm + \"] 데이터 추출 - LIFNR: \" + lifnr + \", EBELN: \" + ebeln + \", EBELP: \" + ebelp + \", TARGETSYS: \" + trgtSys);
+    
+//        database = getDbInfo(strSubstring(trgtSys,2,strLength(trgtSys)), strSubstring(trgtSys,0,2));
+        database = getDbProfile(strSubstring(trgtSys,2,strLength(trgtSys)), strSubstring(trgtSys,0,2), piCode);
+        if(database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다. input value = \" + trgtSys; 
+            debug(errMsg);
+        }else {
+            // DB Data 조회하기
+            // 쿼리 실행 (3개 파라미터 + database)
+//             tab = sqlPrepSelect(SQL_EX10021, lifnr, ebeln, ebelp, database);
+            // 조회조건 변경(5분전, 현재)
+            string fromDT, toDT;
+            date fromDTTM = dateCreateNow();
+            dateAddMinutes(fromDTTM, -5);
+            dateToString(fromDT, fromDTTM, \"yyyy-MM-dd HH:mm:ss\"); 
+            dateToString(toDT, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss\");
+            tab = sqlPrepSelect(SQL_EX10021, fromDT , toDT, database);
+            if(tab == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 대상 데이터가 없습니다.\";
+                debug(debugMsg);
+            }else {
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" + tableRowCount(tab) + \" 조회 됨.\");
+                resCnt = tableRowCount(tab);   // I/F Log용 건수 (로그 전용 추가)
+                for (int i=0; i<tableRowCount(tab); i++) {
+                    PackingInfoItem result = udrCreate(PackingInfoItem);                    
+                    result.Ebeln       = (string)tableGet(tab, i, \"EBELN\");
+                    result.Ebelp       = (string)(int)tableGet(tab, i, \"EBELP\");
+                    result.Etenr       = (string)(int)tableGet(tab, i, \"ETENR\");
+                    result.J3asize     = (string)tableGet(tab, i, \"J_3ASIZE\");
+                    result.CrtnQty     = (int)tableGet(tab, i, \"FFS_CRTN_QTY\");
+                    result.Venum       = (string)(int)tableGet(tab, i, \"VENUM\");
+                    result.CrtnTyp     = (string)tableGet(tab, i, \"FFS_CRTN_TYP\");
+                    result.Exidv       = (string)tableGet(tab, i, \"EXIDV\");
+                    result.Eannr       = (string)tableGet(tab, i, \"UPC_NU\");
+                    result.LengOut     = (string)(float)tableGet(tab, i, \"FFS_LENGTH_OUTER\");
+                    result.WidOut      = (string)(float)tableGet(tab, i, \"FFS_WIDTH_OUTER\");
+                    result.HgtOut      = (string)(float)tableGet(tab, i, \"FFS_HEIGHT_OUTER\");
+                    result.CrtnVol     = (string)(float)tableGet(tab, i, \"FFS_CRTN_VOLUME\");
+                    result.CrtnWgt     = (string)(float)tableGet(tab, i, \"FFS_CRTN_WEIGHT\");
+                    result.CrtnDesc    = (string)tableGet(tab, i, \"FFS_CRTN_DESC_METRIC\");
+                    result.WgtUnit     = (string)tableGet(tab, i, \"FFS_WEIGHT_UNIT\");
+                    result.SizeUnit    = (string)tableGet(tab, i, \"FFS_MEASUREMENT_UNIT\");
+                    result.VolUnit     = (string)tableGet(tab, i, \"FFS_CRTN_VOLUME_UNIT\");
+                    result.UseType     = (string)tableGet(tab, i, \"FFS_CRTN_USE_TYPE\");
+                    result.Tknum       = (string)(int)tableGet(tab, i, \"TKNUM\");
+                    result.Zfcivno     = (string)tableGet(tab, i, \"PRONU\");
+                    result.GrsWgt      = (string)(float)tableGet(tab, i, \"BRGEW\");
+                    result.NetWgt      = (string)(float)tableGet(tab, i, \"NTGEW\");
+                    result.TotGrsWgt   = (string)(float)tableGet(tab, i, \"TOT_BRGEW\");
+                    result.TotNetWgt   = (string)(float)tableGet(tab, i, \"TOT_NTGEW\");
+                    result.TotVol      = (string)(float)tableGet(tab, i, \"TOT_VOLUM\");
+                    result.Matnr       = (string)(float)tableGet(tab, i, \"MATNR\");
+                    result.Netpr       = (string)(float)tableGet(tab, i, \"NETPR\");
+                    result.Waers       = (string)tableGet(tab, i, \"WAERS\");
+                    result.ShipTo      = (string)tableGet(tab, i, \"FFS_STENCIL_SHIPTO\");
+                    result.DestDesc    = (string)tableGet(tab, i, \"FFS_STENCIL_DEST\");
+                    result.DestOrigin  = (string)tableGet(tab, i, \"FFS_STENCIL_ORIGIN\");
+                    result.Werks       = (string)tableGet(tab, i, \"WERKS\");
+                    
+                    listAdd(results, result);
+                }
+    
+                // 최종 응답데이터
+                packingInfo.results = results;
+                d.PackingInfo = packingInfo;
+                respUDR.d = d;
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+//        mapSet(resp.headers, \"message\", [errMsg]);
+        resp.body = \"{\\\"resMsg\\\" : \\\"\" + errMsg + \"\\\"}\";
+
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+    }else { 
+        // JSON 인코딩 (항상 한 줄 JSON으로 출력됨)
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+        
+        ifData.resCnt = resCnt;
+        ifData.resData = jsonString;
+    }
+    
+    // Audit 및 I/F Log
+    int rtn = saveIfLog(ifData); 
+    
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return resp;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

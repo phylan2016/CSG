@@ -1,0 +1,456 @@
+{
+  "Key": "DR1755478965941",
+  "Name": "EXT_Database",
+  "Type": "External Reference Profile",
+  "Version": 5,
+  "Folder": "Database_External",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Wf Param Profile Type Data": {
+      "File Location": "config/database.prop",
+      "Property List": [
+        {
+          "Local Key": "jdbcPostgreCloud",
+          "Property File Key": "jdbcPostgreCloud",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicQD",
+          "Property File Key": "jdbcHubicQD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_VJ_UID",
+          "Property File Key": "HUBIC_VJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_QD_DB",
+          "Property File Key": "MERCURY_QD_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcMercuryQD",
+          "Property File Key": "jdbcMercuryQD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_RJ_UID",
+          "Property File Key": "MERCURY_RJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_VJ_PWD",
+          "Property File Key": "MERCURY_VJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_SH_DB",
+          "Property File Key": "KNET_SH_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_JJ_PWD",
+          "Property File Key": "HUBIC_JJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_VJ_PWD",
+          "Property File Key": "HUBIC_VJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_VJ_DB",
+          "Property File Key": "HUBIC_VJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_XJ_UID",
+          "Property File Key": "MERCURY_XJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_QD_DB",
+          "Property File Key": "HUBIC_QD_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_RJ_PWD",
+          "Property File Key": "MERCURY_RJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcPostgreDB",
+          "Property File Key": "jdbcPostgreDB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_XJ_DB",
+          "Property File Key": "MERCURY_XJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_QD_UID",
+          "Property File Key": "MERCURY_QD_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_PWD",
+          "Property File Key": "PLM_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_XJ_PWD",
+          "Property File Key": "MERCURY_XJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_JJ_UID",
+          "Property File Key": "MERCURY_JJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_SH_PWD",
+          "Property File Key": "KNET_SH_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_SH_UID",
+          "Property File Key": "HUBIC_SH_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcMercuryXJ",
+          "Property File Key": "jdbcMercuryXJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcPostgreAPS",
+          "Property File Key": "jdbcPostgreAPS",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcKNET_SH",
+          "Property File Key": "jdbcKNET_SH",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_SH_DB",
+          "Property File Key": "HUBIC_SH_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_SH_UID",
+          "Property File Key": "KNET_SH_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicHQ",
+          "Property File Key": "jdbcHubicHQ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_HQ_UID",
+          "Property File Key": "HUBIC_HQ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_VJ_DB",
+          "Property File Key": "MERCURY_VJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_JJ_PWD",
+          "Property File Key": "MERCURY_JJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_VJ_UID",
+          "Property File Key": "MERCURY_VJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_SH_PWD",
+          "Property File Key": "HUBIC_SH_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_HQ_PWD",
+          "Property File Key": "HUBIC_HQ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcCommon",
+          "Property File Key": "jdbcCommon",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcKNET_CSG",
+          "Property File Key": "jdbcKNET_CSG",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_RJ_PWD",
+          "Property File Key": "HUBIC_RJ_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_RJ_DB",
+          "Property File Key": "HUBIC_RJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_CSG_PWD",
+          "Property File Key": "KNET_CSG_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "COMMON_UID",
+          "Property File Key": "COMMON_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_UID",
+          "Property File Key": "PLM_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_QD_UID",
+          "Property File Key": "HUBIC_QD_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicSH",
+          "Property File Key": "jdbcHubicSH",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_QD_PWD",
+          "Property File Key": "MERCURY_QD_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcPostgreMES",
+          "Property File Key": "jdbcPostgreMES",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "LMES_PWD",
+          "Property File Key": "LMES_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_CSG_UID",
+          "Property File Key": "KNET_CSG_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_QD_PWD",
+          "Property File Key": "HUBIC_QD_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "COMMON_DB",
+          "Property File Key": "COMMON_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_RJ_UID",
+          "Property File Key": "HUBIC_RJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "KNET_CSG_DB",
+          "Property File Key": "KNET_CSG_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "COMMON_PWD",
+          "Property File Key": "COMMON_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicRJ",
+          "Property File Key": "jdbcHubicRJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_JJ_DB",
+          "Property File Key": "MERCURY_JJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcMercuryVJ",
+          "Property File Key": "jdbcMercuryVJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_HQ_DB",
+          "Property File Key": "HUBIC_HQ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicVJ",
+          "Property File Key": "jdbcHubicVJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_JJ_DB",
+          "Property File Key": "HUBIC_JJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcMercuryRJ",
+          "Property File Key": "jdbcMercuryRJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcHubicJJ",
+          "Property File Key": "jdbcHubicJJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "MERCURY_RJ_DB",
+          "Property File Key": "MERCURY_RJ_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "LMES_UID",
+          "Property File Key": "LMES_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcLmes",
+          "Property File Key": "jdbcLmes",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcMercuryJJ",
+          "Property File Key": "jdbcMercuryJJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_DB",
+          "Property File Key": "PLM_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "LMES_DB",
+          "Property File Key": "LMES_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "HUBIC_JJ_UID",
+          "Property File Key": "HUBIC_JJ_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "jdbcECIS",
+          "Property File Key": "jdbcECIS",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "ECIS_DB",
+          "Property File Key": "ECIS_DB",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "ECIS_UID",
+          "Property File Key": "ECIS_UID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "ECIS_PWD",
+          "Property File Key": "ECIS_PWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        }
+      ],
+      "$Type": "dr.ExtRefPropFileTypeData",
+      "$Version": 1.0
+    },
+    "External Reference Type": "Properties File",
+    "$Type": "dr.ExtRefProfileData",
+    "$Version": 0.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

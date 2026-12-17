@@ -1,0 +1,169 @@
+{
+  "Key": "DR1775110684702",
+  "Name": "APL_APSIF047",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "ModuleAPS_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleAPS_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Func_Common;
+
+//string piCode = \"APS-IF0047\";
+//string ifName = \"setReqBodyAPSIF047\";
+
+// ==================== APS-IF046 Request Body 생성 ====================
+bytearray setReqBodyAPSIF047(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyAPSIF047\";
+    string errMsg = null;
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    
+    bytearray ba;
+    string resultBody, database, jsonString = null;
+    int statusCode = 200;
+    table tabData;    
+        
+    // I/F Log 관련 값 셋팅
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 요청 UDR 정의 (스키마명 변경)
+    ReqWcInfoSet reqUDR = udrCreate(ReqWcInfoSet);
+    list<ReqWcInfoSetItem> items = listCreate(ReqWcInfoSetItem);    
+    
+    try {
+        // DB조회
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+
+        debug(\"[파라미터] dbname: \" + dbname + \", location: \" + location);
+    
+        if (database == null) {
+            // 빈 구조 생성
+            reqUDR.WcInfoSet = items; 
+
+            ba = createDBConnFailMsg(dbname, location, wflNm, instanceNm, piCode, methodNm, reqUDR);
+            return ba;
+            
+        } else {
+            int updCnt = sqlPrepUpdate(SQL_APSIF0046_APS_SEND_MARK, \"V\", \"R\", database);
+            if ( updCnt == -1 ) {
+                statusCode = 500;
+//                errMsg = \"Database error!\";
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"PiStat = \\\"R\\\" Update 실패\";
+                debug(debugMsg);
+            } else if ( updCnt == 0 ) {
+                // 빈 구조 생성
+                reqUDR.WcInfoSet = items;
+
+                ba = createSQLErrorMsg(methodNm, \"S\", wflNm, instanceNm, piCode, \"조회 결과 없음 (PISTAT='R' 데이터 없음)\", reqUDR);
+                
+                return ba;
+            }
+            
+            tabData = sqlPrepSelect(SQL_APSIF0046_APS_GET, \"V\", database);
+            if (tabData == null) {
+                // 빈 구조 생성
+                reqUDR.WcInfoSet = items;
+
+                ba = createSQLErrorMsg(methodNm, \"E\", wflNm, instanceNm, piCode, errMsg, reqUDR);
+                return ba;
+                
+            } else {
+                ifData.reqCnt = tableRowCount(tabData);
+                debug(\"[\" + methodNm + \"] 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+                
+                if (ifData.reqCnt == 0) {
+                    // 빈 구조 생성
+                    reqUDR.WcInfoSet = items;
+
+                    ba = createSQLErrorMsg(methodNm, \"S\", wflNm, instanceNm, piCode, \"조회 결과 없음 (PISTAT='R' 데이터 없음)\", reqUDR);
+
+                    return ba;
+                }
+                
+                // 매핑 
+                for (int i = 0; i < ifData.reqCnt; i++) {
+                    ReqWcInfoSetItem item = udrCreate(ReqWcInfoSetItem);
+                    
+                    item.Werks   = (string)tableGet(tabData, i, \"plant_cd\");
+// 2026-04-17 PP(SAP)으로 전송하는 항목에서 제외
+//                    item.Zifdate = (string)tableGet(tabData, i, \"if_date\");
+//                    item.Zdseq   = (string)(int)tableGet(tabData, i, \"if_seq\");
+                    item.Arbpl   = (string)tableGet(tabData, i, \"workcenter\");
+                    item.Budat   = (string)tableGet(tabData, i, \"date\");
+                    item.Nosht   = (string)tableGet(tabData, i, \"shift\");
+                    item.Shift   = (string)tableGet(tabData, i, \"shift_type\");
+                    item.Hoday   = (string)tableGet(tabData, i, \"shift_holi_yn\");
+                    item.Begzt   = (string)tableGet(tabData, i, \"shift_start_time\");
+                    item.Endzt   = (string)tableGet(tabData, i, \"shift_end_time\");
+                    item.Zbszt   = (string)tableGet(tabData, i, \"shift_break_time_start\");
+                    item.Zbezt   = (string)tableGet(tabData, i, \"shift_break_time_end\");
+                    
+                    listAdd(items, item);
+                    
+//                     // 전역 변수에 저장
+//                     addWcInfoSetSentData(item.Zdseq, database);
+                }
+                // 응답 UDR 구조
+                reqUDR.WcInfoSet = items;
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.reqCnt) + \" 건\";
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+        jsonString = null;
+    } else {
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

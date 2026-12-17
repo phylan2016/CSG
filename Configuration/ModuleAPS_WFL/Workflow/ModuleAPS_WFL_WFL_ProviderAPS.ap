@@ -1,0 +1,525 @@
+{
+  "Key": "DR1776302714948",
+  "Name": "WFL_ProviderAPS",
+  "Type": "Workflow",
+  "Version": 34,
+  "Folder": "ModuleAPS_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "1"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "fieldTypes": [],
+    "instances": [
+      {
+        "cellValues": [],
+        "instanceId": 1,
+        "instanceName": "ProviderAPS",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "S4_HANA",
+        "ID": 608952228,
+        "Classname": "com.digitalroute.http2.server.agent.Http2ServerInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.http2.server.agent.Http2ServerInsp",
+            "Data": {
+              "authLevel": "NONE",
+              "authenticationMethod": "Static",
+              "averagePeriod": 10,
+              "certificateValidation": false,
+              "characterEncoding": "UTF-8",
+              "clientTimeout": 10,
+              "crlDistributionPoints": false,
+              "enableTooManyRequests": false,
+              "gzipLevel": 7,
+              "host": "",
+              "isTwoWayAuth": false,
+              "jwksCacheSize": 30,
+              "jwksCacheTimeout": 86400,
+              "maxCacheSize": 1000,
+              "maxCacheTime": 1000,
+              "maxConcurrentStreams": 500,
+              "numberOfRequests": 1000,
+              "port": 9508,
+              "readTimeout": 5,
+              "requestTimeout": 10,
+              "routeToApl": true,
+              "serverTimeout": 0,
+              "strategies": [
+                {
+                  "contentType429": "application/problem+json",
+                  "contentType503": "application/problem+json",
+                  "openApiProfileList": [
+                    {
+                      "folder": "ModuleAPS",
+                      "key": "DR1765498524913",
+                      "name": "OpenApiAPS",
+                      "type": "Open API Profile",
+                      "$Version": 1.0
+                    }
+                  ],
+                  "overrideError429": false,
+                  "overrideError503": false,
+                  "statusCode429": 429,
+                  "statusCode503": 503,
+                  "useOpenApi": true,
+                  "validate": false,
+                  "$Type": "dr.HTTP2.OpenAPI",
+                  "$Version": 10.4
+                }
+              ],
+              "useCache": false,
+              "useSSL": false,
+              "waitDuration": 10,
+              "$Type": "dr.HTTP2ServerData",
+              "$Version": 12.4
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 100,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.json;
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+//import apl.ModuleAPS_APL.APL_SetRespAPS;
+import apl.ModuleAPS_APL.APL_ModuleAPS;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+map<string, string> pathMap = mapCreate(string, string);
+string mdlNm, wflNm, instanceNm, picode;
+
+
+
+// Python Module에서 데이터를 처리하는 I/F인지 판별
+boolean isPythonProc(string piCode) {
+    boolean flag = false;
+    
+    if(
+       piCode == \"PLM-IF002\"
+    ) {
+        debug(piCode + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+
+initialize {
+    debug(\"===== initialize =====\");
+    pathMap = setPathMap();
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));  
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        setWFStatus(mdlNm, wflNm, null, null, CONST_START);
+    }
+}
+
+deinitialize {
+    setWFStatus(mdlNm, wflNm, null, null, CONST_FINISH);
+}
+
+consume {
+        debug(\"[Rx-Client] 요청메세지(input) ==> \" + input);
+    string reqDT, resDT, piCode, traceID;    
+    reqDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    
+    // 요청메세지 수신
+    if(instanceOf(input, RequestCycle)) {
+        RequestCycle rc = (RequestCycle)input;
+
+        if(rc.path == \"/DR/PULSE\") {
+            rc.response = buildPulseResponse();
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        }
+
+        Response res = udrCreate(Response);    
+//        debug(\"[Rx-Client] 요청메세지(RequestCycle rc) ==> \" + rc);
+        loggingData(wflNm, instanceNm, null, \"[Rx-Client] 요청메세지(RequestCycle rc) ==> \", rc);
+        
+        // 정의되지 않은 path 인입 시 에러 처리
+        debug(\"요청 path : \" + rc.path);
+        if(!mapContains(pathMap, rc.path)) {
+            res.statusCode = 404;
+            mapSet(res.headers, \"Content-Type\", [\"application/json; charset=UTF-8\"]);
+            mapSet(res.headers, \"dr-message\", [\"정의되지 않은 path입니다.\"]);
+            
+            res.body = \"{\\\"result\\\": \\\"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\\\"}\";
+            rc.response = res;
+            debug(\"[Tx-Client] 에러 응답 (openAPIUDR null): \" + rc);
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        }
+        
+        // decoding 에러
+        if(rc.method != CONST_GET && rc.openAPIUDR == null) {
+            res.statusCode = 400;
+            mapSet(res.headers, \"Content-Type\", [\"application/json; charset=UTF-8\"]);
+            mapSet(res.headers, \"dr-message\", [\"요청 Data가 규약에 일치하지 않습니다.\"]);
+            
+            res.body = \"{\\\"result\\\": \\\"요청 Data가 규약에 일치하지 않습니다.\\\"}\";
+            rc.response = res;
+            debug(\"에러 응답 : \" + rc);
+            udrRoute(rc, CONST_ROUTE_RESP);
+            return;
+        }
+
+        {
+            piCode = getPiCode(rc.path);
+            // 경로별 처리
+            if(isPythonProc(piCode) == true) {
+                udrRoute(rc, CONST_ROUTE_TO_PYTHON);            
+            } else {
+                res = setRespAPS(wflNm, instanceNm, rc.path, rc.openAPIUDR);
+                rc.response = res;        
+                resDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+            
+                // 응답데이터 전송
+    //            debug(\"[Tx-Client] 응답데이터 : \" + rc);
+                loggingData(wflNm, instanceNm, null, \"[Tx-Client] 응답데이터 : \", rc);
+                udrRoute(rc, CONST_ROUTE_RESP);
+            }
+        }
+    }
+}",
+              "udrTypes": [
+                {
+                  "typeName": "http.RequestCycle",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 260,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Python",
+        "ID": 859938272,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "typeName": "http.RequestCycle",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "outputTypes": [
+                {
+                  "route": "respByPython",
+                  "udrTypeInfo": {
+                    "typeName": "http.RequestCycle",
+                    "$Version": 1.0
+                  },
+                  "$Version": 1.0
+                }
+              ],
+              "sourceCode": "import inspect
+import json
+
+from apl.Common_APL.APL_Func_Audit import *
+from apl.Common_APL.APL_Constraints import *
+from apl.Common_APL.APL_Constants import *
+from apl.Common_APL.APL_SetHTTP import *
+from python.ModuleAPS_APL.PYM_ModuleAPS import *
+
+
+#wflNm = \"WFL_ProviderAPS\"
+#instanceNm = \"ProviderAPS\"
+
+def consume(input):
+    methodNm = inspect.currentframe().f_code.co_name
+
+    debug(f\"[{methodNm}] start...\")
+    
+    fullName = mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME)
+    mdlName = getWfFolderName(fullName)
+    wflName = getWfName(fullName)
+    instName = getWfInstanceName(fullName)
+    errMsg = None
+    piCode = None
+
+   # RequestCycle 객체 확인
+    try :
+        if hasattr(input, 'path') and hasattr(input, 'openAPIUDR'):
+            rc = input
+            debug(f\"[{methodNm}] path: \" + str(rc.path))
+            
+            setPathMap()
+            piCode = getPiCode(rc.path)
+            
+            debug(f\"[{methodNm}] Processing piCode: \" + piCode)
+            rc.response = procModuleAPS_Provider(wflName, instName, piCode, rc.parameters) 
+            debug(f\"[{methodNm}] 응답 response ==> {rc.response}\");
+            udrRoute(rc, CONST_ROUTE_RESP_BY_PYTHON)
+        else:
+            errMsg = f\"[{methodNm}] Input is not a valid RequestCycle object\"
+    except Exception as e:
+        errMsg = f\"[{methodNm}] Python Runtime Error: {str(e)}\"
+
+    if errMsg is not None :
+        rc = input
+
+        debug(errMsg)
+        saveIFErrLog(wflName, instName, piCode, \"E\", errMsg)
+        response = setCreateResponse()
+        response.statusCode = 400;
+        body = { \"resMsg\": errMsg }
+        response.body = json.dumps(body, indent=4)
+        rc.response = response
+        udrRoute(rc, CONST_ROUTE_RESP_BY_PYTHON)
+",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 410,
+          "y": 190,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 608952228,
+        "stroke": [
+          {
+            "x": 130,
+            "y": 174,
+            "$Version": 1.0
+          },
+          {
+            "x": 166,
+            "y": 162,
+            "$Version": 1.0
+          },
+          {
+            "x": 197,
+            "y": 161,
+            "$Version": 1.0
+          },
+          {
+            "x": 231,
+            "y": 173,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 608952228,
+        "id": -11,
+        "name": "resp",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 231,
+            "y": 195,
+            "$Version": 1.0
+          },
+          {
+            "x": 197,
+            "y": 208,
+            "$Version": 1.0
+          },
+          {
+            "x": 164,
+            "y": 208,
+            "$Version": 1.0
+          },
+          {
+            "x": 130,
+            "y": 195,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 859938272,
+        "id": -12,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 289,
+            "y": 183,
+            "$Version": 1.0
+          },
+          {
+            "x": 381,
+            "y": 183,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 608952228,
+        "id": -17,
+        "name": "respByPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 859938272,
+        "stroke": [
+          {
+            "x": 381,
+            "y": 161,
+            "$Version": 1.0
+          },
+          {
+            "x": 293,
+            "y": 95,
+            "$Version": 1.0
+          },
+          {
+            "x": 206,
+            "y": 113,
+            "$Version": 1.0
+          },
+          {
+            "x": 130,
+            "y": 163,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_apsdm02"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 1,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

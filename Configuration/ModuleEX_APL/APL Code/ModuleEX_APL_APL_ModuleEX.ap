@@ -1,0 +1,199 @@
+{
+  "Key": "DR1788160241581",
+  "Name": "APL_ModuleEX",
+  "Type": "APL Code",
+  "Version": 1,
+  "Folder": "ModuleEX_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.ModuleEX_APL.APL_EXIF001;
+import apl.ModuleEX_APL.APL_EXIF003;
+import apl.ModuleEX_APL.APL_EXIF004;
+import apl.ModuleEX_APL.APL_EXIF005;
+import apl.ModuleEX_APL.APL_EXIF008;
+import apl.ModuleEX_APL.APL_EXIF009;
+import apl.ModuleEX_APL.APL_EXIF010;
+import apl.ModuleEX_APL.APL_EXIF011;
+import apl.ModuleEX_APL.APL_EXIF012;
+import apl.ModuleEX_APL.APL_EXIF013;
+import apl.ModuleEX_APL.APL_IMIF003;
+import apl.ModuleEX_APL.APL_IMIF006;
+
+
+
+// ===================================================
+//  INSTANCE STATUS UPDATE ROUTER (APL 호출)
+// ===================================================
+void updateTransResultStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateTransResultStatus\";
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"[instanceNm 정확한 값] '\" + instanceNm + \"'\");
+    debug(\"[instanceNm 길이] \" + strLength(instanceNm));
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \" | rtnCode: \" + rtnCode + \" | rtnMsg: \" + rtnMsg);
+    debug(\"========================================\");
+
+/*
+    // Instance별 처리
+    if(instanceNm == \"TransResult\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateTransResultStatusE130 호출\");
+        updateTransResultStatusE130(piCode, finalStatus, rtnCode, rtnMsg);
+        
+    } else if(instanceNm == \"CREADVInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateCREADVStatus 호출\");
+        updateCREADVStatus(piCode, finalStatus, rtnCode, rtnMsg);
+        
+    } else if(instanceNm == \"GENRESInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateGENRESStatus 호출\");
+        updateGENRESStatus(piCode, finalStatus, rtnCode, rtnMsg);
+        
+    } else if(instanceNm == \"FINBILInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFINBILStatus 호출\");
+        updateFINBILStatus(piCode, finalStatus, rtnCode, rtnMsg); 
+        
+    } else if(instanceNm == \"CREADVSHInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateCREADVSHStatus 호출\");
+        updateCREADVSHStatus(piCode, finalStatus, rtnCode, rtnMsg);                                 
+        
+    } else if(instanceNm == \"GENRESSHInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateGENRESSHStatus 호출\");\t
+        updateGENRESSHStatus(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"FINBILSHInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFINBILSHStatus 호출\");\t
+        updateFINBILSHStatus(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"RES381Input\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateRES381Status 호출\");\t
+        updateRES381Status(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"IMPInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateIMPStatus 호출\");\t
+        updateIMPStatus(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"PCRLICInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updatePCRLICStatus 호출\");\t
+        updatePCRLICStatus(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"DEBADVInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateDEBADVStatus 호출\");\t
+        updateDEBADVStatus(piCode, finalStatus, rtnCode, rtnMsg);                             
+        
+    } else if(instanceNm == \"SHInput\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateTransResultSHStatus 호출\");
+        updateTransResultSHStatus(piCode, finalStatus, rtnCode, rtnMsg);
+                
+    } else {
+        debug(\"[경고] 알 수 없는 instanceNm: \" + instanceNm);
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Warning: Unknown instanceNm\");
+    }
+*/
+
+    // Instance별 처리
+    if(piCode == \"EX-IF004\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateTransResultStatusE130 호출\");
+        updateTransResultStatusE130(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"EX-IF003\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateCREADVStatus 호출\");
+        updateCREADVStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"EX-IF001\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateGENRESStatus 호출\");
+        updateGENRESStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else if(piCode == \"EX-IF005\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFINBILStatus 호출\");
+        updateFINBILStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg); 
+    } else if(piCode == \"EX-IF008\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateCREADVSHStatus 호출\");
+        updateCREADVSHStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                                 
+    } else if(piCode == \"EX-IF011\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateGENRESSHStatus 호출\");\t
+        updateGENRESSHStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"EX-IF010\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateFINBILSHStatus 호출\");\t
+        updateFINBILSHStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"IM-IF003\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateRES381Status 호출\");\t
+        updateRES381Status(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"IM-IF006\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateIMPStatus 호출\");\t
+        updateIMPStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"EX-IF012\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updatePCRLICStatus 호출\");\t
+        updatePCRLICStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"EX-IF009\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateDEBADVStatus 호출\");\t
+        updateDEBADVStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);                             
+    } else if(piCode == \"EX-IF013\") {
+        debug(\"[\" + instanceNm + \" - \" + piCode + \"] → updateTransResultSHStatus 호출\");
+        updateTransResultSHStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+    } else {
+        debug(\"[경고] 알 수 없는 instanceNm: \" + instanceNm);
+        logInformation(\"[\" + wflNm + \"-\" + instanceNm + \"] Warning: Unknown instanceNm\");
+    }
+
+}
+
+
+
+// 요청 Data별 응답 Data 추출
+bytearray setReqBodyEX(string wflNm, string instanceNm, string piCode, string dbname, string location){ 
+    bytearray ba;
+
+/*
+    switch(instanceNm) {
+        case \"CREADVInput\" { ba = setReqBodyEXIF003(piCode, dbname, location); }  // EX00120 입금통지서 수신(수출채권 매입 성사 후 판매 대금 계좌 입금 결과)
+\t    case \"TransResult\" { ba = setReqBodyEXIF004(piCode, dbname,  location); }  // EXIF004 송신 건 전송 결과 수신
+        case \"FINBILInput\" { ba = setReqBodyEXIF005(piCode, dbname, location); }  // EX00130 송신 건 전송 결과 수신
+        case \"GENRESInput\" { ba = setReqBodyEXIF001(piCode, dbname, location); }  // EX00110 송신 건 전송 결과 수신
+        case \"CREADVSHInput\" { ba = setReqBodyEXIF008(piCode, dbname,location); }  // EX-IF008 송신 건 전송 결과 수신
+        case \"GENRESSHInput\" { ba = setReqBodyEXIF011(piCode, dbname,location); }  // EX-IF011(서흥)GENRES일반응답(오류통보)(KTNET-> ERP) 송신
+        case \"FINBILSHInput\" { ba = setReqBodyEXIF010(piCode, dbname,location); }  // (서흥) FINBIL계산서 수신(KTNET(은행)-> ERP) 수신
+        case \"RES381Input\" { ba = setReqBodyIMIF003(piCode, dbname,location); }  // (서흥) 관세환급 지급통지(eCis -> ERP)  수신\t
+        case \"IMPInput\" { ba = setReqBodyIMIF006(piCode, dbname,location); }  // (수입신고필증(ECIS-> ERP) 수신
+        case \"PCRLICInput\" { ba = setReqBodyEXIF012(piCode, dbname,location); }  // 외화획득용 구매확인서(KTNET(은행)-> ERP) 수신
+        case \"DEBADVInput\" { ba = setReqBodyEXIF009(piCode, dbname,location); }  // 외화획득용 구매확인서(KTNET(은행)-> ERP) 수신
+        case \"SHInput\" { ba = setReqBodyEXIF013(piCode, dbname,  location); }  // EXIF013 송신 건 전송 결과 수신
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }
+*/
+    switch(piCode) {
+        case \"EX-IF003\" { ba = setReqBodyEXIF003(wflNm, instanceNm, piCode, dbname, location); }  // EX00120 입금통지서 수신(수출채권 매입 성사 후 판매 대금 계좌 입금 결과)
+\t    case \"EX-IF004\" { ba = setReqBodyEXIF004(wflNm, instanceNm, piCode, dbname,  location); }  // EXIF004 송신 건 전송 결과 수신
+        case \"EX-IF005\" { ba = setReqBodyEXIF005(wflNm, instanceNm, piCode, dbname, location); }  // EX00130 송신 건 전송 결과 수신
+        case \"EX-IF001\" { ba = setReqBodyEXIF001(wflNm, instanceNm, piCode, dbname, location); }  // EX00110 송신 건 전송 결과 수신
+        case \"EX-IF008\" { ba = setReqBodyEXIF008(wflNm, instanceNm, piCode, dbname,location); }  // EX-IF008 송신 건 전송 결과 수신
+        case \"EX-IF011\" { ba = setReqBodyEXIF011(wflNm, instanceNm, piCode, dbname,location); }  // EX-IF011(서흥)GENRES일반응답(오류통보)(KTNET-> ERP) 송신
+        case \"EX-IF010\" { ba = setReqBodyEXIF010(wflNm, instanceNm, piCode, dbname,location); }  // (서흥) FINBIL계산서 수신(KTNET(은행)-> ERP) 수신
+        case \"IM-IF003\" { ba = setReqBodyIMIF003(wflNm, instanceNm, piCode, dbname,location); }  // (서흥) 관세환급 지급통지(eCis -> ERP)  수신\t
+        case \"IM-IF006\" { ba = setReqBodyIMIF006(wflNm, instanceNm, piCode, dbname,location); }  // (수입신고필증(ECIS-> ERP) 수신
+        case \"EX-IF012\" { ba = setReqBodyEXIF012(wflNm, instanceNm, piCode, dbname,location); }  // 외화획득용 구매확인서(KTNET(은행)-> ERP) 수신
+        case \"EX-IF009\" { ba = setReqBodyEXIF009(wflNm, instanceNm, piCode, dbname,location); }  // 외화획득용 구매확인서(KTNET(은행)-> ERP) 수신
+        case \"EX-IF013\" { ba = setReqBodyEXIF013(wflNm, instanceNm, piCode, dbname,  location); }  // EXIF013 송신 건 전송 결과 수신
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }
+
+    return ba;
+}
+ ",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

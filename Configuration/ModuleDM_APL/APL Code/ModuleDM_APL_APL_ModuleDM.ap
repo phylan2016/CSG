@@ -1,0 +1,124 @@
+{
+  "Key": "DR1788160016998",
+  "Name": "APL_ModuleDM",
+  "Type": "APL Code",
+  "Version": 3,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.http;
+import apl.Common_APL.APL_Constraints;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import apl.Common_APL.APL_Func_Audit;
+import apl.ModuleDM_APL.APL_DMIF001;
+import apl.ModuleDM_APL.APL_DMIF002;
+import apl.ModuleDM_APL.APL_DMIF007;
+import apl.ModuleDM_APL.APL_DMIF012;
+import apl.ModuleDM_APL.APL_DMIF006;
+import apl.ModuleDM_APL.APL_DMIF018;
+import apl.ModuleDM_APL.APL_DMIF019;
+import apl.ModuleDM_APL.APL_DMIF030;
+import apl.ModuleDM_APL.APL_DMIF036; 
+
+void processRes(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {
+/*
+    if(strStartsWith(instanceNm, \"MoveList\")) procesDMIF012(instanceNm, piCode, resCode, baBody);  // Move List 응답처리 
+    else if(strStartsWith(instanceNm, \"FLocationSet\")) processDMIF001(instanceNm, piCode, resCode, baBody); // DM-IF001 기능위치 수신 응답처리
+    else if(strStartsWith(instanceNm, \"WCenterInfoSet\")) processDMIF002(instanceNm, piCode, resCode, baBody); // DM-IF002 워크센터 수신 응답처리
+    else if(strStartsWith(instanceNm, \"ConfirmInfoSet\")) processDMIF007(instanceNm, piCode, resCode, baBody); // DM-IF007 생산 실적 송신
+//     else if(strStartsWith(instanceNm, \"ProductionOrderSet\")) processDMIF008_TEST(instanceNm, piCode, resCode, baBody); // DM-IF008 생산 오더 수신
+    else if(strStartsWith(instanceNm, \"OperationSet\")) processDMIF006(instanceNm, piCode, resCode, baBody);  // DM-IF006 PML 공정마스터 수신
+//     else if(strStartsWith(instanceNm, \"ProdOrder\")) processDMIF007(instanceNm, piCode); // DM-IF007 생산 실적 송신
+//    else if(strStartsWith(instanceNm, \"ProductionOrderSet\")) processDMIF008(instanceNm, piCode, resCode, baBody); // DM-IF008 생산 오더 수신
+//    else if(strStartsWith(instanceNm, \"MatListSet\")) processDMIF009(instanceNm, piCode, resCode, baBody); // DM-IF009 자재 마스터 수신
+//    else if(strStartsWith(instanceNm, \"EquipmentSet\")) processDMIF003(instanceNm, piCode, resCode, baBody); // DM-IF003 설비마스터 수신 응답처리
+//     else if(strStartsWith(instanceNm, \"MatClaInfoSet\")) processDMIF013N(instanceNm, piCode, resCode, baBody);  // DM-IF013 자재 특성치 수신(Material Characteristic) 
+    else if(strStartsWith(instanceNm, \"MscCodeGet\")) processDMIF018(instanceNm, piCode, resCode, baBody);  // DM-IF006get MSC Code
+    else if(strStartsWith(instanceNm, \"MscOptionGet\")) processDMIF019(instanceNm, piCode, resCode, baBody);  // DM-IF019 get MSC Option
+*/
+    if(piCode == \"DM-IF012\") {
+        procesDMIF012(wflNm, instanceNm, piCode, resCode, baBody);  // Move List 응답처리 
+    } else if(piCode == \"DM-IF001\") {
+        processDMIF001(wflNm, instanceNm, piCode, resCode, baBody); // DM-IF001 기능위치 수신 응답처리
+    } else if(piCode == \"DM-IF002\") {
+        processDMIF002(wflNm, instanceNm, piCode, resCode, baBody); // DM-IF002 워크센터 수신 응답처리
+    } else if(piCode == \"DM-IF007\") {
+        processDMIF007(wflNm, instanceNm, piCode, resCode, baBody); // DM-IF007 생산 실적 송신
+    } else if(piCode == \"DM-IF006\") {
+        processDMIF006(wflNm, instanceNm, piCode, resCode, baBody);  // DM-IF006 PML 공정마스터 수신
+    } else if(piCode == \"DM-IF018\") {
+        processDMIF018(wflNm, instanceNm, piCode, resCode, baBody);  // DM-IF018 get MSC Code
+    } else if(piCode == \"DM-IF019\") {
+        processDMIF019(wflNm, instanceNm, piCode, resCode, baBody);  // DM-IF019 get MSC Option
+    } else if(piCode == \"DM-IF030\") {
+        processDMIF030(wflNm, instanceNm, piCode, resCode, baBody); // DM-IF030 Mold Shot Count Aggregation 송신
+    } else if(piCode == \"DM-IF036\") {
+        processDMIF036(wflNm, instanceNm, piCode, resCode, baBody); // DM-IF036 Dispatching Adjustment History 송신
+    }
+}
+
+
+// 요청 Data별 응답 Data 추출
+Response setRespDM(string wflNm, string instanceNm, string path, any openAPIUDR) {
+    Response resp = udrCreate(Response);
+    string piCode = getPiCode(path);
+    
+/*        
+    switch(piCode) {
+        case \"DM-IF004\" { resp = setRespDMIF004(piCode, openAPIUDR); }   // Dispatching 수신
+        else {
+            resp.statusCode = 404;
+            resp.body = \"{\\\"result\\\": \\\"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\\\"}\";
+//        }
+    }    
+*/
+    resp.statusCode = 404;
+    resp.body = \"{\\\"result\\\": \\\"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\\\"}\";
+
+    return resp;
+}
+
+
+// 요청 Data별 응답 Data 추출
+bytearray setReqBodyDM(string wflNm, string instanceNm, string piCode, string trgtYMD) {
+    bytearray ba;
+
+/*
+    switch(instanceNm) {
+        case \"MoveList\" { ba = setReqBodyDMIF012(piCode, trgtYMD); }        // Move List 입/출고
+        case \"ConfirmInfoSet\" { ba = setReqBodyDMIF007(piCode, trgtYMD); }    // 생산 실적 송신
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }
+*/
+    switch(piCode) {
+        case \"DM-IF012\" { ba = setReqBodyDMIF012(wflNm, instanceNm, piCode, trgtYMD); }        // Move List 입/출고
+        case \"DM-IF007\" { ba = setReqBodyDMIF007(wflNm, instanceNm, piCode, trgtYMD); }    // 생산 실적 송신
+        case \"DM-IF030\" { ba = setReqBodyDMIF030(wflNm, instanceNm, piCode, trgtYMD); }    // Mold Shot Count Aggregation Count 송신
+        case \"DM-IF036\" { ba = setReqBodyDMIF036(wflNm, instanceNm, piCode, trgtYMD); }    // Dispatching Adjustment History 송신
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }
+
+    return ba;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

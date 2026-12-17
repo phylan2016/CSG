@@ -1,0 +1,612 @@
+{
+  "Key": "DR1778547507191",
+  "Name": "WFL_APStoDM_IF0020",
+  "Type": "Workflow",
+  "Version": 21,
+  "Folder": "ModuleAPS_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "false"
+      },
+      {
+        "Key": "Count",
+        "Value": "1"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Code",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Desc",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Code",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Desc",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0020",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "연속생산PO개념(한줄전송)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 1,
+        "instanceName": "APStoDM_IF0020",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Inter_Workflow_1",
+        "ID": -2024313060,
+        "Classname": "com.digitalroute.wfc.interwf.InterWFInputRTInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.interwf.InterWFInputRTInsp",
+            "Data": {
+              "myProfile": {
+                "folder": "Common_IWF",
+                "key": "DR1778540982020",
+                "name": "IWF_APStoDM_IF0020",
+                "type": "Inter Workflow Profile",
+                "$Version": 1.0
+              },
+              "streamId": "default",
+              "$Type": "dr.InterWFInputRTData",
+              "$Version": 3.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "Type": 0,
+            "Classname": "com.digitalroute.wfc.ultra.server.service.RealtimeDecoderInsp",
+            "Data": {
+              "doFullDecode": false,
+              "$Type": "dr.RealtimeDecoderConfig",
+              "$Version": 11.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 110,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.http;
+import ultra.RESTClient;
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_SetHTTP;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_SetHTTP;
+//import apl.ModuleAPS_APL.APL_ProcessData;
+//import apl.ModuleAPS_APL.APL_SetReqBodyAps;
+//import apl.ModuleAPS_APL.APL_SetResStatusAps;
+//import apl.ModuleAPS_APL.APL_SetReqBodyAPSIF020;
+import apl.ModuleAPS_APL.APL_ModuleAPS;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+
+string mdlNm, wflNm, instanceNm, piCode;
+
+mimPublish(global, CONST_CODE, string);
+
+void stopWorkflow() {
+    setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_FINISH);
+    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+    debug(\"[wfStop 결과] \" + stopRtn);
+}
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));    
+    piCode = (string)dynamicFieldGet(CONST_IFINFO, CONST_CODE);
+    mimSet(CONST_CODE, piCode);
+
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        
+        setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_START);
+    }
+
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \",   piCode = \" + piCode);
+}
+
+
+consume {
+    if(instanceOf(input, bytearray)) {
+        bytearray baBody = (bytearray)input;
+        string jsonString = baToStr(baBody, \"UTF-8\");
+
+        ReqPlanDeepSrv PoUDR = udrCreate(ReqPlanDeepSrv);
+        try {
+            jsonDecodeUdr(jsonString, PoUDR);
+    //         debug(\"Decoded JSON ==> \" + PoUDR);
+            udrRoute(PoUDR, CONST_ROUTE_TO_PYTHON);
+        } catch (ExceptionDetails e) {
+            string errMsg = \"[\" + wflNm + \"] \" + instanceNm + \" 예외 | 오류: \" + e.message;
+            debug(errMsg);
+            string piStat = \"E\";
+            saveIFErrLog(wflNm, instanceNm, piCode, piStat, errMsg);
+        }
+    }
+    stopWorkflow();
+}",
+              "udrTypes": [
+                {
+                  "typeName": "bytearray",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "InterWorkflow.NewFileUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 260,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "DM",
+        "ID": 859938272,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "typeName": "openapi.ModuleAPS.OpenApiAPS.ReqPlanDeepSrv",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "outputTypes": [
+                {
+                  "route": "toError",
+                  "udrTypeInfo": {
+                    "typeName": "bytearray",
+                    "$Version": 1.0
+                  },
+                  "$Version": 1.0
+                }
+              ],
+              "sourceCode": "import requests
+import inspect
+import psycopg2
+import json
+import re
+import python.Common_APL.PYM_Func_Common  as py_comm
+import python.Database_APL.PYM_DBConn_Custom  as py_custom
+import python.Common_APL.PYM_WorkflowSet_Common as py_log
+
+
+from requests.auth import HTTPBasicAuth
+from psycopg2.extras import execute_batch
+from datetime import datetime
+from decimal import Decimal
+from apl.Common_APL.APL_Constants import *
+# 기존 임포트 모듈 유지
+from apl.Common_APL.APL_SetHTTP import *
+from apl.Common_APL.APL_Func_Common import *
+from apl.Common_APL.APL_Func_Audit import *
+from apl.Database_APL.APL_DB_Constraints import *
+from apl.ModuleAPS_APL.APL_SQL_Functions import *
+#from ultra.openapi.ModuleAPS.OpenApiAPS import ReqMmMpRohSend
+from ultra.Common_Ultra.UFL_Audit import IfData_TI
+
+#piCode = \"APS-IF0020\"
+#ifName = f\"backupPO_{piCode}\"
+
+def consume(input):
+    wflNm = getWfName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    instanceNm = getWfInstanceName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+
+    piCode = mimGet(CONST_MAPPING, CONST_CODE)
+    methodNm = inspect.currentframe().f_code.co_name
+    piStat = \"S\"
+    
+    # I/F Audit 정보 설정
+    \"\"\"
+    ifData = IfData_TI()
+    req_dttm_full = datetime.now().strftime(\"%Y%m%d%H%M%S.%f\")[:-3]  # 밀리초 3자리
+    ifData.traceID = req_dttm_full[:8] + getTraceID()
+    ifData.piCode = piCode
+    ifData.baseYM = req_dttm_full[:6]
+    ifData.reqTime = req_dttm_full
+    ifData.resultCode = piStat
+    ifData.resultMsg = \"SUCCESS\"
+    \"\"\"
+    ifData = createIFData(wflNm, instanceNm, piCode)
+
+    debug(f\"[{methodNm}] ===== START ===== \")
+    
+    # 공통 메타데이터 정의
+    now = datetime.now()
+    
+    # picode, pistat, pidate, pitime
+    meta = (piCode, \"S\", now.strftime(\"%Y%m%d\"), now.strftime(\"%H%M%S\"))
+    
+    # 1. 데이터 가공 자동화 및 고속화 (List Comprehension 사용)
+    # 헬퍼 함수를 사용하여 반복되는 필드 추출 로직을 단순화합니다.
+    def extract_data(items, fields):    
+        if not items: return []
+        return [tuple(getattr(item, f) for f in fields) + meta for item in items]
+
+    # 각 데이터셋별 필드 정의
+    tasks = [
+        ( SQL_DM_OrdHead, 
+          extract_data(input.PlanHeadSet, 
+              ['Poid', 'Podt', 'Poseq', 'Ptype', 'Werks', 'Lgort', 'Auart', 'Matnr', 
+               'Psttr', 'Pedtr', 'Gsuzs', 'Gluzs', 'Menge', 'Meins', 'Arbpl', 'Stlal', 'Xmnga', 'Zext01', 'Zext02', 'Zext03']), 
+          \"PlanHeader\" ),
+        
+        ( SQL_DM_OrdDtl, 
+          extract_data(input.PlanDetailSet, 
+              ['Poid', 'Apsid', 'Plndt', 'Pseqe', 'Matnr', 'Mcs', 'Color', 'Psttr', 
+               'Pedtr', 'Zdseq', 'Menge', 'Meins', 'Arbpl', 'Line', 'Zch04', 'Zmold', 'Bstmi']), 
+          \"PlanDetail\"),
+        
+        ( SQL_DM_OrdPeg, 
+          extract_data(input.PegInfoSet, 
+              ['Poid', 'Apsid', 'Plndt', 'Pseqe', 'Zdpeg', 'Znmenge', 'Meins', 'Znwerks', 'Znarbpl']), 
+          \"PegInfo\"),
+        
+        ( SQL_DM_OrdPrt, 
+          extract_data(input.PrtInfoSet, 
+              ['Poid', 'Apsid', 'Plndt', 'Pseqe', 'Usr00', 'Psnfh', 'Patnr', 'Equnr', 'Ctime', 'Pim', 'Meins']), 
+          \"PrtInfo\"),
+        
+        ( SQL_DM_OrdDem, 
+          extract_data(input.DemInfoSet, 
+              ['Poid', 'Apsid', 'Plndt', 'Pseqe', 'Ebeln', 'Ebelp', 'Auart', 'Augru', 
+               'Ogac', 'Gac', 'Style', 'ZsizeT', 'Fwerk', 'Fline', 'Fdate', 'Full_yn', 'Farbpl']), 
+          \"DemandInfo\")
+    ]
+    
+    # 2. JDBC 연결 문자열 파싱 (groupdict로 가독성 향상)
+    #jdbc_string = getJdbcConnectionString(\"POSTGRE\", \"MES\")
+    #jdbc_string = py_custom.getJdbcConnStr(CONST_POSTGRE, CONST_MES, piCode)
+    
+    # 3. DB 작업 실행 (Context Manager 활용)
+    conn = None
+    try:
+        # with문을 사용하면 작업 완료/에러 시 자동으로 커밋/롤백 및 자원 해제가 이루어집니다.
+        #with py_comm.get_db_connection(\"POSTGRE\", \"MES\", piCode) as conn:
+        with py_custom.getDbConnStr(dbType = CONST_POSTGRE, dbName = CONST_MES, piCode = piCode) as conn:
+            with conn.cursor() as cursor:
+                debug(f\"[{methodNm}] DB Connection SUCCESS\")
+                
+                for sql, data, label in tasks:
+                    if data:
+                        execute_values(cursor, sql, data)
+                        debug(f\"[{methodNm}] 처리대상 {label} : {len(data)} rows processed.\")
+                
+        debug(f\"[{methodNm}] Commit SUCCESS\")
+    except Exception as e:
+        piStat = \"E\"
+        errMsg = f\"[{methodNm}][Exception] Critical Error: {str(e)}\"
+        ifData.resultCode = piStat
+        ifData.wflNm = wflNm
+        ifData.instance = instanceNm
+        ifData.errorMsg = errMsg        
+        debug(errMsg)
+        py_log.pythonLogData(piCode, f\"[{methodNm}][Exception] 에러 데이터 ==> \", input)
+        # 에러 발생 시 ReqPlanDeepSrv ==> JSON ==> bytearray로 변환 후 Error IWF로 routing, 
+        try:
+            # dataclass인 경우 asdict 사용, 아니면 일반 dict 변환 시도
+            error_dict = asdict(input) if hasattr(input, '__dataclass_fields__') else input.__dict__
+            json_str = json.dumps(error_dict, ensure_ascii=False)
+            
+            # bytearray 변환 및 전송
+            error_packet = bytearray(json_str, encoding='utf-8')
+            udrRoute(error_packet, CONST_ROUTE_TO_ERROR)
+            debug(f\"[{methodNm}] 에러 데이터가 'toError' 루트로 전송되었습니다.\")
+        except Exception as json_err:
+            debug(f\"[{methodNm}] JSON 변환 실패: {json_err}\")
+        
+        return
+    finally:
+        if conn: conn.close()
+        debug(f\"[{methodNm}] Database resources cleaned up\")
+        
+    # 7. 최종 인터페이스 로그 저장
+    saveIfLog(ifData)
+    
+    debug(f\"[{methodNm}] ===== END ===== \")
+    ",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 410,
+          "y": 80,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Error",
+        "ID": 726155694,
+        "Classname": "com.digitalroute.wfc.interwf.InterWFOutputRTInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.interwf.InterWFOutputRTInsp",
+            "Data": {
+              "byteCount": -1,
+              "enableWorkerThread": true,
+              "includeOutstanding": false,
+              "myMIMs": [],
+              "profile": {
+                "folder": "Common_IWF",
+                "key": "DR1778540982053",
+                "name": "IWF_APStoDM_IF0020_Error",
+                "type": "Inter Workflow Profile",
+                "$Version": 1.0
+              },
+              "queueSize": 10000,
+              "sendResponseUdr": false,
+              "streamId": "default",
+              "timeout": 30,
+              "udrCount": -1,
+              "$Type": "dr.InterWFOutputRTData",
+              "$Version": 11.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 260,
+          "y": 200,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -2024313060,
+        "stroke": [
+          {
+            "x": 140,
+            "y": 60,
+            "$Version": 1.0
+          },
+          {
+            "x": 170,
+            "y": 48,
+            "$Version": 1.0
+          },
+          {
+            "x": 201,
+            "y": 48,
+            "$Version": 1.0
+          },
+          {
+            "x": 231,
+            "y": 61,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 859938272,
+        "id": -4,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 289,
+            "y": 61,
+            "$Version": 1.0
+          },
+          {
+            "x": 320,
+            "y": 48,
+            "$Version": 1.0
+          },
+          {
+            "x": 350,
+            "y": 48,
+            "$Version": 1.0
+          },
+          {
+            "x": 381,
+            "y": 61,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 726155694,
+        "id": -6,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 859938272,
+        "stroke": [
+          {
+            "x": 393,
+            "y": 99,
+            "$Version": 1.0
+          },
+          {
+            "x": 366,
+            "y": 140,
+            "$Version": 1.0
+          },
+          {
+            "x": 335,
+            "y": 165,
+            "$Version": 1.0
+          },
+          {
+            "x": 289,
+            "y": 182,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": false,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_apsdm"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 1,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

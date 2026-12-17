@@ -1,0 +1,159 @@
+{
+  "Key": "DR1761900062217",
+  "Name": "APL_DMIF001",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+
+
+// ==================== DM-IF001 기능위치 수신 ====================
+void processDMIF001(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {
+    string methodNm = \"processDMIF001\";
+    string strBody = baToStr(baBody, \"UTF-8\");
+    string piDate, piTime;
+    string piStat = \"S\";
+    string errMsg = \"\";
+    
+    debug(\"[\" + methodNm + \"] START | instanceNm: \" + instanceNm);
+    debug(\"[\" + methodNm + \"] Response Body: \" + strBody);
+
+    // I/F Log 관련 값 셋팅
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\");
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+
+/*
+    string reqDttm;
+    IfData_TI ifData = udrCreate(IfData_TI);
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg  = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    int totalRows = 0;
+    int successCount = 0;
+    int errorCount = 0;
+
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+    ResFLocationSet udr = udrCreate(ResFLocationSet);
+    try {
+        jsonDecodeUdr(strBody, udr, false);
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] \" + \" 예외 | 오류: \" + e.message;
+        debug(errMsg);
+        piStat = \"E\";
+        saveIFErrLogWithData(null, null, piCode, piStat, errMsg, strBody);
+        return;
+    }
+    debug(\"[\" + methodNm + \"] \" + instanceNm + \" jsonDecodeUdr 변환 후 udr ==> \" + udr);
+    
+    if (udr != null && udr.d != null && udr.d.results != null) {
+        list<FLocationSetItem> items = udr.d.results; 
+        int itemCount = listSize(items);
+        debug(\"[\" + methodNm + \"] 처리할 아이템 수: \" + itemCount);
+            
+        // 각 아이템 처리
+        for (int i = 0; i < itemCount; i++) {
+            FLocationSetItem item = listGet(items, i);
+
+            int rows = 0;
+            boolean updateSuccess = false;
+
+            // HQ DB 업데이트
+            try {
+                rows = sqlPrepUpdate(
+                    SQL_DMIF001,
+                    // 1~20: VALUES (20개)
+                    item.WERKS, item.TPLNR, item.PLTXT, item.HERST, item.LEVEL, item.LVCD, item.LVTXT, item.PROCESS, item.TPLMA, item.ARBPL,
+                    item.LVORM, item.AEDAT, item.AEZET, piDate, piTime, ifData.piCode, \"S\",
+                    item.ZZ_DATUV, item.ZZ_ASSYLINE, item.ZZ_REMARK,
+                    // 21~38: DO UPDATE SET (18개)
+                    item.PLTXT, item.HERST, item.LEVEL, item.LVCD, item.LVTXT,
+                    item.PROCESS, item.TPLMA, item.ARBPL, item.LVORM, item.AEDAT,
+                    item.AEZET, piDate, piTime, ifData.piCode, \"S\",
+                    item.ZZ_DATUV, item.ZZ_ASSYLINE, item.ZZ_REMARK,
+                    // 마지막 인자: DB 연결/프로파일
+                    database
+                );
+                if (rows > 0) {
+                    totalRows = totalRows + rows;
+                    updateSuccess = true;
+//                     debug(\"[\" + methodNm + \"] \" + instanceNm + \" 처리 성공 | rows: \" + rows);
+                } else if (rows == 0) {
+//                     debug(\"[\" + methodNm + \"] \" + instanceNm + \" 처리 | 업데이트할 데이터 없음\");
+                } else {
+//                     debug(\"[\" + methodNm + \"] \" + instanceNm + \" 처리 실패 | 반환값: \" + rows);
+                    errMsg = \"[\" + methodNm + \"] \" + instanceNm + \" DB Pistat = \\'S\\\" Update 실패\";
+                    piStat = \"E\";
+                }
+            } catch (ExceptionDetails e) {
+                errMsg = \"[\" + methodNm + \"] \" + instanceNm + \" 예외 | 오류: \" + e.message;
+                debug(errMsg);
+                piStat = \"E\";
+            }
+
+            // 통계
+            if (updateSuccess) {
+                successCount++;
+            } else {
+                errorCount++;
+            }
+        }
+    } else {
+        errMsg = \"[\" + methodNm + \"] JSON 파싱 실패\";
+        debug(errMsg);
+        piStat = \"E\";
+        ifData.resultCode = \"E\";
+        ifData.resultMsg  = \"JSON Parse Error or No Data\";
+    }
+
+    debug(\"[\" + methodNm + \"] DB UPDATE 완료 | 총 처리 건수: \" + totalRows + 
+          \" | 성공: \" + successCount + \" | 실패: \" + errorCount);
+
+    // I/F 로그 저장
+    if (piStat == \"E\") {
+        ifData.resultCode = piStat;
+        ifData.errorMsg = errMsg;
+        ifData.resultMsg  = \"Database Error - 성공:\" + printIntPrettyFormat(successCount) + \" 실패:\" + printIntPrettyFormat(errorCount);
+        debug(\"[\" + methodNm + \"] piStat = E → I/F 로그 실패 처리\");
+    } else {
+        ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(totalRows) + \" 건 처리\";
+        debug(\"[\" + methodNm + \"] piStat = S → I/F 로그 성공 처리\");
+    }
+
+    ifData.resData = strBody;
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+
+    debug(\"[\" + methodNm + \"] END | instanceNm: \" + instanceNm + \" | 최종 상태: \" + piStat);
+    return;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

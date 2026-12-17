@@ -1,0 +1,107 @@
+{
+  "Key": "DR1788159824351",
+  "Name": "APL_ModuleCO",
+  "Type": "APL Code",
+  "Version": 1,
+  "Folder": "ModuleCO_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.http;
+import apl.Common_APL.APL_Constraints;
+import apl.ModuleCO_APL.APL_CO_I_010;
+import apl.ModuleCO_APL.APL_CO_I_060;
+
+
+void processRes(string wflNm, string instanceNm, string piCode, bytearray baBody) {
+    if(piCode == \"CO-I-010\") {
+        processCO_I_010(wflNm, instanceNm, piCode, baBody);  // 부서Master 응답처리
+    } else if(piCode == \"CO-I-060\") {
+        processCO_I_060(wflNm, instanceNm, piCode, baBody); // 사원Master 응답처리
+    }
+}
+
+// 요청 Data별 응답 Data 추출
+Response setRespCO(string wflNm, string instanceNm, string path, any openAPIUDR) {
+    Response resp = udrCreate(Response);
+    string piCode = getPiCode(path);
+
+/*
+    switch(piCode) {
+        case \"CO-I-020\" { resp = setRespCO_I_020(piCode, openAPIUDR); }   // 부서마스터 SAP 결과 등록
+        else {
+            resp.statusCode = 404;
+            resp.body = \"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\";
+        }
+    }
+*/
+    resp.statusCode = 404;
+    resp.body = \"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\";
+
+    return resp;
+}
+
+
+
+// 요청 Data별 응답 Data 추출
+bytearray setReqBodyCO(string wflNm, string instanceNm, string piCode, string  location) {
+    bytearray ba;
+    
+    if(piCode == \"CO-I-060\") {
+        ba = setReqBodyCO_I_060(wflNm, instanceNm, piCode, location);  // Employee_Master
+    } else if(piCode == \"CO-I-010\") {
+        ba = setReqBodyCO_I_010(wflNm, instanceNm, piCode, location);  // Depment_Master
+    } else {
+        string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+        strToBA(ba, error, \"UTF-8\");
+    }
+
+    return ba;
+}
+
+void initBatchState(string piCode) {
+    if(piCode == \"CO-I-060\") {
+        initCOI060BatchState();
+    }
+}
+
+int getRemainCount(string piCode) {
+    int result = 0;
+    if(piCode == \"CO-I-060\") {
+        result = g_remainCount;
+    }
+    return result;
+}
+
+int getBatchCount(string piCode) {
+    int result = 0;
+    if(piCode == \"CO-I-060\") {
+        result = g_batchCount;
+    }
+    return result;
+}
+
+
+int getTotalCount(string piCode) {
+    int result = 0;
+    if(piCode == \"CO-I-060\") {
+        result = g_totalProcessed;
+    }
+    return result;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

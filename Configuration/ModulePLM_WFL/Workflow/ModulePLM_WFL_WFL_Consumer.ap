@@ -1,0 +1,1011 @@
+{
+  "Key": "DR1776984220679",
+  "Name": "WFL_Consumer",
+  "Type": "Workflow",
+  "Version": 37,
+  "Folder": "ModulePLM_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "1"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "ClientID",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Code",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Database",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Desc",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "GrantType",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Method",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Scope",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserID",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserPWD",
+        "$Version": 1.0
+      },
+      {
+        "category": "RequestURI",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Base",
+        "$Version": 1.0
+      },
+      {
+        "category": "RequestURI",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Data",
+        "$Version": 1.0
+      },
+      {
+        "category": "RequestURI",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Token",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "externalReferenceProfile": {
+      "folder": "Common_External",
+      "key": "DR1780903467817",
+      "name": "EXT_Workflow",
+      "type": "External Reference Profile",
+      "$Version": 1.0
+    },
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "ClientID",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Code",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Database",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Desc",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "GrantType",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Method",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Scope",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserID",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserPWD",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Base",
+        "nodeId": -299431920,
+        "nodeName": "RequestURI",
+        "section": "RequestURI",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Data",
+        "nodeId": -299431920,
+        "nodeName": "RequestURI",
+        "section": "RequestURI",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Token",
+        "nodeId": -299431920,
+        "nodeName": "RequestURI",
+        "section": "RequestURI",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_CLIENT_ID",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "APS-IF0045",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_DATABASE",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "PLM Resource Plan",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_GRANT_TYE",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_SCOPE",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_USERNAME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/digitalPCC/server/odata/Method/method.ZX_IF_ResourcePlan_TO_PLM",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "PLM_TOKEN_URI",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 1,
+        "instanceName": "PlmResourcePlan",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Trigger",
+        "ID": 33159177,
+        "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+            "Data": {
+              "center": 1.0,
+              "data": "",
+              "dataEntered": true,
+              "dataRandomData": false,
+              "dataRandomOrderSeq": false,
+              "dataRangeEnd": 10,
+              "dataRangeStart": 0,
+              "dataSequentialOrder": true,
+              "dataSequentialRange": false,
+              "dataSize": 1,
+              "dataUnit": "Bytes",
+              "intervalFixed": 1,
+              "intervalType": "Single",
+              "poissonRate": 1.0,
+              "rate": 1,
+              "start": 1,
+              "stop": 10,
+              "unit": "SECONDS",
+              "width": 1.0,
+              "$Type": "dr.PulseData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 90,
+          "y": 150,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.RESTClient;
+import ultra.Common_Ultra.UFL_HttpAuth;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Func_Audit;
+//import apl.ModuleDM_APL.APL_ProcessBodyData;
+import apl.ModuleDM_APL.APL_ModuleDM;
+import apl.ModulePLM_APL.APL_ModulePLM;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_SetHTTP;
+
+
+string mdlNm, wflNm, instanceNm;
+string accessToken = \"\";
+string pendingData = \"\"; 
+string grantType, clientID, userNM, userPWD, database, method, scope;
+string baseURL, tokenURI, dataURI; 
+string piCode;
+string host;
+
+
+mimPublish(global, CONST_CODE, string);
+
+
+void stopWorkflow() {
+    setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_FINISH);
+    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+    debug(\"[wfStop 결과] \" + stopRtn);
+}
+
+
+// Python Module에서 데이터를 처리하는 I/F인지 판별
+boolean isPythonProc() {
+    boolean flag = false;
+
+    if (
+       piCode == \"APS-IF0045\"
+    ) {
+        debug(instanceNm + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+synchronized void setToken(string token) {
+    accessToken = token;
+}
+
+synchronized string getToken() {
+    return accessToken;
+}
+
+synchronized string getPendingData() {
+    return pendingData;
+}
+
+initialize {
+    debug(\"[WFL_Consyner] Start....\");
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    piCode = (string)dynamicFieldGet(CONST_IFINFO, CONST_CODE);
+
+    mimSet(CONST_CODE, piCode);
+
+\tgrantType = (string)dynamicFieldGet(CONST_IFINFO, CONST_GRANTTYPE);
+\tclientID = (string)dynamicFieldGet(CONST_IFINFO, CONST_CLIENTID);
+\tuserNM = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERID);
+\tuserPWD = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERPWD);
+    method = (string)dynamicFieldGet(CONST_IFINFO, CONST_METHOD); 
+    database = (string)dynamicFieldGet(CONST_IFINFO, CONST_DATABASE); 
+    scope = (string)dynamicFieldGet(CONST_IFINFO, CONST_SCOPE); 
+    
+    baseURL = (string)dynamicFieldGet(CONST_REQUESTURI, CONST_BASE);;
+    tokenURI = (string)dynamicFieldGet(CONST_REQUESTURI, CONST_TOKEN);;
+    dataURI = (string)dynamicFieldGet(CONST_REQUESTURI, CONST_DATA); 
+    host = strREReplaceAll(baseURL, \"http://\", \"\");
+    
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        
+        setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_START);
+    }
+
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \",   piCode = \" + piCode);
+}
+
+consume {
+    if(instanceOf(input, PulseUDR)) {
+        sendReqToken();    
+    } else if(instanceOf(input, RESTCycleUDR)) {   
+        RESTCycleUDR rcUDR = (RESTCycleUDR)input;     
+//        debug(\"[consume] PLM 응답 ==> \" + rcUDR) ;
+        loggingData(wflNm, instanceNm, null, \"[consume] PLM 응답 ==> \", rcUDR) ;
+        
+        if(((RESTCycleUDR)input).Error.ErrorCode!=0) {
+            debug(\"[consume] HTTP 연동에러 발생 : Error ==> \" + rcUDR.Error);
+            udrRoute((RESTCycleUDR)input, CONST_ROUTE_TO_ERROR);
+/*
+\t\t\t string stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+*/
+            stopWorkflow();
+            return;
+        } 
+        
+        RESTResponse resp = rcUDR.Response;
+        string responseBody = baToStr(resp.Body, \"UTF-8\");
+        string requestURI = rcUDR.Request.ResourceURI;
+                
+        if(strEndsWith(requestURI, \"/token\")) {
+            if(resp.ResponseCode == 200) {
+                debug(\"[consume] Token 획득 성공\");
+                
+                // access_token 추출
+                string token = extractToken(responseBody);
+                
+                if(token != null && strLength(token) > 0) {
+                    setToken(token);
+                    debug(\"[consume] access_token: \" + token);
+                    
+                    // Token 받으면 바로 OData 호출
+                    if(isPythonProc() == true) {
+                        Auth20_Int authUDR = udrCreate(Auth20_Int);
+                        authUDR.baseURL = baseURL;
+                        authUDR.resourceURL = dataURI;
+                        authUDR.userName = userNM;
+                        authUDR.password = userPWD;
+                        authUDR.token = token;
+                        
+                        udrRoute(authUDR, CONST_ROUTE_TO_PYTHON);
+                    }else {
+                        string data = getPendingData();
+                        callOData(data);
+                    }
+                } else {
+                    debug(\"Token 추출 실패\");
+                    debug(\"응답: \" + responseBody);
+                }
+            } else {
+                debug(\"Token 요청 실패: \" + resp.ResponseCode);
+                debug(\"응답: \" + responseBody);
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+            }
+            
+        } else if(strIndexOf(requestURI, \"/odata\") >= 0) {
+            if(resp.ResponseCode == 200 || resp.ResponseCode == 201) {
+                debug(\"===== [OData 호출 성공] =====\");
+//                debug(\"Response: \" + responseBody);
+                loggingData(wflNm, instanceNm, null, \"Response: \", responseBody);
+
+                                
+                // Data Insert-Update
+                if(resp.ResponseCode == 200) {
+                    debug(\"Database Insert : \" + instanceNm);                
+                    
+                    processRes(wflNm, instanceNm, piCode, resp.ResponseCode, resp.Body);
+/*
+                    string stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+*/
+                    stopWorkflow();
+                    return;
+                }  
+                
+                debug(\"처리 완료\");
+            } else {
+                debug(\"OData 호출 실패: \" + resp.ResponseCode);
+                debug(\"응답: \" + responseBody);
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+            }
+            
+        }
+/*
+        string stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+*/
+        stopWorkflow();
+    }
+}
+
+void sendReqToken() {
+    RESTCycleUDR rcUDR = sendOdataToken(baseURL, tokenURI, method, grantType, clientID, userNM, userPWD, scope, database, 100);
+
+    if(rcUDR == null) {
+/*
+\t\tstring stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+*/
+        stopWorkflow();
+        return;
+    } else {
+        udrRoute(rcUDR, CONST_ROUTE_REQ);
+    }
+}
+
+
+
+void callOData(string jsonData) {
+    RESTCycleUDR rcUDR = sendOData(wflNm, instanceNm, host, dataURI, method, getToken(), jsonData);
+    
+    if(rcUDR != null) {
+        udrRoute(rcUDR, CONST_ROUTE_REQ);
+    }
+}",
+              "udrTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 240,
+          "y": 150,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "PLM",
+        "ID": 1692236541,
+        "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+            "Data": {
+              "accessTokenURI": "http://203.228.101.197/digitalPCC/oauthserver/connect/token",
+              "authenticationType": "None",
+              "baseURL": "http://localhost.com",
+              "clientAuthType": "client_secret_post",
+              "clientID": "IOMApp",
+              "clientSecret": "DR-4-F8DF0A3539B03CBD699DC05CBF560691",
+              "grantType": "Resource Owner Password Credentials",
+              "maxOutStandingRequests": 100,
+              "oauthParameterList": [],
+              "oauthPassword": "DR-4-17DCC5B037A51E93560E5108E792C4A408BD25731CFFC55AD5B7DA4A425AD92A43C81E1D51AE251E31FE34EF015946FB",
+              "oauthUsername": "admin",
+              "overrideBaseURL": "",
+              "password": "DR-4-17DCC5B037A51E93560E5108E792C4A408BD25731CFFC55AD5B7DA4A425AD92A43C81E1D51AE251E31FE34EF015946FB",
+              "timeout": 5000,
+              "useKeyProfile": false,
+              "useTLS": false,
+              "username": "admin",
+              "$Type": "dr.RestData",
+              "$Version": 8.08
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 400,
+          "y": 150,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Error",
+        "ID": 391832524,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+
+string wflNm, instanceNm, picode;
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));   
+    picode = (string) mimGet(CONST_MAPPING, CONST_CODE);
+}
+
+consume {
+    string piStat = \"E\";
+    string errorMsg;
+
+    RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+
+    debug(\"error response => \" + rcUDR);
+
+    if(rcUDR.Error.ErrorCode != 0) {
+        errorMsg = \"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage;
+    } else if(
+       rcUDR.Response.ResponseCode != 200 
+    && rcUDR.Response.ResponseCode != 201
+    ) {
+        errorMsg = \"[응답 에러] ==> 응답코드 : \" + rcUDR.Response.ResponseCode + \",  응답메세지 : \" + rcUDR.Response.Body;
+    }
+
+    saveIFErrLog(wflNm, instanceNm, picode, piStat, errorMsg);
+}",
+              "udrTypes": [
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 180,
+          "y": 290,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Python",
+        "ID": 859938272,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeProcessingAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "TypeName": "Common_Ultra.UFL_HttpAuth.Auth20_Int",
+                  "FormatName": "Common_Ultra.UFL_HttpAuth",
+                  "$Type": "dr.UltraClientInfo",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "sourceCode": "import inspect
+
+from apl.Common_APL.APL_Func_Common import *
+from apl.Common_APL.APL_Constants import *
+from python.ModulePLM_APL.PYM_ModulePLM import *
+
+#wflNm = None
+#instanceNm = None
+
+def consume(input):
+    methodNm = inspect.currentframe().f_code.co_name
+        
+    wflNm = getWfName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    instanceNm = getWfInstanceName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    piCode = mimGet(CONST_MAPPING, CONST_CODE)
+    errMsg = None
+
+    try :
+        debug(f\"[{methodNm}] start...\")
+        debug(\"인입 resourceURL : \" + input.resourceURL)
+
+        url = input.baseURL + input.resourceURL
+        token = input.token
+
+        procModulePLM_Consumer(wflNm, instanceNm, piCode, url, token)
+    except Exception as e:
+        errMsg = f\"[{methodNm}] Python Runtime Error: {str(e)}\"
+
+    if errMsg is not None :
+        debug(errMsg)
+        #saveIFErrLog(wflNm, instanceNm, piCode, \"E\", errMsg)
+        #stopRtn =  wfStop(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), 0);
+        #wfStop
+",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 400,
+          "y": 290,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 33159177,
+        "stroke": [
+          {
+            "x": 120,
+            "y": 130,
+            "$Version": 1.0
+          },
+          {
+            "x": 150,
+            "y": 118,
+            "$Version": 1.0
+          },
+          {
+            "x": 181,
+            "y": 118,
+            "$Version": 1.0
+          },
+          {
+            "x": 211,
+            "y": 131,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -540133671,
+        "id": -4,
+        "name": "res",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 1692236541,
+        "stroke": [
+          {
+            "x": 371,
+            "y": 155,
+            "$Version": 1.0
+          },
+          {
+            "x": 337,
+            "y": 168,
+            "$Version": 1.0
+          },
+          {
+            "x": 303,
+            "y": 168,
+            "$Version": 1.0
+          },
+          {
+            "x": 269,
+            "y": 155,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 1692236541,
+        "id": -5,
+        "name": "req",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 269,
+            "y": 131,
+            "$Version": 1.0
+          },
+          {
+            "x": 303,
+            "y": 118,
+            "$Version": 1.0
+          },
+          {
+            "x": 337,
+            "y": 118,
+            "$Version": 1.0
+          },
+          {
+            "x": 371,
+            "y": 131,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 391832524,
+        "id": -6,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 242,
+            "y": 169,
+            "$Version": 1.0
+          },
+          {
+            "x": 242,
+            "y": 207,
+            "$Version": 1.0
+          },
+          {
+            "x": 228,
+            "y": 237,
+            "$Version": 1.0
+          },
+          {
+            "x": 209,
+            "y": 258,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 859938272,
+        "id": -7,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 269,
+            "y": 168,
+            "$Version": 1.0
+          },
+          {
+            "x": 371,
+            "y": 258,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_plm01"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 1,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

@@ -1,0 +1,499 @@
+{
+  "Key": "DR1760569670297",
+  "Name": "APL_EXIF003",
+  "Type": "APL Code",
+  "Version": 13,
+  "Folder": "ModuleEX_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleEX_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleEX.OpenApiEX;
+
+
+
+// ==================== 전역 변수 ====================
+// EX-IF00120 CREADVInput 전용 전송 데이터 목록
+list<map<string, string>> creadvSentData = listCreate(map<string, string>);
+
+// ==================== 전역 데이터 접근 함수 ====================
+/**
+ * CREADVInput 전송 데이터 초기화
+ */
+void clearCREADVSentData() {
+    creadvSentData = listCreate(map<string, string>);
+    debug(\"[clearCREADVSentData] 전역 데이터 초기화 완료\");
+}
+
+/**
+ * CREADVInput 전송 데이터에 아이템 추가
+ */
+void addCREADVSentData(string sn, string database) {
+    map<string, string> dataInfo = mapCreate(string, string);
+    mapSet(dataInfo, \"SN\", sn);
+    mapSet(dataInfo, \"DATABASE\", database);
+    listAdd(creadvSentData, dataInfo);
+    debug(\"[addCREADVSentData] 추가: SN=\" + sn);
+}
+
+/**
+ * 현재 저장된 전송 데이터 건수 반환
+ */
+int getCREADVSentDataCount() {
+    return listSize(creadvSentData);
+}
+
+/**
+ * CREADVInput 전송 데이터 반환
+ */
+list<map<string, string>> getCREADVSentData() {
+    return creadvSentData;
+}
+
+// setReqBodyEXIF003 입금통지서 수신(수출채권 매입 성사 후 판매 대금 계좌 입금 결과)에 대한 요청 Body 생성
+bytearray setReqBodyEXIF003(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyEXIF003\";
+    
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+\tdebug(\"[파라미터] dbname: \" + dbname + \", location: \" + location);
+    bytearray ba;
+    string resultBody, database, errMsg, jsonString = null;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200, reqCnt;
+    table tab;
+
+    
+        // ✅ 전송 데이터 목록 초기화
+    creadvSentData = listCreate(map<string, string>);
+    
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+
+    // 요청 UDR 관련 Type 정의
+    ReqCREADVInput reqUDR = udrCreate(ReqCREADVInput);
+    ReqCREADVInput_D d = udrCreate(ReqCREADVInput_D);
+    ReqCREADVInput_D_CREADVInputToHInfoNAV HItem = udrCreate(ReqCREADVInput_D_CREADVInputToHInfoNAV);
+    ReqCREADVInput_D_CREADVInputToIInfoNAV IItem = udrCreate(ReqCREADVInput_D_CREADVInputToIInfoNAV); 
+\tlist<HInfoNAVItem> Hitems = listCreate(HInfoNAVItem);
+\tlist<IInfoNAVItem> Iitems = listCreate(IInfoNAVItem);
+    
+    try {
+        // DB 연결 정보
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+        debug(\"[\" + methodNm + \"] getDbInfo(\" + dbname + \", \" + location + \") = \" + database);
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : 대상 Database를 찾을 수 없습니다. dbname: \" + dbname + \", location: \" + location;
+        } else {
+            // EAI_STATUS = 'R' 데이터 조회(Master)
+            tab = sqlPrepSelect(SQL_CREADV_EXIF003, \"R\", database);
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+            } else {
+                ifData.reqCnt = tableRowCount(tab);
+                debug(\"[\" + methodNm + \"] DB Master 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+
+                for (int i = 0; i < ifData.reqCnt; i++) {
+                    // Master 데이터 설정 (CREADV 데이터)
+                    HInfoNAVItem Hitem = udrCreate(HInfoNAVItem);
+                    
+                    Hitem.Sn = (string)tableGet(tab, i, \"Sn\");
+                    Hitem.Compid = (string)tableGet(tab, i, \"Compid\");
+                    Hitem.Rcvcode = (string)tableGet(tab, i, \"Rcvcode\");
+                    Hitem.Rcvsubcode = (string)tableGet(tab, i, \"Rcvsubcode\");
+                    Hitem.Sendcode = (string)tableGet(tab, i, \"Sendcode\");
+                    Hitem.Sendname = (string)tableGet(tab, i, \"Sendname\");
+                    Hitem.Sendsubcode = (string)tableGet(tab, i, \"Sendsubcode\");
+                    Hitem.Docnm = (string)tableGet(tab, i, \"Docnm\");
+                    Hitem.Doccd = (string)tableGet(tab, i, \"Doccd\");
+                    Hitem.Docidt = (string)tableGet(tab, i, \"Docidt\");
+                    Hitem.Docfnctcd = (string)tableGet(tab, i, \"Docfnctcd\");
+                    Hitem.Docresptycd = (string)tableGet(tab, i, \"Docresptycd\");
+                    Hitem.Credadvnotidt = (string)tableGet(tab, i, \"Credadvnotidt\");
+                    Hitem.Rmitdt = (string)tableGet(tab, i, \"Rmitdt\");
+                    Hitem.Postdt = (string)tableGet(tab, i, \"Postdt\");
+                    Hitem.Execdt = (string)tableGet(tab, i, \"Execdt\");
+                    Hitem.Addrefidt = (string)tableGet(tab, i, \"Addrefidt\");
+                    Hitem.Paydtaildesctxt1 = (string)tableGet(tab, i, \"Paydtaildesctxt1\");
+                    Hitem.Paydtaildesctxt2 = (string)tableGet(tab, i, \"Paydtaildesctxt2\");
+                    Hitem.Paydtaildesctxt3 = (string)tableGet(tab, i, \"Paydtaildesctxt3\");
+                    Hitem.Paydtaildesctxt4 = (string)tableGet(tab, i, \"Paydtaildesctxt4\");
+                    Hitem.Paydtaildesctxt5 = (string)tableGet(tab, i, \"Paydtaildesctxt5\");
+                    Hitem.Rcvamtamtbasamt = (string)tableGet(tab, i, \"Rcvamtamtbasamt\");
+                    Hitem.Rcvamtamtbasamtcurr = (string)tableGet(tab, i, \"Rcvamtamtbasamtcurr\");
+                    Hitem.Postamtamtbasamt = (string)tableGet(tab, i, \"Postamtamtbasamt\");
+                    Hitem.Postamtamtbasamtcurr = (string)tableGet(tab, i, \"Postamtamtbasamtcurr\");
+                    Hitem.Cvrtamtamtbasamt = (string)tableGet(tab, i, \"Cvrtamtamtbasamt\");
+                    Hitem.Cvrtamtamtbasamtcurr = (string)tableGet(tab, i, \"Cvrtamtamtbasamtcurr\");
+                    Hitem.Cvrtamtamtcvrtamt = (string)tableGet(tab, i, \"Cvrtamtamtcvrtamt\");
+                    Hitem.Cvrtamtamtcvrtamtcurr = (string)tableGet(tab, i, \"Cvrtamtamtcvrtamtcurr\");
+                    Hitem.Cvrtamtexchrtexchrtsrccurr = (string)tableGet(tab, i, \"Cvrtamtexchrtexchrtsrccurr\");
+                    Hitem.Cvrtamtexchrtexchrttgtcurr = (string)tableGet(tab, i, \"Cvrtamtexchrtexchrttgtcurr\");
+                    Hitem.Cvrtamtexchrtexchrtcalcrtnum = (string)tableGet(tab, i, \"Cvrtamtexchrtexchrtcalcrtnum\");
+                    Hitem.Cvrtamtexchrtexchrtissdt = (string)tableGet(tab, i, \"Cvrtamtexchrtexchrtissdt\");
+                    Hitem.Benebkaccnidt = (string)tableGet(tab, i, \"Benebkaccnidt\");
+                    Hitem.Benebkaccnhldnm1 = (string)tableGet(tab, i, \"Benebkaccnhldnm1\");
+                    Hitem.Benebkaccnhldnm2 = (string)tableGet(tab, i, \"Benebkaccnhldnm2\");
+                    Hitem.Benebkaccncurr = (string)tableGet(tab, i, \"Benebkaccncurr\");
+                    Hitem.Benebkorgidt = (string)tableGet(tab, i, \"Benebkorgidt\");
+                    Hitem.Benebkorgrespagncd = (string)tableGet(tab, i, \"Benebkorgrespagncd\");
+                    Hitem.Benebkorgnm = (string)tableGet(tab, i, \"Benebkorgnm\");
+                    Hitem.Benebkbrannm = (string)tableGet(tab, i, \"Benebkbrannm\");
+                    Hitem.Ordbkaccnidt = (string)tableGet(tab, i, \"Ordbkaccnidt\");
+                    Hitem.Ordbkaccnhldnm1 = (string)tableGet(tab, i, \"Ordbkaccnhldnm1\");
+                    Hitem.Ordbkaccnhldnm2 = (string)tableGet(tab, i, \"Ordbkaccnhldnm2\");
+                    Hitem.Ordbkaccncurr = (string)tableGet(tab, i, \"Ordbkaccncurr\");
+                    Hitem.Ordbkorgidt = (string)tableGet(tab, i, \"Ordbkorgidt\");
+                    Hitem.Ordbkorgrespagncd = (string)tableGet(tab, i, \"Ordbkorgrespagncd\");
+                    Hitem.Ordbkorgnm = (string)tableGet(tab, i, \"Ordbkorgnm\");
+                    Hitem.Ordbkbrannm = (string)tableGet(tab, i, \"Ordbkbrannm\");
+                    Hitem.Beneorgorgnm = (string)tableGet(tab, i, \"Beneorgorgnm\");
+                    Hitem.Beneptorgorgceonm = (string)tableGet(tab, i, \"Beneptorgorgceonm\");
+                    Hitem.Beneptaddraddrln1txt = (string)tableGet(tab, i, \"Beneptaddraddrln1txt\");
+                    Hitem.Beneptaddraddrln2txt = (string)tableGet(tab, i, \"Beneptaddraddrln2txt\");
+                    Hitem.Beneptaddraddrln3txt = (string)tableGet(tab, i, \"Beneptaddraddrln3txt\");
+                    Hitem.Applptorgorgnm = (string)tableGet(tab, i, \"Applptorgorgnm\");
+                    Hitem.Applptorgorgceonm = (string)tableGet(tab, i, \"Applptorgorgceonm\");
+                    Hitem.Applptaddraddrln1txt = (string)tableGet(tab, i, \"Applptaddraddrln1txt\");
+                    Hitem.Applptaddraddrln2txt = (string)tableGet(tab, i, \"Applptaddraddrln2txt\");
+                    Hitem.Applptaddraddrln3txt = (string)tableGet(tab, i, \"Applptaddraddrln3txt\");
+                    Hitem.Bksignptorgorgnm = (string)tableGet(tab, i, \"Bksignptorgorgnm\");
+                    Hitem.Bksignptorgorgceonm = (string)tableGet(tab, i, \"Bksignptorgorgceonm\");
+                    Hitem.Bksignptptsignvaltxt = (string)tableGet(tab, i, \"Bksignptptsignvaltxt\");
+                    Hitem.Ptinstptinstinstptcd1 = (string)tableGet(tab, i, \"Ptinstptinstinstptcd1\");
+                    Hitem.Ptinstptinstinstptcd2 = (string)tableGet(tab, i, \"Ptinstptinstinstptcd2\");
+                    Hitem.Ptinstptinstinstdptcd1 = (string)tableGet(tab, i, \"Ptinstptinstinstdptcd1\");
+                    Hitem.Ptinstptinstinstdptcd2 = (string)tableGet(tab, i, \"Ptinstptinstinstdptcd2\");
+                    Hitem.Ptinstptinstothinfdesctxt11 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt11\");
+                    Hitem.Ptinstptinstothinfdesctxt21 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt21\");
+                    Hitem.Ptinstptinstothinfdesctxt31 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt31\");
+                    Hitem.Ptinstptinstothinfdesctxt41 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt41\");
+                    Hitem.Ptinstptinstothinfdesctxt51 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt51\");
+                    Hitem.Ptinstptinstothinfdesctxt12 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt12\");
+                    Hitem.Ptinstptinstothinfdesctxt22 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt22\");
+                    Hitem.Ptinstptinstothinfdesctxt32 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt32\");
+                    Hitem.Ptinstptinstothinfdesctxt42 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt42\");
+                    Hitem.Ptinstptinstothinfdesctxt52 = (string)tableGet(tab, i, \"Ptinstptinstothinfdesctxt52\");
+                    Hitem.Addchrgaddchrgsetlcd1 = (string)tableGet(tab, i, \"Addchrgaddchrgsetlcd1\");
+                    Hitem.Addchrgaddchrgsetlcd2 = (string)tableGet(tab, i, \"Addchrgaddchrgsetlcd2\");
+                    Hitem.Addchrgaddchrgsetlcd3 = (string)tableGet(tab, i, \"Addchrgaddchrgsetlcd3\");
+                    Hitem.Addchrgaddchrgsetlcd4 = (string)tableGet(tab, i, \"Addchrgaddchrgsetlcd4\");
+                    Hitem.Addchrgaddchrgsetlcd5 = (string)tableGet(tab, i, \"Addchrgaddchrgsetlcd5\");
+                    Hitem.Addchrgaddchrgtotamtcurr1 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamtcurr1\");
+                    Hitem.Addchrgaddchrgtotamtcurr2 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamtcurr2\");
+                    Hitem.Addchrgaddchrgtotamtcurr3 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamtcurr3\");
+                    Hitem.Addchrgaddchrgtotamtcurr4 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamtcurr4\");
+                    Hitem.Addchrgaddchrgtotamtcurr5 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamtcurr5\");
+                    Hitem.Addchrgaddchrgtotamt1 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamt1\");
+                    Hitem.Addchrgaddchrgtotamt2 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamt2\");
+                    Hitem.Addchrgaddchrgtotamt3 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamt3\");
+                    Hitem.Addchrgaddchrgtotamt4 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamt4\");
+                    Hitem.Addchrgaddchrgtotamt5 = (string)tableGet(tab, i, \"Addchrgaddchrgtotamt5\");
+                    Hitem.Requdocurequdocucd1 = (string)tableGet(tab, i, \"Requdocurequdocucd1\");
+                    Hitem.Requdocurequdocucd2 = (string)tableGet(tab, i, \"Requdocurequdocucd2\");
+                    Hitem.Requdocurequdocucd3 = (string)tableGet(tab, i, \"Requdocurequdocucd3\");
+                    Hitem.Requdocurequdocucd4 = (string)tableGet(tab, i, \"Requdocurequdocucd4\");
+                    Hitem.Requdocurequdocucd5 = (string)tableGet(tab, i, \"Requdocurequdocucd5\");
+                    Hitem.Requdocurequdocucd6 = (string)tableGet(tab, i, \"Requdocurequdocucd6\");
+                    Hitem.Requdocurequdocucd7 = (string)tableGet(tab, i, \"Requdocurequdocucd7\");
+                    Hitem.Requdocurequdocucd8 = (string)tableGet(tab, i, \"Requdocurequdocucd8\");
+                    Hitem.Requdocurequdocucd9 = (string)tableGet(tab, i, \"Requdocurequdocucd9\");
+                    Hitem.Requdocurequdocucd10 = (string)tableGet(tab, i, \"Requdocurequdocucd10\");
+                    Hitem.Requdocurequdocurefidt1 = (string)tableGet(tab, i, \"Requdocurequdocurefidt1\");
+                    Hitem.Requdocurequdocurefidt2 = (string)tableGet(tab, i, \"Requdocurequdocurefidt2\");
+                    Hitem.Requdocurequdocurefidt3 = (string)tableGet(tab, i, \"Requdocurequdocurefidt3\");
+                    Hitem.Requdocurequdocurefidt4 = (string)tableGet(tab, i, \"Requdocurequdocurefidt4\");
+                    Hitem.Requdocurequdocurefidt5 = (string)tableGet(tab, i, \"Requdocurequdocurefidt5\");
+                    Hitem.Requdocurequdocurefidt6 = (string)tableGet(tab, i, \"Requdocurequdocurefidt6\");
+                    Hitem.Requdocurequdocurefidt7 = (string)tableGet(tab, i, \"Requdocurequdocurefidt7\");
+                    Hitem.Requdocurequdocurefidt8 = (string)tableGet(tab, i, \"Requdocurequdocurefidt8\");
+                    Hitem.Requdocurequdocurefidt9 = (string)tableGet(tab, i, \"Requdocurequdocurefidt9\");
+                    Hitem.Requdocurequdocurefidt10 = (string)tableGet(tab, i, \"Requdocurequdocurefidt10\");
+                    Hitem.Requdocurequdocuaddrefidt1 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt1\");
+                    Hitem.Requdocurequdocuaddrefidt2 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt2\");
+                    Hitem.Requdocurequdocuaddrefidt3 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt3\");
+                    Hitem.Requdocurequdocuaddrefidt4 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt4\");
+                    Hitem.Requdocurequdocuaddrefidt5 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt5\");
+                    Hitem.Requdocurequdocuaddrefidt6 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt6\");
+                    Hitem.Requdocurequdocuaddrefidt7 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt7\");
+                    Hitem.Requdocurequdocuaddrefidt8 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt8\");
+                    Hitem.Requdocurequdocuaddrefidt9 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt9\");
+                    Hitem.Requdocurequdocuaddrefidt10 = (string)tableGet(tab, i, \"Requdocurequdocuaddrefidt10\");
+                    Hitem.Requdocurequdocuissdt1 = (string)tableGet(tab, i, \"Requdocurequdocuissdt1\");
+                    Hitem.Requdocurequdocuissdt2 = (string)tableGet(tab, i, \"Requdocurequdocuissdt2\");
+                    Hitem.Requdocurequdocuissdt3 = (string)tableGet(tab, i, \"Requdocurequdocuissdt3\");
+                    Hitem.Requdocurequdocuissdt4 = (string)tableGet(tab, i, \"Requdocurequdocuissdt4\");
+                    Hitem.Requdocurequdocuissdt5 = (string)tableGet(tab, i, \"Requdocurequdocuissdt5\");
+                    Hitem.Requdocurequdocuissdt6 = (string)tableGet(tab, i, \"Requdocurequdocuissdt6\");
+                    Hitem.Requdocurequdocuissdt7 = (string)tableGet(tab, i, \"Requdocurequdocuissdt7\");
+                    Hitem.Requdocurequdocuissdt8 = (string)tableGet(tab, i, \"Requdocurequdocuissdt8\");
+                    Hitem.Requdocurequdocuissdt9 = (string)tableGet(tab, i, \"Requdocurequdocuissdt9\");
+                    Hitem.Requdocurequdocuissdt10 = (string)tableGet(tab, i, \"Requdocurequdocuissdt10\");
+                    debug(\"HeaderItem ==> \" + Hitem);
+                    // 리스트에 추가(Master)
+                    listAdd(Hitems, Hitem);
+                    
+                     // ✅ 전역 변수에 저장
+                    addCREADVSentData(Hitem.Sn, database);
+                    
+                    debug(\"[CREADV_MASTER] R → P: SN=\" + Hitem.Sn);
+                }
+                
+                // EAI_STATUS = 'R' 데이터 조회(Master)
+                tab = sqlPrepSelect(SQL_CREADVSUB_EXIF003, \"R\", database); 
+                if (tab == null) {
+                    statusCode = 500;
+                    errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                } else {
+                    ifData.reqCnt = tableRowCount(tab);
+                    debug(\"[\" + methodNm + \"] DB Detail 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+    
+                    for (int i = 0; i < ifData.reqCnt; i++) {
+                        // Detail 데이터 설정 (CREADVSUB 데이터)
+                        IInfoNAVItem Iitem = udrCreate(IInfoNAVItem);
+                        Iitem.Sn = (string)tableGet(tab, i, \"Sn\");
+                        Iitem.Subsn = (string)tableGet(tab, i, \"Subsn\");
+                        Iitem.Varientid = (string)tableGet(tab, i, \"Varientid\");
+                        Iitem.Addchrgchrgchrgtycd = (string)tableGet(tab, i, \"Addchrgchrgchrgtycd\");
+                        Iitem.Addchrgchrgchrgbasamt = (string)tableGet(tab, i, \"Addchrgchrgchrgbasamt\");
+                        Iitem.Addchrgchrgchrgbasamtcurr = (string)tableGet(tab, i, \"Addchrgchrgchrgbasamtcurr\");
+                        Iitem.Addchrgchrgchrgamt = (string)tableGet(tab, i, \"Addchrgchrgchrgamt\");
+                        Iitem.Addchrgchrgchrgamtcurr = (string)tableGet(tab, i, \"Addchrgchrgchrgamtcurr\");
+                        Iitem.Addchrgchrgexchrtsrccurr = (string)tableGet(tab, i, \"Addchrgchrgexchrtsrccurr\");
+                        Iitem.Addchrgchrgexchrttgtcurr = (string)tableGet(tab, i, \"Addchrgchrgexchrttgtcurr\");
+                        Iitem.Addchrgchrgexchrtcalcrtnum = (string)tableGet(tab, i, \"Addchrgchrgexchrtcalcrtnum\");
+                        Iitem.Addchrgchrgexchrtissdt = (string)tableGet(tab, i, \"Addchrgchrgexchrtissdt\");
+                    
+                        // 리스트에 추가(Detail)
+                        listAdd(Iitems, Iitem);
+                    }
+                }
+                
+                // 응답 데이터 설정
+                HItem.results = Hitems;
+                IItem.results = Iitems;
+                d.CREADVInputToHInfoNAV = HItem;
+                d.CREADVInputToIInfoNAV = IItem;
+                d.Sn = \"\"; // 하드코딩된 Sn 값
+                reqUDR.d = d;
+
+                ifData.resultCode = \"S\";
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.reqCnt) + \" 건 조회\";
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+//         jsonString = errMsg;
+        jsonString = null;
+        debug(errMsg);
+    }else { 
+        jsonString = jsonEncodeUdr(reqUDR);
+        debug(\"JSON: 한글확인\" + jsonString); 
+    }
+
+    strToBA(ba, jsonString, \"UTF-8\");
+   string check = baToStr(ba, \"UTF-8\");
+   debug(\"BA변환 후: \" + check);  // ← 이 시점에 한글이 깨지는가?
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+//     strToBA(ba, jsonString, \"UTF-8\");
+//     debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+//     debug(\"[\" + methodNm + \"] 요청 Body UTF-8 ba ==> \" + ba);
+//     strToBA(ba, jsonString, \"EUC-KR\");
+//     debug(\"[\" + methodNm + \"] 요청 Body EUC-KR ba ==> \" + ba);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);    
+
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+
+
+
+// ==================== EXIF003 응답 처리 및 상태 업데이트 ====================
+void updateCREADVStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateCREADVStatus\";
+    
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \", rtnCode: \" + rtnCode + \", rtnMsg: \" + rtnMsg);
+    
+    // setReqBodyEXIF008에서 저장한 전역 데이터 가져오기
+    list<map<string, string>> dataList = getCREADVSentData();
+    
+    if(dataList == null || listSize(dataList) == 0) {
+        debug(\"[\" + methodNm + \"] 경고: 업데이트할 데이터가 없습니다.\");
+        debug(\"  → setReqBodyEXIF003에서 creadvshSentData에 데이터를 저장하지 않았거나\");
+        debug(\"  → 이미 초기화되었을 수 있습니다.\");
+        debug(\"========================================\");
+        return;
+    }
+    
+    // ✅ finalStatus에 따라 PISTAT 값 결정
+    string piStat = \"\";
+    if(finalStatus == \"S\") {
+        piStat = \"S\";  // 성공
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 성공 → PISTAT='S'로 업데이트\");
+    } else if(finalStatus == \"E\") {
+        piStat = \"R\";  // 실패 → 재전송 대상
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 실패 → PISTAT='R'로 복원 (재전송 대상)\");
+    } else {
+        debug(\"[\" + methodNm + \"] 경고: 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        piStat = \"R\";
+    }
+    
+    // ✅ PIDATE, PITIME 생성
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    int totalCnt = listSize(dataList);
+    debug(\"[\" + methodNm + \"] 처리 대상: setReqBodyEXIF008에서 SELECT한 \" + totalCnt + \"건\");
+    
+    int successCnt = 0;
+    int failCnt = 0;
+    int skipCnt = 0;
+    
+    // SELECT 결과를 기반으로 각 레코드 UPDATE
+    for(int i = 0; i < totalCnt; i++) {
+        map<string, string> data = listGet(dataList, i);
+        
+        string sn = mapGet(data, \"SN\");
+        string database = mapGet(data, \"DATABASE\");
+        
+        debug(\"----------------------------------------\");
+        debug(\"[\" + methodNm + \"] 처리 중 \" + (i + 1) + \"/\" + totalCnt);
+        debug(\"  SN: \" + sn);
+        debug(\"  PICODE: EXIF003\");
+        debug(\"  PISTAT: \" + piStat + \" (finalStatus: \" + finalStatus + \")\");
+        debug(\"  PIDATE: \" + piDate);
+        debug(\"  PITIME: \" + piTime);
+        
+        // 필수 필드 검증
+        if(sn == null || strTrim(sn) == \"\") {
+            debug(\"[\" + methodNm + \"] 스킵: 필수 필드 누락\");
+            skipCnt = skipCnt + 1;
+            continue;
+        }
+        
+        try {
+            int rows = sqlPrepUpdate(
+                SQL_CREADV_EXIF003_RESULT,
+                \"EX-IF003\",   // PICODE
+                piStat,       // PISTAT (S 또는 R)
+                piDate,       // PIDATE (YYYYMMDD)
+                piTime,       // PITIME (HHMMSS)
+                sn,           // WHERE SN = ?
+                database
+            );
+            
+            // UPDATE 결과 확인
+            if(rows >= 0) {
+                if(rows > 0) {
+                    successCnt = successCnt + 1;
+                    debug(\"[\" + methodNm + \"] 성공: CREADV 업데이트 완료 (\" + rows + \"건) → PISTAT='\" + piStat + \"'\");
+                } else {
+                    debug(\"[\" + methodNm + \"] 경고: 업데이트할 레코드가 없음 (rows=0)\");
+                    skipCnt = skipCnt + 1;
+                }
+            } else {
+                debug(\"[\" + methodNm + \"] 실패: CREADV 업데이트 실패 (rows=\" + rows + \")\");
+                failCnt = failCnt + 1;
+            }
+            
+        } catch(ExceptionDetails e) {
+            debug(\"[\" + methodNm + \"] 예외: CREADV | \" + e.message);
+            failCnt = failCnt + 1;
+        }
+    }
+    
+    // 최종 통계
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"  PISTAT 업데이트: '\" + piStat + \"' (finalStatus: \" + finalStatus + \")\");
+    debug(\"  총 처리: \" + totalCnt + \"건\");
+    debug(\"  성공: \" + successCnt + \"건\");
+    debug(\"  실패: \" + failCnt + \"건\");
+    debug(\"  스킵: \" + skipCnt + \"건\");
+    debug(\"========================================\");
+    
+    // I/F 로그 저장
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = piDate + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(piDate, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    if(failCnt > 0) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = \"CREADVInput 상태 업데이트 실패 - 성공:\" + printIntPrettyFormat(successCnt) + \" 실패:\" + printIntPrettyFormat(failCnt);
+    } else {
+        if(finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.resultMsg = \"SUCCESS : CREADVInput 상태 업데이트 완료(S) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = \"CREADVInput SAP 전송 실패(R 복원) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        }
+    }
+    
+    ifData.resData = \"finalStatus=\" + finalStatus + \", piStat=\" + piStat + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] I/F 로그 saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    
+    // ✅ UPDATE 완료 후 전역 데이터 초기화
+    clearCREADVSentData(); 
+    debug(\"[\" + methodNm + \"] 초기화: UPDATE 완료 - 전역 데이터 초기화 (다음 요청 준비)\");
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

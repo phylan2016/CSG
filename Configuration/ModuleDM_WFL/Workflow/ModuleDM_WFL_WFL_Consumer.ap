@@ -1,0 +1,4506 @@
+{
+  "Key": "DR1758085031602",
+  "Name": "WFL_Consumer",
+  "Type": "Workflow",
+  "Version": 101,
+  "Folder": "ModuleDM_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "true"
+      },
+      {
+        "Key": "Count",
+        "Value": "25"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "Filter",
+        "defaultValue": "true",
+        "description": "",
+        "fieldType": "Boolean",
+        "name": "Auto",
+        "$Version": 1.0
+      },
+      {
+        "category": "Filter",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Filter",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Code",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Desc",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "POST",
+        "description": "",
+        "fieldType": "String",
+        "name": "Method",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "URI",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "URI_Extend",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserID",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "UserPWD",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "C100",
+        "description": "",
+        "fieldType": "String",
+        "name": "Werks",
+        "$Version": 1.0
+      },
+      {
+        "category": "IFInfo",
+        "defaultValue": "120",
+        "description": "",
+        "fieldType": "String",
+        "name": "sap-client",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetData",
+        "defaultValue": "true",
+        "description": "",
+        "fieldType": "Boolean",
+        "name": "Auto",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetData",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "F_TIME",
+        "$Version": 1.0
+      },
+      {
+        "category": "TargetData",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "T_TIME",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "externalReferenceProfile": {
+      "folder": "Common_External",
+      "key": "DR1780903467817",
+      "name": "EXT_Workflow",
+      "type": "External Reference Profile",
+      "$Version": 1.0
+    },
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "executionSettings",
+        "nodeId": 2147483647,
+        "nodeName": "Workflow",
+        "section": "Execution",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Auto",
+        "nodeId": -887783637,
+        "nodeName": "Filter",
+        "section": "Filter",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Filter",
+        "nodeId": -887783637,
+        "nodeName": "Filter",
+        "section": "Filter",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Code",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Desc",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Method",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "URI",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "URI_Extend",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserID",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "UserPWD",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Werks",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "sap-client",
+        "nodeId": -1322991303,
+        "nodeName": "IFInfo",
+        "section": "IFInfo",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Auto",
+        "nodeId": 110262597,
+        "nodeName": "TargetData",
+        "section": "TargetData",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "F_TIME",
+        "nodeId": 110262597,
+        "nodeName": "TargetData",
+        "section": "TargetData",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "T_TIME",
+        "nodeId": 110262597,
+        "nodeName": "TargetData",
+        "section": "TargetData",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "baseURL",
+        "nodeId": 1692236541,
+        "nodeName": "SAP",
+        "section": "main",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF012",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Move List 입/출고",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_dm_movelist_recv_v4/srvd_a2x/sap/zmm_dm_movelist_recv/0001/",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "ZMM_I_DM_MOVELIST0/SAP__self.put_dm_grgi",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_APS_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 1,
+        "instanceName": "MoveList",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF001_VJ_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF001",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "기능위치 수신(VJ)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPM_IF_FUNLOC_SRV/FLocationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 3,
+        "instanceName": "FLocationSet_VJ",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF002_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF002",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "워크센터 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPP_IF_WC_SRV/WCenterInfoSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 4,
+        "instanceName": "WCenterInfoSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF001_VJ3_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF001",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "기능위치 수신(VJ3)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPM_IF_FUNLOC_SRV/FLocationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ3",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 5,
+        "instanceName": "FLocationSet_VJ3",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF001_VJ2_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF001",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "기능위치 수신(VJ2)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPM_IF_FUNLOC_SRV/FLocationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ2",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 6,
+        "instanceName": "FLocationSet_VJ2",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF007",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "생산 실적 송신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPP_IF_ORDER_CONF_SRV/HeadSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 7,
+        "instanceName": "ConfirmInfoSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm03"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF009_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF009",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "자재 마스터 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZMD_MAT_ODATA_SRV/MatDMListSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF009_TARGETDATA_F_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF009_TARGETDATA_T_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 8,
+        "instanceName": "MatDMListSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm03"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF003_VJ_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF003",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 마스터 수신(VJ)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS001_SRV/EquipmentSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 9,
+        "instanceName": "EquipmentSet_VJ",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm03"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF005_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF005",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 타입 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPM_IF_DM002_SRV/StandardSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 10,
+        "instanceName": "StandardSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm03"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF013_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF013",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "자재 특성치 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZMD_MAT_ODATA_SRV/MatClaInfoSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF013_TARGETDATA_F_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF013_TARGETDATA_T_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 11,
+        "instanceName": "MatClaInfoSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm03"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF003_VJ2_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF003",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 마스터 수신(VJ2)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS001_SRV/EquipmentSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ2",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 13,
+        "instanceName": "EquipmentSet_VJ2",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF003_VJ3_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF003",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 마스터 수신(VJ3)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS001_SRV/EquipmentSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ3",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 14,
+        "instanceName": "EquipmentSet_VJ3",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF010",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "BOM 정보 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZMD_BOM_ODATA_SRV/BomDMInfoSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_TARGETDATA_F_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_TARGETDATA_T_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 15,
+        "instanceName": "BomDMInfoSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF022",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Due List - Inbound / Outbound Delivery 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_dm_duelist_send_v4/srvd_a2x/sap/zmm_dm_duelist_send_v4/0001/ZMM_I_DM_DUELIST_SEND",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 16,
+        "instanceName": "DueListSend",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF020_VJ_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF020",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 스테이션 가용정보(VJ)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS003_SRV/StationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 17,
+        "instanceName": "StationSet_VJ",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF020_VJ2_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF020",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 스테이션 가용정보(VJ2)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS003_SRV/StationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ2",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 18,
+        "instanceName": "StationSet_VJ2",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF020_VJ3_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF020",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "설비 스테이션 가용정보(VJ3)",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/SAP/ZPM_IF_APS003_SRV/StationSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ3",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 19,
+        "instanceName": "StationSet_VJ3",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF023_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF023",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Due List - SCO Outbound Delivery 전송",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_dm_duelist_sco_send/srvd_a2x/sap/zmm_dm_duelist_sco_send/0001/ZMM_I_DM_DUELIST_SCO_SEND?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 20,
+        "instanceName": "DueListScoSend",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF024_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF024",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Scrap/Return Data",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zqm_dm_recv_scrap_return_sb/srvd_a2x/sap/zqm_dm_recv_scrap_return_srv/0001/ZQM_I_SCRAP_RETURN_RESULT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 21,
+        "instanceName": "ScrapReturn",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm04"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_FILTER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF010T",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "BOM 정보 수신 마이그레이션",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZMD_BOM_ODATA_SRV/BomDMInfoSet?",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "WERKS_VJ",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_TARGETDATA_F_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DM_IF010_TARGETDATA_T_TIME",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 22,
+        "instanceName": "BomDMInfoSet_Migration",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm02"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF029",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Vendor List 수신",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata4/sap/zmm_bchain_vendor_sb/srvd_a2x/sap/zmm_bchain_vendor_srv/0001/VENDOR_BASIC",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 23,
+        "instanceName": "VendorlistRecv",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF030",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Mold Shot Count Agg",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPM_IF_DM004_SRV/MoldShotInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 24,
+        "instanceName": "MoldShotCountAgg",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF031",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Machine Down Info",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 25,
+        "instanceName": "MachineDownInfo",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF032",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Mold Group Mapping",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZMD_MAT_ODATA_SRV/MatFGInputSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 26,
+        "instanceName": "MatFGInputSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "distributionType": "Round Robin",
+              "enabled": true,
+              "executionGroups": [
+                "ecsa_dm05"
+              ],
+              "$Type": "dr.ExecutionSettings",
+              "$Version": 1.0
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": false,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "DM-IF036",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "Dispatching Adjustment History",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "/sap/opu/odata/sap/ZPP_IF_DPAD_HIST2_SRV/DispAdjHeadSet",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_USER",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_DM_PASSWD",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_CLIENT_SET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": true,
+              "$Type": "boolean"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "DEFAULT",
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "SAP_LOADBALANCE_BASE_URL",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 27,
+        "instanceName": "DispAdjHeadSet",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "// import ultra.json;
+import ultra.http;
+import ultra.RESTClient;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import ultra.Common_Ultra.UFL_Audit;
+
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constraints;
+import apl.Common_APL.APL_Func_Audit;
+//import apl.ModuleDM_APL.APL_SetReqBodyDM;
+//import apl.ModuleDM_APL.APL_ProcessBodyData;
+import apl.ModuleDM_APL.APL_ModuleDM;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import apl.Common_APL.APL_SetHTTP;
+import apl.Common_APL.APL_WorkflowSet_Common;
+import apl.Common_APL.APL_Constants;
+
+
+string mdlNm, wflNm, instanceNm, baseUrl;
+string userID, userPWD, host, token, werks, method, uri, clientID, 
+       filter = \"\", yesterday, today, twoDaysAgo, tomorrow, two_weeks_later;
+string piCode;
+string uriExtend;
+
+
+list<string> cookieLst = listCreate(string);
+map<string, string> pathMap = mapCreate(string, string);
+RESTRequest restReq;
+
+//string query = \"\";
+
+reqInfo filterInfo = udrCreate(reqInfo);
+
+
+int acq_tot_count = 0;
+
+
+mimPublish(global, CONST_CODE, string);
+
+
+
+void stopWorkflow() {
+    setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_FINISH);
+    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+    debug(\"[wfStop 결과] \" + stopRtn);
+}
+
+
+
+// POST 메세지 전송시 필요한 Token 저장
+synchronized void setToken(string  newToken) {
+    debug(\"이전 Token : \" + token + \",  신규 Token : \" + newToken);
+    token = newToken;
+}
+
+// SAP POST 요청에 필요한 cookie 저장
+synchronized void setCookie(string cookie) {
+    if(cookie == null ||strLength(cookie) == 0) return;
+    list<string> tmpLst = strSplit(cookie, \",\");
+    debug(\"[setCookie()] tmpLst ==> \" + tmpLst);
+    for(string tmp : tmpLst) {
+        if(strIndexOf(tmp, \";\") > 0) {
+            listAdd(cookieLst, strSubstring(tmp, 0, strIndexOf(tmp, \";\")));
+        }else {
+            listAdd(cookieLst, tmp);
+        }
+    }
+    debug(\"cookieLst ==> \" + cookieLst);
+}
+
+
+// Paing 처리를 위한 Optional Parameter
+string getOptional() {
+    string opt = \"\";
+    
+    int pagingSize = getPagingSize();
+    if(pagingSize > 0) {
+        opt = \"&$top=\" + pagingSize + \"&$skip=\" + acq_tot_count;
+    }
+    
+    return opt;
+}
+
+
+//Paing 처리를 위한 Offset Count 증가
+synchronized void increaseAcqCount(int pagingSize) {
+    acq_tot_count = acq_tot_count + pagingSize;
+}
+
+
+// Paing 처리 대상 I/F인지 판별
+int getPagingSize() {
+    int pagingSize = 0;
+
+    if(
+       piCode == \"DM-IF009\"
+    ) {
+        pagingSize = (30 * 1000);
+    } else if(
+       piCode == \"DM-IF013\"
+    ) {
+        pagingSize = (40 * 1000);
+    }
+    
+    return pagingSize;
+}
+
+
+// Pulse Event 발생 시(I/F 처리를) Python에서 진행할지 판별
+boolean bypassToPythonProc() {
+    boolean flag = false;
+    
+    if (
+       piCode == \"DM-IF010\"
+    ||  piCode == \"DM-IF010T\"
+    ||  piCode == \"DM-IF024\"
+    ||  piCode == \"DM-IF031\"
+    ||  piCode == \"DM-IF032\"
+        ) {
+        debug(instanceNm + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+
+// Python Module에서 데이터를 처리하는 I/F인지 판별
+boolean isPythonProc() {
+    boolean flag = false;
+
+    if (
+       piCode == \"DM-IF001\"
+    || piCode == \"DM-IF002\"
+    || piCode == \"DM-IF003\"
+    || piCode == \"DM-IF005\"
+    || piCode == \"DM-IF009\"
+    || piCode == \"DM-IF020\"
+    || piCode == \"DM-IF013\"
+    || piCode == \"DM-IF022\"
+    || piCode == \"DM-IF023\"
+    || piCode == \"DM-IF029\"
+        ) {
+        debug(instanceNm + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+// Python Module에서 데이터를 처리하는 I/F인지 판별
+boolean handleErrorAsPythonProc() {
+    boolean flag = false;
+
+    if (
+       piCode == \"DM-IF003\"
+    || piCode == \"DM-IF005\"
+    || piCode == \"DM-IF020\"
+    || piCode == \"DM-IF029\"
+    ) {
+        debug(instanceNm + \" ===> Python으로 처리\");
+
+        flag = true;
+    }
+    
+    return flag;
+}
+
+
+// Json Data를 Parsing하여 데이터가 0 건인지 판별
+boolean isContainsData(string data) {
+    boolean flag = true; 
+
+    if (
+       piCode == \"DM-IF001\"
+    || piCode == \"DM-IF002\"
+    || piCode == \"DM-IF003\"
+    || piCode == \"DM-IF005\"
+    || piCode == \"DM-IF009\"
+    || piCode == \"DM-IF020\"
+    || piCode == \"DM-IF013\"
+    || piCode == \"DM-IF010\"
+    || piCode == \"DM-IF010T\"
+    ) { 
+        any obj = jsonParse(data);
+//        string cnt = (string) obj.d.__count;
+        list<any> arr = (list<any>) obj.d.results;
+
+//        debug(\"list size ==> \" + listSize(arr));
+//        debug(\"json data ==> \" + obj.d.__count);
+        if(listSize(arr) == 0) {
+            flag = false;
+        }
+    }
+    
+    return flag;
+}
+
+
+synchronized string setQuery() {
+    string str = \"\";
+    
+    boolean isAuto = (boolean)dynamicFieldGet(CONST_TARGETDATA, CONST_AUTO);
+    string ftime = (string)dynamicFieldGet(CONST_TARGETDATA, CONST_F_TIME);
+    string ttime = (string)dynamicFieldGet(CONST_TARGETDATA, CONST_T_TIME);
+
+    // Auto를 체크하면 어제 , 오늘(from , to)
+    date tmpDay;
+    dateToString(today, dateCreateNow(), \"yyyyMMdd\");  // 오늘
+    tmpDay = dateCreateNow();
+    dateAddDays(tmpDay, -1);
+    dateToString(yesterday, tmpDay, \"yyyyMMdd\"); // 어제
+    tmpDay = dateCreateNow();
+    dateAddDays(tmpDay, -2);
+    dateToString(twoDaysAgo, tmpDay, \"yyyyMMdd\"); // 2일전
+    tmpDay = dateCreateNow();
+    dateAddDays(tmpDay, +1);
+    dateToString(tomorrow, tmpDay, \"yyyyMMdd\"); // 내일
+    tmpDay = dateCreateNow();
+    dateAddDays(tmpDay, +14);
+    dateToString(two_weeks_later, tmpDay, \"yyyyMMdd\"); // 14일 후
+    
+    debug(\"today : \" + today);
+    debug(\"yesterday : \" + yesterday);
+    debug(\"twoDaysAgo : \" + twoDaysAgo);
+    debug(\"tomorrow : \" + tomorrow);
+    debug(\"two_weeks_later : \" + two_weeks_later);
+
+
+    if(isAuto == true || ftime == null || ftime == \"\") {
+        if (
+           piCode == \"DM-IF009\"
+        ) { // DM-IF009 자재 마스터 수신(2일전 ~ 오늘)
+            ftime = twoDaysAgo;
+        }else if (
+           piCode == \"DM-IF010\"
+        || piCode == \"DM-IF010T\"
+        ) { // DM-IF010 BOM 정보 수신(어제 ~ 오늘)
+            ftime = yesterday;
+        }else if (
+           piCode == \"DM-IF013\"
+        ) { // DM-IF013 자재 특성치 수신(어제)
+            ftime = yesterday;
+        }
+    }
+
+    if(isAuto == true || ttime == null || ttime == \"\") {
+        if (
+           piCode == \"DM-IF009\"
+        ) { // DM-IF009 자재 마스터 수신(2일전 ~ 오늘)
+            ttime = today;
+        } else if (
+           piCode == \"DM-IF010\"
+        || piCode == \"DM-IF010T\"
+        ) { // DM-IF010 BOM 정보 수신(어제 ~ 오늘)
+            ttime = today;
+        }
+    }
+
+    // Instance별 조회 구간 일자를 FILTER QUERY에 적용
+    if(
+       piCode == \"DM-IF001\"
+    || piCode == \"DM-IF003\"
+    || piCode == \"DM-IF020\"
+    )
+    { // DM-IF001 기능위치 수신, DM-IF003 설비 마스터 수신, DM-IF020 설비 스테이션 가용정보
+        str = \"WERKS eq '\" + werks + \"'\";
+    }else if (
+       piCode == \"DM-IF009\"
+    ) { // DM-IF009 자재 마스터 수신(2일전 ~ 오늘)
+        str = \"Ersdaf ge '\" + ftime + \"' and Ersdat le '\" + ttime + \"' \";   
+    }else if (
+       piCode == \"DM-IF010\"
+    || piCode == \"DM-IF010T\"
+    ) { // DM-IF010 BOM 정보 수신(어제 ~ 오늘)
+        str = \"Werks eq '\" + werks + \"' and Ersdaf ge '\" + ftime + \"' and Ersdat le '\" + ttime + \"'&$format=json&$select=Werks,Zimat, Stlal\";   
+    }else if (
+       piCode == \"DM-IF013\"
+    ) { // DM-IF013 자재 특성치 수신(어제)
+        str = \"Ersdaf ge '\" + ftime + \"'\";
+    }
+    
+    debug(\"query string = [\" + str + \"]\");
+    
+    return str;
+}
+
+string setFilter(string option) {
+    string str = \"\";
+    string query = setQuery();
+    
+    if(isNull(query) == false) {
+        str = \"$filter=\" + query;
+    } else if(isNull(option) == false) {
+        str = option;
+    }
+    
+    return str;
+}
+
+
+initialize {
+    
+    pathMap = setPathMap();
+
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));    
+//     debug(\"pathMap : \" + pathMap);
+    // GET Method 이며 Auto 체크가 해제되면 입력된 Filter 사용
+    method = (string)dynamicFieldGet(CONST_IFINFO, CONST_METHOD); 
+    boolean isAuto = (boolean)dynamicFieldGet(CONST_FILTER, CONST_AUTO);
+    werks = (string)dynamicFieldGet(CONST_IFINFO, CONST_WERKS);
+    uriExtend = (string)dynamicFieldGet(CONST_IFINFO, CONST_URI_EXTEND);
+
+    userID = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERID);
+    userPWD = (string)dynamicFieldGet(CONST_IFINFO, CONST_USERPWD);
+    uri = (string)dynamicFieldGet(CONST_IFINFO, CONST_URI);
+    clientID = (string)dynamicFieldGet(CONST_IFINFO, CONST_SAP_CLIENT);
+    piCode = (string)dynamicFieldGet(CONST_IFINFO, CONST_CODE);
+
+    mimSet(CONST_CODE, piCode);
+
+    
+    if(method == CONST_GET) {
+        if(isAuto) {
+            string option = strTrim((string)dynamicFieldGet(CONST_FILTER, CONST_FILTER));            
+            if(isNull(option) == true) {
+                debug(\"GET Method 요청의 Filter가 설정되지 않습니다. 요청을 중지합니다.\");
+                stopWorkflow();
+            } else {
+                filter = setFilter(option);
+            }
+        }
+
+        if(filter != \"\") {
+            filter = chgFilterUrlEncoding(filter);
+        }
+    }
+
+    {
+        string fullName;
+
+        fullName = (string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME);
+        mdlNm = getWfFolderName(fullName);
+        
+        baseUrl = getSapLoadBalanceURL(mdlNm, wflNm, instanceNm, clientID);
+        host = getSapHostURL(mdlNm, wflNm, instanceNm, clientID);
+        debug(\"host : \" + host + \",  baseUrl : \" + baseUrl);
+        setWFStatus(mdlNm, wflNm, instanceNm, piCode, CONST_START);
+    }
+    
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \",   piCode = \" + piCode + \", uri : \" + uri);
+    
+    // 인터페이스 filter 정보
+    filterInfo.baseUrl = baseUrl;
+    filterInfo.serviceUri = uri;
+    filterInfo.userId = userID;
+    filterInfo.userPwd = userPWD;
+    filterInfo.sapClient = clientID;
+    filterInfo.werks = werks;
+    filterInfo.filters = filter;
+}
+    
+consume {
+    string reqDT, resDT, traceID;
+    
+    reqDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+    if(instanceOf(input, PulseUDR)) {
+        // DB to DB 처리
+/*        
+        if(instanceNm == \"ProdOrder\") {
+            processRes(instanceNm, piCode, 0, null);
+            debug(\" ========== 프로세스 종료에 의한 Workflow Stop =========\");
+            stopWorkflow();
+        }else 
+*/
+        if(bypassToPythonProc() == true) {
+            udrRoute(filterInfo, CONST_ROUTE_TO_PYTHON);
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+        }else {        
+            debug(\"[trigger 발동] get token...\");
+            traceID = getTraceID();
+            if(method == CONST_POST) {
+                getToken(uri);
+            } else {
+                sendReq(filter + getOptional());
+            }
+        }
+    }else if(instanceOf(input, RESTCycleUDR)) {
+        resDT = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmssSSS\");
+        RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+                
+        if(rcUDR.Error.ErrorCode != 0) {
+            debug(\"[응답 에러] 응답전문 ==> \" + input);
+            debug(\"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage);
+            udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+/*
+            string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+            debug(\"[wfStop 결과] \" + stopRtn);
+*/
+            stopWorkflow();
+        } else {
+            // 성공 코드 ==> 200(GET/PUT/PATCH), 201(POST), 202(POST-batch), 204(PUT/PATCH/DELETE)
+            if(rcUDR.Response.ResponseCode >= 200 && rcUDR.Response.ResponseCode <= 204) { 
+                if(rcUDR.Request.Method == CONST_HEAD) {
+//                    debug(\"[Token 요청(Method: HEAD)에 대한 정상 응답] ==> \" + rcUDR);
+                    loggingData(wflNm, instanceNm, clientID, \"[Token 요청(Method: HEAD)에 대한 정상 응답] ==> \", rcUDR);
+
+                    // 인증 Token Setting
+                    setToken(mapGet(rcUDR.Response.Header, \"x-csrf-token\"));
+                    debug(\"===== 정상 응답에서 Header의 key 값 추출 =====> \" + mapKeys(rcUDR.Response.Header));
+                    setCookie(mapGet(rcUDR.Response.Header, \"Set-Cookie\"));
+                    sendReq(filter + getOptional());
+                } else {
+//                    debug(\"[Token 요청이외의 요청에 대한 정상 응답] ==> \" + rcUDR);
+                    loggingData(wflNm, instanceNm, clientID, \"[Token 요청이외의 요청에 대한 정상 응답] ==> \", rcUDR);
+                    
+                    boolean flag = isContainsData(baToStr(rcUDR.Response.Body));
+                    if(flag == true) {
+                        if (isPythonProc() == true) { 
+                            // 응답 데이터가 0 건인 경우, Python 로직 skip
+                                udrRoute(rcUDR, CONST_ROUTE_TO_PYTHON);
+                        } else {
+                           // DB 정상 처리
+                           processRes(wflNm, instanceNm, piCode, rcUDR.Response.ResponseCode, rcUDR.Response.Body);
+                        }
+
+                        // Paging 처리를 위한 sendReq 재 호출
+                        {
+                            int pagingSize = getPagingSize();
+                            if(pagingSize > 0) {
+                                increaseAcqCount(pagingSize);
+                                sendReq(filter + getOptional());
+                                return;
+                            }
+                        }
+                    } else {
+                        debug(instanceNm + \" ===> 응답 데이터 0 건 - Workflow 종료\");
+                    }
+
+/*
+                    string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                    debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                    stopWorkflow();
+                }
+            } else {
+                debug(\"[200, 201이 아닌 응답] ==> \" + rcUDR);
+                if (handleErrorAsPythonProc() == true) {
+                    debug(instanceNm + \" ===> Python으로 처리\");
+                    udrRoute(rcUDR, CONST_ROUTE_TO_PYTHON);
+                } else {
+                    // DB 에러 처리
+                    processRes(wflNm, instanceNm, piCode, rcUDR.Response.ResponseCode, rcUDR.Response.Body);
+                }
+/*
+                string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+                debug(\"[wfStop 결과] \" + stopRtn);
+*/
+                stopWorkflow();
+            }                
+        }
+    }
+}
+
+
+void getToken(string reqURI) {
+    RESTCycleUDR rcUDR = getCSRFToken(wflNm, instanceNm, host, reqURI, clientID, userID, userPWD);
+
+    if(rcUDR == null) {
+        debug(\"========== 에러로 인한 인터페이스 처리 종료 (URI 없음) ==========\");
+/*
+        string stopRtn = wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+        debug(\"[wfStop 결과] \" + stopRtn);
+*/
+        stopWorkflow();
+        return;
+    } else {
+        udrRoute(rcUDR, CONST_ROUTE_REQ);
+    }
+}
+
+
+
+
+// Request 전송
+void sendReq(string opt) {
+    bytearray body = null;
+    int dataMinLen = 0;
+    map<string, string> header;
+
+
+    if(method == CONST_GET) {
+        header = setHeaderGET(clientID, userID, userPWD, host);
+    } else if(method == CONST_POST) {
+        header = setHeaderPOST(clientID, userID, userPWD, host, token, listGet(cookieLst, 1));
+        body = setReqBodyDM(wflNm, instanceNm, piCode, null);
+        opt = uriExtend;
+        dataMinLen = 100;
+    }
+    
+    RESTCycleUDR rcUDR = sendData(wflNm, instanceNm, host, uri, opt, clientID, userID, userPWD, method, header, body, dataMinLen);
+
+    if(method == CONST_POST && rcUDR == null){
+        debug(\"요청 Message Body가 null입니다. 요청을 중지합니다.\");
+/*        
+        string stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+*/
+        stopWorkflow();
+    } else {
+        udrRoute(rcUDR, CONST_ROUTE_REQ);
+    }
+}",
+              "udrTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 210,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Trigger",
+        "ID": 33159177,
+        "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+            "Data": {
+              "center": 1.0,
+              "data": "",
+              "dataEntered": true,
+              "dataRandomData": false,
+              "dataRandomOrderSeq": false,
+              "dataRangeEnd": 10,
+              "dataRangeStart": 0,
+              "dataSequentialOrder": true,
+              "dataSequentialRange": false,
+              "dataSize": 1,
+              "dataUnit": "Bytes",
+              "intervalFixed": 1,
+              "intervalType": "Single",
+              "poissonRate": 1.0,
+              "rate": 1,
+              "start": 1,
+              "stop": 10,
+              "unit": "SECONDS",
+              "width": 1.0,
+              "$Type": "dr.PulseData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 80,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "SAP",
+        "ID": 1692236541,
+        "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.rest.agent.RESTAgentInspRT",
+            "Data": {
+              "accessTokenURI": "",
+              "authenticationType": "Basic",
+              "baseURL": "https://localhost.com",
+              "clientAuthType": "client_secret_basic",
+              "clientID": "",
+              "clientSecret": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "grantType": "Client Credentials",
+              "maxOutStandingRequests": 100,
+              "oauthParameterList": [],
+              "oauthPassword": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+              "oauthUsername": "",
+              "overrideBaseURL": "",
+              "password": "DR-4-E6C2C6C6BF6AB66C797F6193CF91C165E22FF51376892C53FFC8D34139950B66",
+              "timeout": 600000,
+              "useKeyProfile": false,
+              "useTLS": false,
+              "username": "IFAPS",
+              "$Type": "dr.RestData",
+              "$Version": 8.08
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 400,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Error",
+        "ID": 391832524,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+
+string wflNm, instanceNm, picode;
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));   
+    picode = (string) mimGet(CONST_MAPPING, CONST_CODE);
+}
+
+consume {
+    string piStat = \"E\";
+    string errorMsg;
+
+    RESTCycleUDR rcUDR = (RESTCycleUDR)input;
+
+    debug(\"error response => \" + rcUDR);
+
+    if(rcUDR.Error.ErrorCode != 0) {
+        errorMsg = \"[응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage;
+    } else if(
+       (rcUDR.Response.ResponseCode >= 200 
+    && rcUDR.Response.ResponseCode <= 204) == false
+    ) {
+        errorMsg = \"[응답 에러] ==> 응답코드 : \" + rcUDR.Response.ResponseCode + \",  응답메세지 : \" + rcUDR.Response.Body;
+    }
+
+    saveIFErrLog(wflNm, instanceNm, picode, piStat, errorMsg);
+}",
+              "udrTypes": [
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 140,
+          "y": 280,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Python",
+        "ID": -1628243214,
+        "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeCollectionAgentInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.pythonagents.agent.PythonRealtimeCollectionAgentInsp",
+            "Data": {
+              "inputTypes": [
+                {
+                  "TypeName": "Common_Ultra.UFL_Audit.reqInfo",
+                  "FormatName": "Common_Ultra.UFL_Audit",
+                  "$Type": "dr.UltraClientInfo",
+                  "$Version": 1.0
+                },
+                {
+                  "typeName": "RESTClient.RESTCycleUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "interpreter": {
+                "folder": "Default",
+                "key": "DR1753245404326",
+                "name": "PRF_Python",
+                "type": "Python Interpreter Profile",
+                "$Version": 1.0
+              },
+              "outputTypes": [
+                {
+                  "route": "toError",
+                  "udrTypeInfo": {
+                    "typeName": "RESTClient.RESTCycleUDR",
+                    "$Version": 1.0
+                  },
+                  "$Version": 1.0
+                }
+              ],
+              "sourceCode": "import inspect
+
+from python.ModuleDM_APL.PYM_ModuleDM import *
+from apl.Common_APL.APL_Func_Common import *
+from apl.Common_APL.APL_Constants import *
+
+
+#instanceNm = \"\"
+
+def consume(input):
+    methodNm = inspect.currentframe().f_code.co_name
+    wflNm = getWfName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    instanceNm = getWfInstanceName(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME))
+    errMsg = None
+
+    debug(f\"[{methodNm}] instanceNm : \" + instanceNm)
+
+    piCode = mimGet(CONST_MAPPING, CONST_CODE)
+
+    try:
+        if (
+           piCode == 'DM-IF010' 
+        or piCode == 'DM-IF010T' 
+        or piCode == 'DM-IF024'
+        or piCode == 'DM-IF032'
+        or piCode == 'DM-IF031'
+        ):
+            base_url = input.baseUrl
+            service_uri = input.serviceUri
+            sap_client = input.sapClient
+            sap_id = input.userId
+            sap_pwd = input.userPwd
+            from_date = input.fromDt
+            to_date = input.toDt
+            werks = input.werks
+            filters = input.filters
+            procModuleDM_Consumer(wflNm, instanceNm, piCode, base_url, service_uri, sap_client, sap_id, sap_pwd, from_date, to_date, werks, filters)
+            #stopRtn =  wfStop(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), 0);
+        else:
+            # Response 객체 확인
+            rcUDR = input
+            if hasattr(input, 'Response'):
+                # 성공 코드 ==> 200(GET/PUT/PATCH), 201(POST), 202(POST-batch), 204(PUT/PATCH/DELETE)
+                \"\"\"
+                if rcUDR.Response.ResponseCode >= 200 and rcUDR.Response.ResponseCode <= 204:
+                    debug(\"[Token 요청이외의 요청에 대한 정상 응답] ==> \" + str(rcUDR));
+                else:
+                    debug(\"[200, 201이 아닌 응답] ==> \" + str(rcUDR));
+                \"\"\"
+                # 응답 처리
+                processRes(wflNm, instanceNm, piCode, rcUDR, rcUDR.Response.ResponseCode, rcUDR.Response.Body)
+            else:
+                debug(f\"[{methodNm}] [응답 에러] ==> 에러코드 : \" + rcUDR.Error.ErrorCode + \",  에러메세지 : \" + rcUDR.Error.ErrorMessage);
+                udrRoute(rcUDR, CONST_ROUTE_TO_ERROR);
+    except Exception as e:
+        errMsg = f\"[{methodNm}] Python Runtime Error: {str(e)}\"
+
+    if errMsg is not None :
+        debug(errMsg)
+        saveIFErrLog(wflNm, instanceNm, piCode, \"E\", errMsg)
+        #stopRtn =  wfStop(mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), 0);
+        #wfStop
+",
+              "$Type": "dr.PythonAgentData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 330,
+          "y": 280,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": 33159177,
+        "stroke": [
+          {
+            "x": 110,
+            "y": 83,
+            "$Version": 1.0
+          },
+          {
+            "x": 181,
+            "y": 83,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 1692236541,
+        "id": -5,
+        "name": "req",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 68,
+            "$Version": 1.0
+          },
+          {
+            "x": 268,
+            "y": 52,
+            "$Version": 1.0
+          },
+          {
+            "x": 315,
+            "y": 44,
+            "$Version": 1.0
+          },
+          {
+            "x": 371,
+            "y": 70,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -540133671,
+        "id": -6,
+        "name": "res",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": 1692236541,
+        "stroke": [
+          {
+            "x": 371,
+            "y": 96,
+            "$Version": 1.0
+          },
+          {
+            "x": 320,
+            "y": 116,
+            "$Version": 1.0
+          },
+          {
+            "x": 279,
+            "y": 113,
+            "$Version": 1.0
+          },
+          {
+            "x": 239,
+            "y": 96,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 391832524,
+        "id": -7,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 215,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 222,
+            "y": 157,
+            "$Version": 1.0
+          },
+          {
+            "x": 203,
+            "y": 205,
+            "$Version": 1.0
+          },
+          {
+            "x": 166,
+            "y": 247,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": 391832524,
+        "id": -9,
+        "name": "toError",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -1628243214,
+        "stroke": [
+          {
+            "x": 301,
+            "y": 283,
+            "$Version": 1.0
+          },
+          {
+            "x": 257,
+            "y": 298,
+            "$Version": 1.0
+          },
+          {
+            "x": 213,
+            "y": 298,
+            "$Version": 1.0
+          },
+          {
+            "x": 169,
+            "y": 283,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      },
+      {
+        "destinationId": -1628243214,
+        "id": -10,
+        "name": "toPython",
+        "realtimeMode": "Not set",
+        "routeStyle": "Bezier",
+        "sourceId": -540133671,
+        "stroke": [
+          {
+            "x": 239,
+            "y": 109,
+            "$Version": 1.0
+          },
+          {
+            "x": 276,
+            "y": 142,
+            "$Version": 1.0
+          },
+          {
+            "x": 306,
+            "y": 188,
+            "$Version": 1.0
+          },
+          {
+            "x": 323,
+            "y": 247,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": true,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "ecsa_dm02"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": -1,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 27,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

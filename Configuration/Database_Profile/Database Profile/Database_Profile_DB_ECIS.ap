@@ -1,0 +1,68 @@
+{
+  "Key": "DR1772756922286",
+  "Name": "DB_ECIS",
+  "Type": "Database Profile",
+  "Version": 2,
+  "Folder": "Database_Profile",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "accessKeyID": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "advancedProperties": "",
+    "extRefData": {
+      "extRefMap": [
+        {
+          "Key": {
+            "$Value": "password",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "ECIS_PWD",
+            "$Type": "string"
+          }
+        },
+        {
+          "Key": {
+            "$Value": "url",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "ECIS_DB",
+            "$Type": "string"
+          }
+        },
+        {
+          "Key": {
+            "$Value": "username",
+            "$Type": "string"
+          },
+          "Value": {
+            "$Value": "ECIS_UID",
+            "$Type": "string"
+          }
+        }
+      ],
+      "extRefProfile": "DR1755478965941",
+      "$Version": 1.0
+    },
+    "genericConnection": false,
+    "ons": "",
+    "password": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "port": 0,
+    "secretAccessKey": "DR-4-017BB0B8FB061C1876D43DD75468AA40",
+    "type": 1,
+    "url": "",
+    "userName": "",
+    "$Type": "dr.DRDBProfileExtRef",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

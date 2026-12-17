@@ -1,0 +1,377 @@
+{
+  "Key": "DR1776912761702",
+  "Name": "APL_Func_Email",
+  "Type": "APL Code",
+  "Version": 38,
+  "Folder": "Monitor_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Common_APL.APL_Constants;
+import ultra.Common_Ultra.UFL_Error;
+import apl.Common_APL.System_Dependency;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Monitor_APL.APL_Mailing_Html_Format;
+
+
+final string SQL_USER_SELECT_ALL = 
+    \"SELECT USER_ID, MODULE, EMAIL, EMAIL_YN \\n\" +
+    \"  FROM TB_DR_USER \\n\" +
+    \" WHERE MODULE LIKE '%'||(SELECT MODULE FROM TB_DR_IF_MASTER WHERE PICODE = ?)||'%' AND EMAIL_YN = 'Y' \\n\" +
+    \"UNION ALL \\n\" +
+    \"SELECT USER_ID, MODULE, EMAIL, EMAIL_YN \\n\" +
+    \"  FROM TB_DR_USER \\n\" +
+    \" WHERE MODULE = 'ALL' AND EMAIL_YN = 'Y' \" ;
+    
+final string SQL_USER_SELECT_SH = 
+    \"SELECT USER_ID, MODULE, EMAIL, EMAIL_YN \\n\" +
+    \"  FROM TB_DR_USER \\n\" +
+    \" WHERE MODULE LIKE '%'||(SELECT MODULE FROM TB_DR_IF_MASTER WHERE PICODE = ?)||'%' AND EMAIL_YN = 'Y' \\n\" +
+    \"   AND MODULE LIKE '%SH%' \" +
+    \"UNION ALL \\n\" +
+    \"SELECT USER_ID, MODULE, EMAIL, EMAIL_YN \\n\" +
+    \"  FROM TB_DR_USER \\n\" +
+    \" WHERE MODULE = 'ALL' AND EMAIL_YN = 'Y' \" ;
+
+
+
+int sendErrorEmail(MailSend_TI errUdr) {
+    debug(\"이메일 발송대상 Data(errUdr) => \" + errUdr);
+    string piName, receiver, subject, message, sender;
+    string receverAll, serviceName;
+    table tbl;
+    boolean isHtmlFormat = true;
+
+    piName = errUdr.piname;
+    serviceName = errUdr.picode + \" (\" + piName + \")\";
+    subject = \"차세대 I/F : \" + serviceName + \" 에러 발생!!\";  
+
+    try {
+        message = strREReplaceAll(ALARM_REPORT_HTML_FORMAT, \"_SYSTEM_ID_\", SYSTEM_TYPE);
+        message = strREReplaceAll(message, \"_SYSTEM_NAME_\", SYSTEM_NAME);
+        message = strREReplaceAll(message, \"_SERVICE_NAME_\", serviceName);
+        message = strREReplaceAll(message, \"_OCCURRED_TIME_\", errUdr.start_dttm);
+        message = strREReplaceAll(message, \"_WORKFLOW_NAME_\", errUdr.wf_name);
+        message = strREReplaceAll(message, \"_INSTANCE_NAME_\", errUdr.inst_name);
+        message = strREReplaceAll(message, \"_PI_CODE_\", errUdr.picode);
+        message = strREReplaceAll(message, \"_SRC_SYSTEM_\", errUdr.src_system);
+        message = strREReplaceAll(message, \"_TRGT_SYSTEM_\", errUdr.trgt_system);
+        message = strREReplaceAll(message, \"_ERROR_MSG_\", errUdr.err_msg);
+        message = strREReplaceAll(message, \"_ERROR_DATA_\", (isNull(errUdr.err_data) == false) ? errUdr.err_data : \"없음\");
+    } catch(ExceptionDetails e) {
+        isHtmlFormat = false;
+        debug(e.message);
+        message = \"DigitalRoute 시스템에서 자동 발송되는 처리결과 공유 메일입니다.\\n\\n\\n\"
+                   + errUdr.picode + \" (\" + piName + \") 인터페이스 처리 시 에러가 발생하였습니다.\\n\\n\"
+                   + \"DR 시스템 : \" + SYSTEM_TYPE + \"(\" + SYSTEM_NAME + \")\\n\"
+                   + \"I/F 발생시각 : \" + errUdr.start_dttm + \"\\n\"
+                   + \"Workflow Name : \" + errUdr.wf_name + \"\\n\"
+                   + \"Instance Name : \" + errUdr.inst_name + \"\\n\"
+                   + \"PI CODE : \" + errUdr.picode + \"\\n\"
+                   + \"Source System : \" + errUdr.src_system + \"\\n\" 
+                   //\"  <->  타겟 시스템 : \" + errUdr.toSystem + \"\\n\"
+                   + \"Target System : \" + errUdr.trgt_system + \"\\n\" 
+                   + \"에러 내용 : \" + errUdr.err_msg + \"\\n\"
+          ;
+          
+          if(errUdr.err_data != null && errUdr.err_data != \"\") {
+            message = message + \"에러 데이터 : \" + errUdr.err_data + \"\\n\";
+          }
+    }
+
+    if(isNull(message) == false) {
+        receiver = errUdr.email;
+
+        if(ALARM_MAIL_SEND == CONST_ABBR_YES && errUdr.system == SYSTEM_MODE) {
+            debug(\"sender ==> \" + sender + \"\\n\"
+                 + \"receiver ==> \" + receiver + \"\\n\"
+                 + \"subject ==> \" + subject + \"\\n\"
+                 + \"message ==> \" + message);
+                 
+           string rtn = sendMail(subject, message, sender, receiver, isHtmlFormat);
+        }
+    }
+
+    return 1;
+}
+
+
+/* limitTime 이상 구동중인 Consumer Service를 알람 메일로 보고 */
+void notifyLongtimeRunningConsumerList(string serviceName, string activeList, int limitTime) {
+    list<string>  wfl_active = getDataByIndex(strToList(activeList), 0);
+    list<string>  wfl_status = getDataByIndex(strToList(activeList), 2);
+    list<string>  wfl_alivetime = getDataByIndex(strToList(activeList), 5);
+    string sendDate;
+    dateToString(sendDate, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss\");
+
+    string subject = \"[보고] 차세대 I/F : \" + sendDate + \" 현재 \" + (limitTime / 60) + \" 분 이상 구동 상태 Workflow 목록 보고!!\";  
+
+    if(wfl_active != null) {
+        int activeWflCount = 0;
+        int strMaxLen = getStrMaxLen(wfl_active);
+        string message = strREReplaceAll(LONG_TIME_RUNNING_CONSUMER_SERVICE_REPORT_HTML_FORMAT, \"_TITLE_\", serviceName + \" Service 상태\");
+        message = strREReplaceAll(message, \"_SYSTEM_ID_\", SYSTEM_TYPE);
+        message = strREReplaceAll(message, \"_SYSTEM_NAME_\", SYSTEM_NAME);
+        string body_contents = \"\";
+
+        for(string wfl_name : wfl_active) {
+            if(wfl_name != null && wfl_name != \"\") {
+                int index = listFindIndex(wfl_active, str, str == wfl_name);
+                string status = wfl_status[index];
+                int aliveTime = 0;
+
+                if(listSize(wfl_alivetime) > index) {
+                    strToInt(aliveTime, wfl_alivetime[index]);
+                }
+
+                if(aliveTime >= limitTime) {
+                    list<string> arr = strSplit(wfl_name, \"\\\\.\");
+                    if(listSize(arr) > 2) {
+                        // DR 내에서 Workflow가 구동중인 상태로 확인되므로, 'S' 상태로 고정
+                        boolean matched = (SYSTEM_TYPE != SYSTEM_TYPE_DEV) ? isMatchWFStatus(arr[0], arr[1], arr[2], null, CONST_START) : true;
+                        string buildBody = strREReplaceAll(LONG_TIME_RUNNING_CONSUMER_SERVICE_REPORT_BODY_CONTENT_HTML_FORMAT, 
+                                            \"_WORKFLOW_NAME_\", wfl_name);
+                        buildBody = strREReplaceAll(buildBody, 
+                                        \"_STATUS_\",
+                                          getStatus(status)
+                                        + ((matched == false) ? \" / 상태 불일치/점검 필요\" : \"\")
+                                    );
+
+                        buildBody = strREReplaceAll(buildBody, 
+                                        \"_RUNNING_TIME_\",
+                                        + getTimePrettyFormat(aliveTime) 
+                                    );
+                        body_contents = body_contents + buildBody;
+                        activeWflCount++;
+                    }
+                }
+            }
+        }
+        
+        if(activeWflCount > 0) {
+            message = strREReplaceAll(message, \"_BODY_CONTENT_\", body_contents);
+            debug(\"message ==> \" + message);
+    
+            string rtn = reportDRServiceState(subject, message, getMailList(false), true);
+        }
+    }
+}
+
+
+void notifyProviderStatus(string serviceName, string wflList, string activeList) {
+    list<string>  wfl_list = getDataByIndex(strToList(wflList), 0);
+    list<string>  wfl_active = getDataByIndex(strToList(activeList), 0);
+    list<string>  wfl_status = getDataByIndex(strToList(activeList), 2);
+    string sendDate;
+    dateToString(sendDate, dateCreateNow(), \"yyyy-MM-dd\");
+    
+    string subject = \"[보고] 차세대 I/F : 현재 시간 \" + sendDate + \" \" + serviceName + \" Service \" + \" 일일 상태 보고!!\";  
+
+    if(wfl_list != null) {
+        int strLen;
+
+        int strMaxLen = getStrMaxLen(wfl_list);
+        
+        {
+            string title = \"DigitalRoute 시스템에서 자동 발송되는 \" + serviceName + \" Service 상태 메일입니다.\";
+            string message = strREReplaceAll(PROVIDER_STATUS_REPORT_HTML_FORMAT, \"_TITLE_\", title);
+
+            message = strREReplaceAll(message, \"_HEADER_\", serviceName + \" Service 상태\");
+            message = strREReplaceAll(message, \"_SYSTEM_ID_\", SYSTEM_TYPE);
+            message = strREReplaceAll(message, \"_SYSTEM_NAME_\", SYSTEM_NAME);
+
+            string body_contents = \"\";
+
+            for(string wfl_name : wfl_list) {
+                if(wfl_name != null && wfl_name != \"\") {
+                    string status = getStatus(\"Stopped\");
+                    int index = listFindIndex(wfl_active, str, str == wfl_name);
+                    if(index != -1) {
+                        status = getStatus(wfl_status[index]);
+                    }
+
+//                    string buildBody = strREReplaceAll(PROVIDER_STATUS_REPORT_BODY_CONTENT_HTML_FORMAT, \"_WORKFLOW_NAME_\", rpadSpace(wfl_name, (strMaxLen - strLength(wfl_name) + 3)));
+                    string buildBody = strREReplaceAll(PROVIDER_STATUS_REPORT_BODY_CONTENT_HTML_FORMAT, \"_WORKFLOW_NAME_\", wfl_name);
+                    buildBody = strREReplaceAll(buildBody, \"_STATUS_\", status);
+                    body_contents = body_contents + buildBody + \"\\n\\n\";
+                }
+            }
+            
+            if(isNull(body_contents) == false) {
+                message = strREReplaceAll(message, \"_BODY_CONTENT_\", body_contents);
+            }
+            
+            debug(\"message ==> \" + message);
+        
+            string rtn = reportDRServiceState(subject, message, getMailList(false), true);
+        }
+    }
+}
+
+
+void notifyWorkflowStatus(string status, string wflList) {
+    list<string>  wfl_list = getDataByIndex(strToList(wflList), 0);
+    string sendDate;
+    dateToString(sendDate, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss\");
+    
+    string subject = \"[보고] 차세대 I/F : 현재 시간 \" + sendDate + \" Workflow Service \" + status + \" 목록 보고!!\";  
+
+    if(wfl_list != null) {
+        int abortedCount = 0;
+
+        int strMaxLen = getStrMaxLen(wfl_list);
+        
+        {
+            string message = strREReplaceAll(ABNORMAL_STATUS_SERVICE_REPORT_HTML_FORMAT, \"_TITLE_\", \"비 정상 상태 Service 목록 보고\");
+            message = strREReplaceAll(message, \"_SYSTEM_ID_\", SYSTEM_TYPE);
+            message = strREReplaceAll(message, \"_SYSTEM_NAME_\", SYSTEM_NAME);
+
+            string statIcon = getStatus(status);
+
+            string bodyContents = \"\";
+            for(string wfl_name : wfl_list) {
+                if(wfl_name != null && wfl_name != \"\") {
+                    string instanceNm = getWfInstanceName(wfl_name);
+//                    debug(instanceNm);
+
+                    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV && isMatchNotifyAlarm(null, null, instanceNm, null, NOTIFY_TYPE_ABNORMAL, CONST_UNSET) == true) {
+                        string buildBody = strREReplaceAll(ABNORMAL_STATUS_SERVICE_REPORT_BODY_CONTENT_HTML_FORMAT, \"_WORKFLOW_NAME_\", wfl_name);
+                        buildBody = strREReplaceAll(buildBody, \"_STATUS_\", statIcon);
+                        setNotifyAlarm(null, null, instanceNm, null, NOTIFY_TYPE_ABNORMAL, CONST_SET);
+                        bodyContents = bodyContents + buildBody;
+                        abortedCount++;
+                    }
+                }
+            }
+            
+            if(abortedCount > 0) {
+                message = strREReplaceAll(message, \"_BODY_CONTENT_\", bodyContents);
+                debug(\"message ==> \" + message);
+                string rtn = reportDRServiceState(subject, message, getMailList(false), true);
+            } else {
+                debug(\"no \" + status + \" workflow!\");
+            }
+        }
+    }
+}
+
+
+/* (사용한함) 네트쿼으 상태를 알람 메일로 보고 */
+void notifyNetworkStatus(string hostname, string ipAddr, string resultMsg, boolean notify) {
+    string sendDate;
+    dateToString(sendDate, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss\");
+
+    string subject = \"[보고] 차세대 I/F : 현재 시간 \" + sendDate + hostname + \"(\" + ipAddr + \") - DR 시스템 간 네트워크 연동 불가에 따른 보고!!\";  
+
+    if(strREContains(resultMsg, \"rtt min/avg/max/mdev =\") == false && notify == false) {
+        string message = \"DigitalRoute 시스템에서 자동 발송되는 \" + hostname + \"(\" + ipAddr + \") - DR 시스템 간 네트워크 통신 점검 메일입니다.\\n\\n\\n\";
+
+        message = message + \"DR 시스템 : \" + SYSTEM_TYPE + \"\\n\\n\";
+        message = hostname + \"(\" + ipAddr + \") - DR 시스템 간 네트워크 단절 상태로 추정되므로 DR 시스템 점검이 필요합니다. \\n\\n\";        
+        debug(\"message ==> \" + message);
+        string rtn = reportDRServiceState(subject, message, getMailList(false), false);
+    }
+}
+
+/* Provider Service는 구동중이지만 Heart-Beat 통신 이상 발생한 경우, 점검 필요 알람 메일 보고 */
+void needToCheckProviderService(string wflNm, string reason) {
+    string sendDate;
+    dateToString(sendDate, dateCreateNow(), \"yyyy-MM-dd HH:mm\");
+    
+    string title = wflNm + \" Provider Service 점검 요청\";
+    string subject = \"[요청] 차세대 I/F : \" + sendDate + \" \" + title + \"!!\";  
+
+    string message = strREReplaceAll(NEED_TO_CHECK_PROVIDER_SERVICE, \"_TITLE_\", title);
+    message = strREReplaceAll(message, \"_SYSTEM_\", SYSTEM_TYPE);
+    message = strREReplaceAll(message, \"_WORKFLOW_NAME_\", wflNm);
+    message = strREReplaceAll(message, \"_STATUS_\", getStatus(\"Running\"));
+    message = strREReplaceAll(message, \"_RESPONSE_MESSAGE_\", reason);
+    message = strREReplaceAll(message, \"_RESPONSE_MESSAGE_\", reason);
+    debug(\"message ==> \" + message);
+
+    string rtn = reportDRServiceState(subject, message, getMailList(false), true);
+}
+
+/* Printed String 깅이를 맞추기 위한 최대 길일 계산 */
+int getStrMaxLen(list<string>  strList) {
+    int strMaxLen = 0;
+    int strLen;
+
+    // workflow name 최대 길이 계산
+    for(string str : strList) {
+        strLen = strLength(str);
+        
+        if(strLen > strMaxLen) {
+            strMaxLen = strLen;
+        }
+    }
+    
+    return strMaxLen;
+}
+
+
+
+string reportDRServiceState(string subject, string message, list<string>  maillist, boolean isHtml) {
+    string sender;
+    string rtn;
+
+    if(maillist != null) {
+        for(string receiver : maillist) {
+            rtn = sendMail(subject, message, sender, receiver, isHtml);
+        }
+    }
+    
+    return rtn;
+}
+
+
+string getStatus(string status) {
+    if(isNull(status)) {
+        debug(\"[getStatus] input is null\");
+        return \"Unknown\";
+    }
+
+    string state = strTrim(status);
+
+    if(state == \"Running\") {
+        return \"🟢 Running\";
+    } else if(state == \"Stopped\") {
+        return \"🔴 Stopped\";
+    } else if(state == \"Aborted\") {
+        return \"🟥 Aborted\";
+    } else if(state == \"Invalid\") {
+        return \"❌ Invalid\";
+    }
+
+    debug(\"[getStatus] unrecognized status: [\" + status + \"]\");
+    return state;
+}
+
+
+list<string> getMailList(boolean exclude_flag) {
+    list<string>  maillist = listCreate(string);
+
+    if(exclude_flag == false) {
+        maillist = getDRAdminEmailList();
+    }
+    
+    return maillist;
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

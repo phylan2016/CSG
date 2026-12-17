@@ -1,0 +1,232 @@
+{
+  "Key": "DR1782174640429",
+  "Name": "APL_Constants",
+  "Type": "APL Code",
+  "Version": 30,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+final string EXT_WORKFLOW= \"Common_External.EXT_Workflow\";
+final string EXT_DR_PROC_SHELL = \"DR_PROC_SHELL\";
+final string EXT_DR_HOST = \"DR_HOST\";
+final string EXT_DR_PORT = \"DR_PORT\";
+
+final string SYSTEM_TYPE_DEV = \"DEV\";
+final string SYSTEM_TYPE_QA = \"QA\";
+final string SYSTEM_TYPE_PROD = \"PROD\";
+
+/* SYSTEM, FACTORY CONSTANT */
+final string CONST_APS = \"APS\";
+final string CONST_C100 = \"C100\";
+final string CONST_C200 = \"C200\";
+final string CONST_C201 = \"C201\";
+final string CONST_C210 = \"C210\";
+final string CONST_C220 = \"C220\";
+final string CONST_C300 = \"C300\";
+final string CONST_C310 = \"C310\";
+final string CONST_C400 = \"C400\";
+final string CONST_C410 = \"C410\";
+final string CONST_COMMON = \"COMMON\";
+final string CONST_CS = \"CS\";
+final string CONST_CSG = \"CSG\";
+final string CONST_ECIS = \"ECIS\";
+final string CONST_HQ = \"HQ\";
+final string CONST_HUBIC = \"HUBIC\";
+final string CONST_JJ = \"JJ\";
+final string CONST_KNET = \"KNET\";
+final string CONST_LMES = \"LMES\";
+final string CONST_MERCURY = \"MERC\";
+final string CONST_MES = \"MES\";
+final string CONST_MESEDU = \"MESEDU\";
+final string CONST_PLM = \"PLM\";
+final string CONST_PORT = \"Port\";
+final string CONST_POSTGRE = \"POSTGRE\";
+final string CONST_QD = \"QD\";
+final string CONST_RJ = \"RJ\";
+final string CONST_S100 = \"S100\";
+final string CONST_SH = \"SH\";
+final string CONST_SH_PROD = \"SH_PROD\";
+final string CONST_TIME_OUT = \"Time-out\";
+final string CONST_VJ = \"VJ\";
+final string CONST_VJ2 = \"VJ2\";
+final string CONST_VJ3 = \"VJ3\";
+final string CONST_XJ = \"XJ\";
+final string CONST_ZZ = \"ZZ\";
+
+
+// FLAG
+final string CONST_ABBR_YES = \"Y\";
+final string CONST_ABBR_NO = \"N\";
+final string CONST_ABBR_FAIL = \"F\";
+final string CONST_BEGIN = \"B\";
+final string CONST_END = \"E\";
+final string CONST_START = \"S\";
+final string CONST_FINISH = \"F\";
+final string CONST_UNSET = \"N\";
+final string CONST_SET = \"Y\";
+
+
+/* DR WORKFLOW CONSTANT */
+// Workflow Instance Table Header Name
+final string CONST_ACCEPT = \"Accept\";
+final string CONST_ANALYSIS = \"Analysis\";
+final string CONST_APPLICATION_JSON = \"application/json\";
+final string CONST_AUTO = \"Auto\";
+final string CONST_AUTHORIZATION = \"Authorization\";
+final string CONST_ATTR_URL = \"ATTR_URL\";
+final string CONST_BASE = \"Base\";
+final string CONST_BASE_URL = \"BASE_URL\";
+final string CONST_CLIENTID = \"ClientID\";
+final string CONST_CLIENT_ID = \"CLIENT_ID\";
+final string CONST_CSRF_TOKEN = \"x-csrf-token\";
+final string CONST_CODE = \"Code\";
+final string CONST_COOKIE = \"Cookie\";
+final string CONST_CONTENT_TYPE = \"Content-Type\";
+final string CONST_DATA = \"Data\";
+final string CONST_DATABASE = \"Database\";
+final string CONST_DBNAME = \"DbName\";
+final string CONST_EBELN = \"Ebeln\";
+final string CONST_EBELP = \"Ebelp\";
+final string CONST_FACTORY = \"Factory\";
+final string CONST_F_TIME = \"F_TIME\";
+final string CONST_FILTER = \"Filter\";
+final string CONST_FETCH = \"Fetch\";
+final string CONST_GRANTTYPE = \"GrantType\";
+final string CONST_HOST = \"Host\";
+final string CONST_IFINFO = \"IFInfo\";
+final string CONST_INSTANCE_NAME = \"Instance\";
+final string CONST_LOCATION = \"Location\";
+final string CONST_METHOD = \"Method\";
+final string CONST_PYTHON = \"PYTHON\";
+final string CONST_REQUESTURI = \"RequestURI\";
+final string CONST_SAP_ID = \"SAP_ID\";
+final string CONST_SAP_CLIENT = \"sap-client\";
+final string CONST_SAP_PWD = \"SAP_PWD\";
+final string CONST_SAP_SENT_RSLT = \"SAP_SENT_RSLT\";
+final string CONST_SCOPE = \"Scope\";
+final string CONST_T_TIME = \"T_TIME\";
+final string CONST_TARGETDATA = \"TargetData\";
+final string CONST_TARGETDATA_AUTO = \"TargetData_Auto\";
+final string CONST_TARGETSYSTEM = \"TargetSystem\";
+final string CONST_TRGTFTIME = \"trgtFTime\";
+final string CONST_TRGTTTIME = \"trgtTTime\";
+final string CONST_TOKEN = \"Token\";
+final string CONST_URI = \"URI\";
+final string CONST_URI_EXTEND = \"URI_Extend\";
+final string CONST_USERID = \"UserID\";
+final string CONST_USERPWD = \"UserPWD\";
+final string CONST_WERKS = \"Werks\";
+final string CONST_YMD = \"YMD\";
+
+
+// Workflow Agent Name
+final string CONST_MAPPING = \"Mapping\";
+
+
+// Workflow Link Name
+final string CONST_ROUTE_REQ = \"req\";
+final string CONST_ROUTE_RESP = \"resp\";
+final string CONST_ROUTE_RESP_BY_PYTHON = \"respByPython\";
+final string CONST_ROUTE_TO_MAPPING = \"toMapping\";
+final string CONST_ROUTE_TO_PYTHON = \"toPython\";
+final string CONST_ROUTE_TO_ERROR = \"toError\";
+
+// Workflow Flow Control(urtDoute) Name
+//final string CONST_MAPPING = \"Mapping\";
+
+
+
+// MZ 예약어
+final string CONST_WORKFLOW = \"Workflow\";
+final string CONST_WORKFLOW_NAME = \"Workflow Name\";
+
+// HTTP Protocol 예약어
+final string CONST_GET = \"GET\";
+final string CONST_HEAD = \"HEAD\";
+final string CONST_POST = \"POST\";
+final string CONST_PUT = \"PUT\";
+final string CONST_PATCH = \"PATCH\";
+final string CONST_DELETE = \"DELETE\";
+final string CONST_OPTIONS = \"OPTIONS\";
+final string CONST_CONNECT = \"CONNECT\";
+final string CONST_TRACE = \"TRACE\";
+
+
+
+/* DR EXTERNAL Constant */
+final string EXT_DATABASE = \"Database_External.EXT_Database\";
+final string EXT_COMMON= \"Common_External.EXT_Common\";
+
+/* MS-SQL Query Re-try Count when dead-lock occurred */
+final int MAX_RETRY_CNT_IN_MSSQL_DEADLOCK_SELECT_QUERY = 3;
+
+/**************************************************/
+/*****      APL에서 사용될 DB Profile 정의    *****/
+/* 신규 Database Profile 추가시 항목 추가 필요 함. */
+/**************************************************/
+// Oracle
+final string PRF_DB_COMMON = \"Database_Profile.DB_COMMON\";  // MediationZone 인터페이스 연동 정보 저장
+
+// Oracle
+final string PRF_DB_HUBIC_HQ = \"Database_Profile.DB_HUBIC_HQ\";
+final string PRF_DB_HUBIC_QD = \"Database_Profile.DB_HUBIC_QD\";
+final string PRF_DB_HUBIC_JJ = \"Database_Profile.DB_HUBIC_JJ\";
+final string PRF_DB_HUBIC_RJ = \"Database_Profile.DB_HUBIC_RJ\";
+final string PRF_DB_HUBIC_VJ = \"Database_Profile.DB_HUBIC_VJ\";
+final string PRF_DB_HUBIC_SH = \"Database_Profile.DB_HUBIC_SH\";
+final string PRF_DB_HUBIC_SH_PRD = \"Database_Profile.DB_HUBIC_SH_PRD\";
+final string PRF_DB_HUBIC_VJ_PRD = \"Database_Profile.DB_HUBIC_VJ_PRD\";
+
+final string PRF_DB_LMES = \"Database_Profile.DB_LMES\";
+
+// 수출입
+// final string PRF_DB_TRADE = \"Database_Profile.DB_TRADE\";
+final string PRF_DB_KNET_CSG= \"Database_Profile.DB_KNET_CSG\";
+final string PRF_DB_KNET_SH= \"Database_Profile.DB_KNET_SH\";
+final string PRF_DB_KNET_SH_PROD= \"Database_Profile.DB_KNET_SH_PROD\";
+final string PRF_DB_ECIS= \"Database_Profile.DB_ECIS\";
+
+// MS-SQL
+final string PRF_DB_MERCURY_QD = \"Database_Profile.DB_MERCURY_QD\";
+final string PRF_DB_MERCURY_JJ = \"Database_Profile.DB_MERCURY_JJ\";
+final string PRF_DB_MERCURY_RJ = \"Database_Profile.DB_MERCURY_RJ\";
+final string PRF_DB_MERCURY_VJ = \"Database_Profile.DB_MERCURY_VJ\";
+final string PRF_DB_MERCURY_XJ = \"Database_Profile.DB_MERCURY_XJ\";
+final string PRF_DB_PLM = \"Database_Profile.DB_PLM\";
+
+// PostgreSQL
+final string PRF_DB_POSTGRE = \"Database_Profile.DB_POSTGRE\";
+final string PRF_DB_POSTGRE_CLOUD = \"Database_Profile.DB_POSTGRE_CLOUD\";
+final string PRF_DB_POSTGRE_APS = \"Database_Profile.DB_POSTGRE_APS\";
+final string PRF_DB_POSTGRE_MES = \"Database_Profile.DB_POSTGRE_MES\";
+final string PRF_DB_POSTGRE_MESEDU = \"Database_Profile.DB_POSTGRE_MESEDU\";
+
+/* MESSAGE FORMAT CONSTANT */
+final string FORMAT_JSON = \"json\";
+final string FORMAT_HTML = \"html\";
+final string FORMAT_UNKNOWN = \"unknown\";
+
+
+final string MAP_MDL_NAME = \"MDL_NAME\";
+final string MAP_WFL_NAME = \"WFL_NAME\";
+final string MAP_INST_NAME = \"INST_NAME\";
+final string MAP_PICODE = \"PICODE\";
+
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\b.zip"
+}

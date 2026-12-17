@@ -1,0 +1,139 @@
+{
+  "Key": "DR1786064552824",
+  "Name": "APL_Func_CheckDRStatus",
+  "Type": "APL Code",
+  "Version": 47,
+  "Folder": "Monitor_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Common;
+import ultra.Common_Ultra.UFL_Error;
+import apl.Common_APL.System_Dependency;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Monitor_APL.APL_Func_Email;
+
+
+/* Provider Service 상채틑 체크 */
+void checkProviderServiceState(string path) {
+    int strMaxLen = 0;
+    ScriptResult rc;
+    string filter = \"Provider\";
+
+    rc = scriptExec(path, \"list\", filter);    
+    string wflList = rc.StdOut;
+    debug(\"rc= \"+ wflList);
+
+    rc = scriptExec(path, \"active\", filter);
+    string activeList = rc.StdOut;
+    debug(\"rc= \"+ activeList);
+    
+    notifyProviderStatus(filter, wflList, activeList);
+}
+
+/* Consumer Service가 limitTime 이상 수행중인지 체크 */
+void checkLongtimeRunningConsumerList(string path, int limitTime) {    
+    ScriptResult rc;
+    string filter = \"Consumer\";
+
+    rc = scriptExec(path, \"active\", filter);
+    string activeList = rc.StdOut;
+    debug(\"rc= \"+ activeList);
+    
+    notifyLongtimeRunningConsumerList(filter, activeList, limitTime);
+    resetAbnormalConsumerStatus(activeList);
+}
+
+
+/* Workflow 상태 체크 */
+void checkWorkflowState(string path, string option) {
+    int strMaxLen = 0;
+    ScriptResult rc;
+    string status = eraseSpecialChar(option);
+    string param_1 = \"status\";
+
+    if(status == \"Aborted\") {
+        param_1 = \"inactive\";
+    }
+
+//    debug(\"params => \" + param_1 + \", \" + status);
+    rc = scriptExec(path, param_1, status);
+    string wflList = rc.StdOut;
+//    debug(\"rc= \"+ wflList);
+
+    notifyWorkflowStatus(status, wflList);
+}
+
+
+/* (사용한암) 네트워크 통신 상태 체크 */
+void checkNetworkStatus(string hostname, string ipAddr, boolean notify) {    
+    ScriptResult rc;
+
+    rc = scriptExec(\"ping\", ipAddr, \"-c\", \"1\", \"-w\", \"5\");
+    string resultMsg = rc.StdOut;
+    debug(\"rc= \"+ resultMsg);
+
+    notifyNetworkStatus(hostname, ipAddr, resultMsg, notify);
+}
+
+
+string eraseSpecialChar(string str) {
+    string result = str;
+
+//    debug(\"str => \" + result);
+    result = strREReplaceAll(result, \"\\\\$\", \"\");
+//    debug(\"str => \" + result);
+    result = strREReplaceAll(result, \"\\\\^\", \"\");
+//    debug(\"str => \" + result);
+
+    return result;
+}
+
+
+void resetAbnormalConsumerStatus(string activeList) {
+    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV) {
+        list<string>  wfl_active = getDataByIndex(strToList(activeList), 0);
+        list<map<string, string>> wflist = getCustomerListByStatus(CONST_START);
+    
+        for(map<string, string> wfmap : wflist) {
+            string mdlName = mapGet(wfmap, MAP_MDL_NAME);
+            string wflName = mapGet(wfmap, MAP_WFL_NAME);
+            string instName = mapGet(wfmap, MAP_INST_NAME);
+            string piCode = mapGet(wfmap, MAP_PICODE);
+
+            debug(\"module name => \" + mdlName + \", workflow name => \" + wflName + \", instance Name => \" + instName + \", pi code ==> \" + piCode);
+
+            boolean isMatched = false;
+            for(string str : wfl_active) {
+                isMatched = strEndsWith(str, wflName + \".\" + instName);
+                if(isMatched == true) {
+                    break;
+                }
+            }
+    
+            if(isMatched == false) {
+                debug(\"set to \" + CONST_FINISH);
+                setWFStatus(mdlName, wflName, instName, piCode, CONST_FINISH);
+            }
+        }
+    }
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

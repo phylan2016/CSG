@@ -1,0 +1,234 @@
+{
+  "Key": "DR1768776960069",
+  "Name": "APL_DMIF006",
+  "Type": "APL Code",
+  "Version": 16,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Common;
+
+
+// ==================== DMIF006 PML 공정마스터 수신 응답 처리 메인 함수 ====================
+void processDMIF006(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {    
+    string methodNm = \"processDMIF006\";    
+    string strBody = baToStr(baBody, \"UTF-8\");
+    string piDate, piTime;
+    string piStat = \"S\";
+    string errMsg = null;
+//    string piCode = \"DM-IF006\";
+    
+    // SOAP Envelope 키 변경
+    strBody = strREReplaceAll(strBody, \"\\\"SOAP-ENV:Envelope\\\"\", \"\\\"Envelope\\\"\");
+    strBody = strREReplaceAll(strBody, \"\\\"SOAP-ENV:Body\\\"\", \"\\\"Body\\\"\");
+    
+    debug(\"[\" + methodNm + \"] START | instanceNm: \" + instanceNm);
+    debug(\"[\" + methodNm + \"] Response Body: \" + strBody);    
+    
+    // I/F Log 관련 값 셋팅
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\");
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+
+/*
+    string reqDttm;
+    IfData_TI ifData = udrCreate(IfData_TI);
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    ifData.traceID    = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode     = piCode;
+    ifData.baseYM     = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime    = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg  = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    int rowsH, rowsD, totalRows, totalRowsH, totalRowsD, successCount, errorCount;
+    int successCountH, successCountD, errorCountH, errorCountD;
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+    
+    debug(\"[\" + methodNm + \"] JsonDecodeUdr로 변환 전 JSON String strBody ==> \" + strBody);
+    ResOperationSet res = udrCreate(ResOperationSet);
+    try {
+        jsonDecodeUdr(strBody, res, false);
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] \" + \" 예외 | 오류: \" + e.message;
+        debug(errMsg);
+        piStat = \"E\";
+        saveIFErrLogWithData(null, null, piCode, piStat, errMsg, strBody);
+        return;
+    }
+    debug(\"[\" + methodNm + \"] ResOperationSet 변환 완료 ==> \" + res);
+    
+    // ========== ApplyItemResponse 추출 ==========
+    ResOperationSet_Envelope_Body_ApplyItemResponse udr = udrCreate(ResOperationSet_Envelope_Body_ApplyItemResponse);
+    
+    if(res != null && 
+       res.Envelope != null && 
+       res.Envelope.Body != null && 
+       res.Envelope.Body.ApplyItemResponse != null) {
+        
+        udr = res.Envelope.Body.ApplyItemResponse;
+        debug(\"[\" + methodNm + \"] ApplyItemResponse 추출 성공\");
+        
+    } else {
+        debug(\"[\" + methodNm + \"] SOAP Envelope 파싱 실패\");
+        debug(\"[\" + methodNm + \"] response: \" + res);
+        if(res != null) {
+            debug(\"[\" + methodNm + \"] response.Envelope: \" + res.Envelope);
+            if(res.Envelope != null) {
+                debug(\"[\" + methodNm + \"] response.Envelope.Body: \" + res.Envelope.Body);
+            }
+        }
+        
+        piStat = \"E\";
+        ifData.resultCode = \"E\";
+        ifData.resultMsg  = \"SOAP Envelope Parse Error\";
+        errMsg  = ifData.resultMsg;
+        ifData.errorMsg  = errMsg;
+        ifData.resData = strBody;
+        int rtn = saveIfLog(ifData);
+        debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn);
+        debug(\"[\" + methodNm + \"] END | 파싱 실패로 종료\");
+        return;
+    }
+    
+    if(udr != null && udr.Result != null && udr.Result.Item != null) {
+        list<ApplyItem> items = udr.Result.Item;
+        int itemCount = listSize(items);
+        debug(\"[\" + methodNm + \"] 처리할 아이템 수: \" + itemCount);
+        
+        for(int i = 0; i < itemCount; i++) {
+            ApplyItem item = listGet(items, i);
+            boolean headerSuccess = false;
+            boolean detailSuccess = false;
+            
+            try {
+                // ========== Header 테이블 UPSERT ==========
+//                 debug(\"[\" + methodNm + \"] Header UPSERT | _operation_code: \" + item._operation_code + \"  _operation_name: \" + item._operation_name));
+                rowsH = sqlPrepUpdate(SQL_DMIF006_H, 
+                                      item._operation_code, item._operation_name, ifData.piCode, piStat,
+                                      database);
+                
+                if(rowsH > 0) {
+                    totalRowsH = totalRowsH + rowsH;
+                    headerSuccess = true;
+                    successCountH++; 
+//                     debug(\"[\" + methodNm + \"] Header UPSERT 성공 | rows: \" + rowsH);
+                } else {
+//                     debug(\"[\" + methodNm + \"] Header UPSERT 실패 opCode : \" + item._operation_code + \" opName : \" + item._operation_name );
+                    piStat = \"E\";
+                    errMsg = \"[\" + methodNm + \"] \" + instanceNm + \" DB Pistat = \\'S\\\" Update 실패\";
+                    debug(errMsg);
+                    ifData.errorMsg  = errMsg;
+                    headerSuccess = false;
+                    errorCountH++;   
+                }
+                
+            } catch(ExceptionDetails e) {
+//                 debug(\"[\" + methodNm + \"] Header UPSERT 예외: \" + e.message);
+                errMsg = \"[\" + methodNm + \"] \" + instanceNm + \" 예외 | 오류: \" + e.message;
+                piStat = \"E\";
+                debug(errMsg);
+                ifData.errorMsg  = errMsg;
+                headerSuccess = false;
+                errorCountH++;       
+            }
+                
+            // ========== Detail 테이블 UPSERT ==========
+            if(headerSuccess) {
+                try {
+//                     debug(\"[\" + methodNm + \"] Detail UPSERT | _sub_op_code: \" + item._sub_op_code);
+                    rowsD = sqlPrepUpdate(SQL_DMIF006_D, 
+                                          item._operation_code, item._sub_op_code, item._sub_op_name, item._sub_op_seq, ifData.piCode, piStat,
+                                          database);
+                    
+                    if(rowsD > 0) {
+                        totalRowsD = totalRowsD + rowsD;
+                        detailSuccess = true;
+                        successCountD++;  
+//                         debug(\"[\" + methodNm + \"] Detail UPSERT 성공 | rows: \" + rowsD);
+                    } else {
+//                         debug(\"[\" + methodNm + \"] Detail UPSERT 실패 opCode : \" + item._operation_code + \" opSubCode : \" + item._sub_op_code + \" subOpName : \" + item._sub_op_name);
+                        piStat = \"E\";
+                        errMsg = \"[\" + methodNm + \"] \" + instanceNm + \" DB UPSERT 실패\";
+                        debug(errMsg);
+                        ifData.errorMsg  = errMsg;
+                        detailSuccess = false;
+                        errorCountD++;   
+                    }
+                    
+                } catch(ExceptionDetails e) {
+                    piStat = \"E\";
+                    errMsg = \"[\" + methodNm + \"] Detail UPSERT 예외: \" + e.message;
+                    debug(errMsg);
+                    ifData.errorMsg  = errMsg;
+                    detailSuccess = false;
+                    errorCountD++;      
+                }
+                
+            } else {
+                debug(\"[\" + methodNm + \"] Header 실패로 인해 Detail 처리 skip\");
+                errorCountD++;            
+            }
+        
+            // 통계
+            if(headerSuccess && detailSuccess) {
+                successCount++;    
+            } else {
+                errorCount++;    
+            }       
+        }
+        
+    } else {
+            piStat = \"E\";
+            errMsg = \"[\" + methodNm + \"] JSON 파싱 실패\";
+            debug(errMsg);
+            ifData.resultCode = piStat;
+            ifData.errorMsg  = \"JSON Parse Error or No Data\";    
+    }
+    
+    debug(\"[\" + methodNm + \"] [Header 테이블] 총 \" + totalRowsH + \" 건 | 성공: \" + successCountH + \"건 / 실패: \" + errorCountH + \"건\");
+    debug(\"[\" + methodNm + \"] [Detail 테이블] 총 \" + totalRowsD + \" 건 | 성공: \" + successCountD + \"건  / 실패: \" + errorCountD + \"건\");
+
+
+    // I/F 로그 저장
+    if (piStat == \"E\") {
+        ifData.resultCode = piStat;
+        ifData.resultMsg  = \"Database Error - 성공:\" + printIntPrettyFormat(successCount) + \" 건 / 실패:\" + printIntPrettyFormat(errorCount) + \" 건\";
+        errMsg = \"[\" + methodNm + \"] piStat = E → I/F 로그 실패 처리\";
+        ifData.errorMsg = errMsg;
+    } else {
+        ifData.resultMsg = \"SUCCESS : [Header 테이블] 총 \" + printIntPrettyFormat(totalRowsH) + \" 건 | 성공: \" + printIntPrettyFormat(successCountH) + \"건 / 실패: \" + printIntPrettyFormat(errorCountH) + \"건\" 
+                           + \", [Detail 테이블] 총 \" + printIntPrettyFormat(totalRowsD) + \" 건 | 성공: \" + printIntPrettyFormat(successCountD) + \"건  / 실패: \" + printIntPrettyFormat(errorCountD) + \"건\";
+        debug(\"[\" + methodNm + \"] piStat = S → I/F 로그 성공 처리\");
+    }
+
+    ifData.resData = strBody;
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+
+    debug(\"[\" + methodNm + \"] END | instanceNm: \" + instanceNm + \" | 최종 상태: \" + piStat);
+    return;    
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

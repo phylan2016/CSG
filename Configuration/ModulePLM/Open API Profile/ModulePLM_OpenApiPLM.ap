@@ -1,0 +1,267 @@
+{
+  "Key": "DR1786344655586",
+  "Name": "OpenApiPLM",
+  "Type": "Open API Profile",
+  "Version": 5,
+  "Folder": "ModulePLM",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: PLM Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared PLM Module API specifications.
+paths:
+  /DR/PLM/LineEqptDispatchPlan:
+    $ref: './LineEqptDispatchPlan.yaml#/paths/~1DR~1PLM~1LineEqptDispatchPlan'
+  /DR/PULSE:
+    $ref: './Pulse.yaml#/paths/~1DR~1PULSE'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "LineEqptDispatchPlan.yaml",
+        "fileContent": "openapi: 3.0.0\r
+info:\r
+  title: Line Equipment Dispatch Plan API\r
+  version: 1.0.0\r
+  description: Line Equipment Dispatch Plan API\r
+\r
+paths:\r
+  /DR/PLM/LineEqptDispatchPlan:\r
+    post:\r
+      summary: Line Equipment Dispatch Plan 전송\r
+      description: Line Equipment Dispatch Plan 전송\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/SendLineEqptDispatchPlan'\r
+      responses:\r
+        '200':\r
+          description: Successful response with Line Equipment Dispatch Plan details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResLineEqptDispatchPlan'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResLineEqptDispatchPlan'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResLineEqptDispatchPlan'\r
+\r
+components:\r
+  schemas:\r
+\r
+    # 응답데이터 구조 정의\r
+    ResLineEqptDispatchPlan:\r
+      type: object\r
+      properties:\r
+        resmsg:\r
+          type: object\r
+        d:\r
+          type: object\r
+          properties:\r
+            EType:\r
+              type: string\r
+              description: Message Type\r
+            EMsg:\r
+              type: string\r
+              description: Message Text\r
+\r
+    SendLineEqptDispatchPlan:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            PLM002InputToHeadNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/Head'\r
+            PLM002InputToItem1Nav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/Item1'\r
+            PLM002InputToItem2Nav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/Item2'\r
+            PLM002InputToItem3Nav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/Item3'\r
+\r
+    Head:\r
+      type: object\r
+      properties:\r
+        Plnum:\r
+          type: string\r
+        Plant:\r
+          type: string\r
+        Tplnr:\r
+          type: string\r
+        Chgty:\r
+          type: string\r
+        Factory:\r
+          type: string\r
+        Building:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        DueDat:\r
+          type: string\r
+        IeNum:\r
+          type: string\r
+        ReqDat:\r
+          type: string\r
+        ReqUsr:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Remarks:\r
+          type: string\r
+\r
+    Item1:\r
+      type: object\r
+      properties:\r
+        Plnum:\r
+          type: string\r
+        ItemNum:\r
+          type: string\r
+        Tplnr:\r
+          type: string\r
+        Chgty:\r
+          type: string\r
+        Tplma:\r
+          type: string\r
+        ZzMainprc:\r
+          type: string\r
+        ZzProcess:\r
+          type: string\r
+        ZzPpmac:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Remarks:\r
+          type: string\r
+\r
+    Item2:\r
+      type: object\r
+      properties:\r
+        Plnum:\r
+          type: string\r
+        ItemNum:\r
+          type: string\r
+        Tplnr:\r
+          type: string\r
+        Equnr:\r
+          type: string\r
+        Chgty:\r
+          type: string\r
+        DueDat:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Remarks:\r
+          type: string\r
+        Submt:\r
+          type: string\r
+\r
+    Item3:\r
+      type: object\r
+      properties:\r
+        Plnum:\r
+          type: string\r
+        ItemNum:\r
+          type: string\r
+        Submt:\r
+          type: string\r
+        Tplnr:\r
+          type: string\r
+        Quantity:\r
+          type: string\r
+        DueDat:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Remarks:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\b.zip"
+}

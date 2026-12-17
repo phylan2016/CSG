@@ -1,0 +1,662 @@
+{
+  "Key": "DR1753839064765",
+  "Name": "APL_Func_Common",
+  "Type": "APL Code",
+  "Version": 20,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.FNT;
+import apl.Common_APL.APL_Constants;
+
+
+// string 데이터 null 또는 \"\" 체크
+// 기능: 문자열이 null이거나 공백을 제거한 뒤 빈 값인지 검사한다.
+synchronized boolean isNull(string args) {
+    if(args == null || strTrim(args) ==\"\") return true;
+    else return false;
+}
+
+// 형변환(string to Int)
+// 기능: 문자열을 정수로 바꾸고 값이 없거나 변환할 수 없으면 기본값을 반환한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+int convertToInt(string inVal, int defaultVal) {
+    int outVal;
+    
+    if(!isNull(inVal) && strToInt(outVal, inVal)) return outVal;
+    
+    return defaultVal;
+}
+
+// 형변환(string to Long)
+// 기능: 문자열을 long 정수로 바꾸고 변환할 수 없으면 기본값을 반환한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+long convertToLong(string inVal, long defaultVal) {
+    int outVal;
+    
+    if(!isNull(inVal) && strToLong(outVal, inVal)) return outVal;
+    
+    return defaultVal;
+}
+
+// 형변환(Date to String)
+// 기능: 날짜를 지정 형식 또는 기본 형식의 문자열로 바꾼다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+string convertDateToString(date inVal, string format) {
+    string outVal;
+    if(inVal != null && !isNull(format)) dateToString(outVal, inVal, format);
+    else if(inVal != null && isNull(format)) dateToString(outVal, inVal);
+    
+    return outVal;
+}
+
+// 문자열 padding
+// 기능: 지정 길이가 될 때까지 왼쪽 또는 오른쪽에 문자를 붙인다.
+string paddingDirection(any inVal, int size, string padChar, string direction) {
+    string outVal = (string)inVal;
+    
+    if(direction == \"L\") {
+        while(strLength(outVal) < size) {
+            outVal = padChar + outVal;
+        }
+    }else {
+        while(strLength(outVal) < size) {
+            outVal = outVal + padChar;
+        }
+    }
+    return outVal;
+}
+
+// 기능: 파일명과 바이트 데이터를 MultiForwardingUDR에 담는다.
+MultiForwardingUDR createMultiForwardingOutput(bytearray inVal, string fileNM) {
+    FNTUDR fudr = udrCreate(FNTUDR);
+    fntAddString(fudr, fileNM);
+    
+    MultiForwardingUDR mudr = udrCreate(MultiForwardingUDR);
+    mudr.fntSpecification = fudr;
+    mudr.content          = inVal;
+    
+    return mudr;
+}
+
+// 기능: 파일명과 파일 내용을 MultiForwardingUDR에 담는다.
+MultiForwardingUDR createMultiForwardingUDR(string fileNM, bytearray fileContent) {
+    FNTUDR fudr = udrCreate(FNTUDR);
+    fntAddString(fudr, fileNM);
+    
+    MultiForwardingUDR mudr = udrCreate(MultiForwardingUDR);
+    mudr.fntSpecification = fudr;
+    mudr.content          = fileContent;
+    
+    return mudr;
+}
+
+// 기능: 슬래시로 구분한 경로와 파일명을 FNT에 담아 전달용 UDR을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+MultiForwardingUDR createMultiForwardingUDRwithDIR(string path, string fileNM, bytearray fileContent) {
+    FNTUDR fudr = udrCreate(FNTUDR);
+    
+    if(!isNull(path)) {
+        list<string> dirList = strSplit(path, \"/\");
+        int i=0;
+        while(i < listSize(dirList)) {
+            fntAddString(fudr, listGet(dirList, i));
+            fntAddDirDelimiter(fudr);
+            i++;
+        }
+    }
+    
+    fntAddString(fudr, fileNM);
+    
+    MultiForwardingUDR mudr = udrCreate(MultiForwardingUDR);
+    mudr.fntSpecification = fudr;
+    mudr.content          = fileContent;
+    
+    return mudr;
+}
+
+// 기능: 구분자로 나눈 문자열에서 지정 위치의 값을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+string getStringPart(string inField, string delimiter, int numOfPart) {
+    string part = \"\";
+//     debug(\"[getStringPart()] ==> parameters(\" + inField + \", \" + delimiter + \", \" + numOfPart + \")\");
+    if(!isNull(inField)) {
+        list<string> partList = strSplit(inField, delimiter);
+//         debug(\"[getStringPart()] ==> parameters(\" + inField + \", \" + delimiter + \", \" + numOfPart + \") split개수 : \" + listSize(partList));
+        
+        if(listSize(partList) >= numOfPart) part = listGet(partList, numOfPart);
+    }
+    return part;
+}
+
+// 기능: 구분자로 나눈 문자열에서 끝 기준 지정 위치의 값을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+string getReverseStringPart(string inField, string delimiter, int numOfPart) {
+    if(!isNull(inField)) {
+        list<string> partList = strSplit(inField, delimiter);
+//        debug(\"[getReverseStringPart()] ==> parameters(\" + inField + \", \" + delimiter + \", \" + numOfPart + \") split개수 : \" + listSize(partList));
+        
+        if(partList != null && listSize(partList) > 0) return listGet(partList, listSize(partList) - numOfPart);
+    }
+    return \"\";
+}
+
+// 기능: 점으로 구분된 워크플로 전체 이름에서 폴더명을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getStringPart()
+string getWfFolderName(string wfNM) {
+    return getStringPart(wfNM, \"\\\\.\", 0);
+}
+
+// 기능: 점으로 구분된 워크플로 전체 이름에서 워크플로명을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getStringPart()
+string getWfName(string wfNM) {
+//     debug(\"인입 Workflow : \" + wfNM); 
+    return getStringPart(wfNM, \"\\\\.\", 1);
+}
+
+// 기능: 점으로 구분된 워크플로 전체 이름에서 인스턴스명을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getStringPart()
+string getWfInstanceName(string wfNM) {
+    return getStringPart(wfNM, \"\\\\.\", 2);
+}
+
+// 기능: 워크플로명과 인스턴스명을 점으로 이어 반환한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getStringPart()
+string getWfNameAndInstanceName(string wfNM) {
+    return getStringPart(wfNM, \"\\\\.\", 1) + \".\" + getStringPart(wfNM, \"\\\\.\", 2);
+}
+
+// 기능: 구분자로 나눈 파일명에서 마지막 부분을 가져온다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getReverseStringPart()
+string getFileNameSuffix(string fileNM, string delimeter) {
+    return getReverseStringPart(fileNM, delimeter, 1);
+}
+
+// SAP에서 숫자값을 출력할 때 기본적으로 마이너스 값은 부호가 뒤에 붙음.( ex> -10 => 10-)
+// ABAP 코딩으로 변환하지 않고 전달될 경우를 위하여 맨 뒤의 문자가 \"-\"인 경우 \"-\"를 앞으로
+// 치환하여 반환하는 함수
+// 기능: SAP에서 뒤에 붙여 보낸 음수 부호를 숫자 앞에 놓는다.
+string convertStrNegative(string num) {
+    if(num != null && strEndsWith(num, \"-\")) return \"-\" + strSubstring(num, 0, strLength(num) - 1); 
+    else return num;
+}
+
+/*******************************************************************/
+/***** MS-SQL(MERCURY) - in 조건절에 사용될 key값 추출 함수     *****/
+/*******************************************************************/
+// ','로 구분되는 문자열 인수에서 작은따옴표 '' ,공백, + 기호를 제거한 후
+// 작은따옴표 ''로 각각의 문자열을 감싼 후 리턴
+// ex> 인입데이터 : 'RJ' + '01' + '001', 'JJ' + '02' + '002', 'VJ'+'03'+ '003'+'001'
+//     변환 후 데이터 : 'RJ01001','JJ02002','VJ03003001'
+// 기능: 공백과 연결 기호를 제거하고 쉼표별 값을 작은따옴표로 감싸 SQL IN 조건용 문자열을 만든다.
+string chgKeyValue(string orgKey) {
+    string chgKey;    
+    // 'JJ' + '2500272805' + '500', 'JJ' + '2500350280'+'500' 
+    // 정규표현식으로 모든 공백(\\s),  No-break space(u00A0:&nbsp;), 더하기(+), 홑따옴표(')와, 쌍따옴표(\")를 제거
+    string cleandKey = strREReplaceAll(orgKey, \"[\\\\s\\\\u00A0+'\\\"]\", \"\");
+    list<string> parts = strSplit(cleandKey, \",\"); // // 문자열을 , 기준으로 분리
+    list<string> result = listCreate(string); // 결과를 저장할 리스트를 초기화
+    
+    // 각 항목을 홑따옴표(')로 감싼 후 List에 추가
+    for (string part : parts) {        
+        listAdd(result, \"'\" + part + \"'\");
+    }
+    
+    // 4. 리스트의 모든 항목을 ','로 연결하여 최종 문자열을 반환
+    if(result == null || listSize(result) == 0) {
+        chgKey = \"\";
+    }else {
+        chgKey = listGet(result, 0);
+        for(int j=1; j<listSize(result); j++) {
+            chgKey = chgKey + \",\" + listGet(result, j);
+        }
+    }
+    debug(\"[chgKeyValue()] 문자열 치환 ==> 요청Data : \" + orgKey + \"\\n 변환Data : \" + chgKey );
+    return chgKey;
+}
+
+// 숫자를 지정된 자릿수의 문자열로 포맷팅하는 헬퍼 함수
+// 기능: %0Nd 형식의 자릿수를 읽어 정수 앞에 0을 채운다.
+string strFormat(string format, int value) {
+    string result = (string)value;
+    int padLength = 0;
+    
+    // 간단한 %05d 형식 파싱
+    if (strStartsWith(format, \"%0\") && strEndsWith(format, \"d\")) {
+        string lengthStr = strSubstring(format, 2, strLength(format) - 1);
+        long tempLong = 0;
+        if (strToLong(tempLong, lengthStr)) {
+            padLength = (int)tempLong;
+        }
+    }
+    
+    // 0으로 패딩
+    while (strLength(result) < padLength) {
+        result = \"0\" + result;
+    }
+    
+    return result;
+}
+
+// 기능: URL 문자열의 공백과 작은따옴표를 인코딩하려는 함수다. 현재 치환 결과를 변수에 다시 대입하지 않는다.
+string chgUrlEncoding(string arg) {
+    string chgUrl =  arg;
+    if(arg == null) chgUrl = null;
+    else {
+        strREReplaceAll(chgUrl, \" \", \"%20\");
+        strREReplaceAll(chgUrl, \"'\", \"%27\");
+    }
+    return chgUrl;
+}
+
+// 기능: 길이가 8인 날짜 문자열만 날짜로 변환해 지정 형식으로 출력한다.
+string chgStrToDateFormat(string arg, string format){
+    string strDate;
+    date tmpDate;
+    
+    if(strLength(arg) == 8) {
+        strToDate(tmpDate, arg);
+        dateToString(strDate, tmpDate, format);
+    } else {
+        strDate = arg;
+    }
+    return strDate;
+}
+
+// Python용 jsonDecodeUdr
+// 기능: JSON 문자열을 주어진 UDR로 역직렬화한다.
+drudr setCreateUdr(string strBody, drudr udr) {
+    jsonDecodeUdr(strBody, udr, false);
+    return udr;
+}
+
+// ==================== 헬퍼 함수 ====================
+/**
+ * json 에서 컬럼값이 NULL일때 빈 문자열로 변환
+ */
+// 기능: null 또는 공백 문자열을 빈 문자열로 정규화한다.
+string nvl(string value) {
+    if (value == null || strTrim(value) == \"\") {
+        return \"\";
+    }
+    return value;
+}
+
+//         bytearray ba;
+//         ba = baAppend(ba, rc.body);
+//         string reqBodyStr = baToStr(ba);
+//         any js = jsonDecode(reqBodyStr);
+//         
+//         if (isJsonObject(js)) {
+//             debugJsonObject((JsonObject) js, \"\");
+//         } else if (isJsonArray(js)) {
+//             debugJsonArray((JsonArray) js, \"\"); 
+//         }
+// // JSON type여부 체크
+// string chkRequestBodyJson(bytearray body) {
+//     
+//     return \"a\";
+// }
+// void debugJsonObject(JsonObject js, string parent) {
+//     map<string, any> mapObj = js.asMap;
+//     list<string> ikeys = mapKeys(mapObj);
+//     string path;
+//     if (strLength(parent) > 0) {
+//         path = path + \"/\" + parent; 
+//     }
+//     for (string i : ikeys) {  
+//         any value = mapGet(mapObj, i);
+//         if (isJsonObject(value)) {
+//             debugJsonObject((JsonObject) value, i);
+//         } else if (isJsonArray(value)) {
+//             debugJsonArray((JsonArray) value, i);   
+//         } else {  
+// //             debug(\"tst...\" + path + \"/\" + i + \":\" + value);
+//         }
+//     }
+// }
+// void debugJsonArray(JsonArray ja, string parent) {
+//     list<any> array = ja.asList;
+//     for (any i : array) {  
+//         if (isJsonObject(i)) {
+//             debugJsonObject((JsonObject) i, parent);
+//         } else if (isJsonArray(i)) {
+//             debugJsonArray((JsonArray) i, parent);        
+//         } 
+//     }
+// }
+// 
+// boolean isJsonObject(any value) {
+//     return instanceOf(value, JsonObject);
+// }
+// 
+// boolean isJsonArray(any value) { 
+//     return instanceOf(value, JsonArray);
+// }
+
+
+// 윤년 계산
+// 기능: 입력 연도가 없으면 현재 연도를 사용하고 윤년인지 판정한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 isNull()
+boolean lsLunarYear(string year ) {
+    boolean isLunarYear = false;
+    int intYear = 0;
+    
+    if(isNull(year)) {
+        dateToString(year, dateCreateNow(), \"yyyy\");
+    }
+    
+    strToInt(intYear, year);
+
+    if((intYear % 4) == 0) {
+        isLunarYear = true;
+    }
+
+    if((intYear % 100) == 0) {
+        isLunarYear = false;
+    }
+
+    if((intYear % 400) == 0) {
+        isLunarYear = true;
+    }
+
+    return isLunarYear;
+}
+
+
+// 기능: 월별 말일을 반환하며 2월은 윤년 여부를 반영한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 lsLunarYear()
+string getLastDayOfMonth(string year, string month) {
+    string lastDay = null;
+    
+    if(month == \"02\") {
+        lastDay = \"28\";
+
+        if(lsLunarYear(year) == true) {
+            lastDay = \"29\";
+        }
+    } else if(month == \"01\" || month == \"03\" || month == \"05\" || month == \"07\"
+           || month == \"08\" || month == \"10\" || month == \"12\") {
+        lastDay = \"31\";
+    } else {
+        lastDay = \"30\";
+    }
+    
+    return lastDay;
+}
+
+
+
+
+// 기능: 지원 목록에 포함된 HTTP 메소드인지 확인한다.
+boolean isValidHttpMethod(string str) {
+    boolean result = false;
+
+    if(
+       str == CONST_GET 
+    || str == CONST_POST 
+    || str == CONST_PUT 
+    || str == CONST_PATCH 
+    || str == CONST_DELETE 
+    || str == CONST_HEAD 
+    || str == CONST_OPTIONS 
+    || str == CONST_CONNECT 
+    || str == CONST_TRACE 
+    ) {
+        result = true;
+    }
+    
+    return result;
+}
+
+
+// Python용 jsonDecodeUdr
+// 기능: JSON을 응답 UDR로 읽고 역직렬화 오류를 로그에 남긴다.
+drudr setCreateResUdr(string strBody, drudr resUdr) {
+    string methodNm = \"setCreateResUdr\";
+
+    try {
+        jsonDecodeUdr(strBody, resUdr, false);
+    } catch (ExceptionDetails e) {
+        string errMsg = \"[\" + methodNm + \"] \" + \" 예외 | 오류: \" + e.message;
+        debug(errMsg);
+    }
+    return resUdr;
+}
+
+
+
+
+// 기능: 문자열 오른쪽에 지정 개수의 공백을 덧붙인다.
+string rpadSpace(string str, int len) {
+    string new_string = str;
+    
+    for(int i = 0; i < len; i++) {
+        new_string = new_string + \" \";
+    }
+    
+    return new_string;
+}
+
+
+// 기능: 발신자가 없으면 기본 주소를 사용하고 HTML 여부에 따라 메일을 보낸다.
+string sendMail(string subject, string message, string sender, string receiver, boolean isHtml) {
+    string rtn;
+    string mailSender = sender;
+    if(sender == null || sender == \"\") {
+        mailSender  = \"dradmin@changshininc.com\";
+    }
+
+    try {
+        if(isHtml == true) {
+           rtn = mailNotifyHtml(receiver, subject, message, mailSender);
+        } else {
+           rtn = mailNotify(receiver, subject, message, mailSender);
+        }
+    } catch(ExceptionDetails e) {
+        debug(e);
+    } finally {
+        debug(receiver + \"에게 이메일 전송결과(rtn) ==> \" + rtn);
+    }
+    
+    return rtn;
+}
+
+
+
+// 기능: 초 단위 시간을 일·시간·분·초 문자열로 표시한다.
+string getTimePrettyFormat(int time) {
+    int remained = time;
+    string result = \"\";
+
+    if(remained >= (24 * 60 * 60)) {
+        result = result + (remained / (24 * 60 * 60)) + \"일 \" ;
+        remained = remained % (24 * 60 * 60);
+    }
+
+    if(remained >= (1 * 60 * 60)) {
+        result = result + (remained / (1 * 60 * 60)) + \"시간 \" ;
+        remained = remained % (1 * 60 * 60);
+    }
+
+    if(remained >= (1 * 60)) {
+        result = result + (remained / (1 * 60)) + \"분 \" ;
+        remained = remained % (1 * 60);
+    }
+
+
+    if(remained > 0) {
+        result = result + remained + \"초\" ;
+    }
+    
+    return result;
+}
+
+// 숫자를 문자로 변환하면서 , 단위 구분자 삭제
+// 기능: 정수를 포맷한 뒤 천 단위 쉼표를 제거한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 printIntPrettyFormat()
+string getIntWithOutPrettyFormat(int num) {
+    string result = strREReplaceAll(printIntPrettyFormat(num), \",\", \"\");
+    return result;
+}
+
+/* 숫자를 3자리 포현식의 문자열로 치환 */
+// 기능: 정수의 부호를 처리하고 천 단위 쉼표 문자열을 만든다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 getIntPrettyFormat()
+string printIntPrettyFormat(int num) {
+    boolean sign = (num >= 0);
+
+    string result = (sign == true) ? \"\" : \"-\";
+    int digit = num * ((sign == false) ? -1 : 1);
+//    debug(digit);
+    result = result + getIntPrettyFormat(digit, 1);
+    
+    return result;
+}
+
+
+/* 숫자를 3자리 포현식의 문자열로 치환 */
+/* Method 호출 시 index 는 1 로 고정 값 bind */
+// 기능: 자릿수를 재귀적으로 순회하며 세 자리마다 쉼표를 넣는다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_Func_Common의 digitToStr()
+// 참조: 같은 메소드 getIntPrettyFormat()을 재귀 호출한다.
+string getIntPrettyFormat(int num, int index) {
+    string result = null;
+    int remained = num;
+    int divVal;
+
+    if(num >= 10) {
+        result = result + getIntPrettyFormat(num / 10, index + 1);
+//        debug(\"result => \" + result);
+//        debug(\"index => \" + index);
+        if(index > 0 && (index % 3) == 0) {
+            result = result + \",\";
+        }
+//        debug(\"append result => \" + result);
+    }
+    result = result + digitToStr(num % 10);
+
+    return result;
+}
+
+/* 단자리 숫자를 문자열로 치환 */
+// 기능: 한 자리 숫자를 해당 문자로 바꾼다.
+string digitToStr(int num) {
+    string str = null;
+
+    switch(num) {
+        case(0) { str = \"0\";}
+        case(1) { str = \"1\";}
+        case(2) { str = \"2\";}
+        case(3) { str = \"3\";}
+        case(4) { str = \"4\";}
+        case(5) { str = \"5\";}
+        case(6) { str = \"6\";}
+        case(7) { str = \"7\";}
+        case(8) { str = \"8\";}
+        case(9) { str = \"9\";}
+    }
+
+//    debug(\"digitToStr -> \" + str);
+    return str;
+}
+
+
+// 기능: 응답 Set-Cookie에서 속성을 떼고 이번 응답의 name=value만 수집한다.
+synchronized list<string> parseCookieHIneaderV2(list<string> responseCookies) {
+    // A newly issued CSRF token must only be used with cookies from the
+    // same token response. Remove cookies left by an earlier request.
+    list<string> cookieLst = listCreate(string);
+
+    if(responseCookies == null || listSize(responseCookies) == 0) {
+        debug(\"[setCookies()] Set-Cookie header is empty\");
+        return cookieLst;
+    }
+
+    for(string responseCookie : responseCookies) {
+        if(responseCookie == null || strLength(strTrim(responseCookie)) == 0) {
+            continue;
+        }
+
+        string sessionCookie = strTrim(responseCookie);
+
+        // Only name=value belongs in the Cookie request header.
+        if(strIndexOf(responseCookie, \";\") > 0) {
+            sessionCookie = strTrim(strSubstring(responseCookie, 0, strIndexOf(responseCookie, \";\")));
+        }
+
+        if(sessionCookie != null && strLength(sessionCookie) > 0) {
+            listAdd(cookieLst, sessionCookie);
+        }
+    }
+
+    // Do not print session cookie values in logs.
+    debug(\"[setCookies()] stored cookie count ==> \" + listSize(cookieLst));
+    
+    return cookieLst;
+}
+
+
+// 기능: 쿠키 목록을 요청 Cookie 헤더 형식으로 이어 붙인다.
+synchronized string getCookieInHeaderV2(list<string> cookieLst) {
+    string cookieHeader = \"\";
+
+    for(int i = 0; i < listSize(cookieLst); i++) {
+        if(i > 0) {
+            cookieHeader = cookieHeader + \"; \";
+        }
+        cookieHeader = cookieHeader + listGet(cookieLst, i);
+    }
+
+    return cookieHeader;
+}
+
+
+
+/* 문자열을 Line-Feed 기준으로 Parsing하여 배열로 재 정렬 */
+// 기능: 개행별 행을 나누고 각 행을 공백 기준 문자열 목록으로 나눈다.
+list<list<string>> strToList(string str) {
+    list<list<string>> result = listCreate(list<string>);
+    
+    for(string row : strSplit(str, \"\\\\n\")) {
+        listAdd(result, strSplit(row, \" \"));
+    }
+    
+    return result;
+}
+
+// 기능: 각 행의 지정 열에서 공백이 아닌 값만 모은다.
+list<string> getDataByIndex(list<list<string>> arr, int index) {
+    list<string> result = listCreate(string);
+
+//    debug(arr);
+    for(list<string> row : arr) {
+//            debug(row);
+        if(row != null && listSize(row) > index) {
+            string str = strTrim(row[index]);
+            if(str != null && strLength(str) > 0) {
+                listAdd(result, str);
+            }
+
+        }
+    }
+    
+    return result;
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

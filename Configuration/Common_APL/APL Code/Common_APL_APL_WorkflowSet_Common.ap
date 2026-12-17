@@ -1,0 +1,127 @@
+{
+  "Key": "DR1781054718442",
+  "Name": "APL_WorkflowSet_Common",
+  "Type": "APL Code",
+  "Version": 9,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.System_Dependency;
+
+// 기능: Configuration/Common_External/External Reference Profile/Common_External.EXT_Workflow의 SAP_CLIENT_SET을 읽어 반환한다.
+// 이 값은 현재 파일의 getSapLoadBalanceURL()에서 전달받은 sap_client와 비교하는 기준이다.
+string getSapClientSet() {
+    string refStr = externalReferenceGet(EXT_WORKFLOW, \"SAP_CLIENT_SET\");
+//    debug(\"refstr \" + refStr);
+    
+    return refStr;
+}
+
+
+// 기능: Configuration/Common_External/External Reference Profile/Common_External.EXT_Workflow의 SAP_LOADBALANCE_BASE_URL을 읽는다.
+// sap_client가 SAP_CLIENT_SET과 다르면 대체 URL을 확인하지만, 현재 changeToOtherSystemMode()는 항상 null을 반환한다. -> DR 개발에서만 유효함
+// 따라서 품질,운영은 mdlName, wfName, instName, sap_client 값과 관계없이 읽은 SAP_LOADBALANCE_BASE_URL을 반환한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 changeToOtherSystemMode()
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_WorkflowSet_Common의 getSapClientSet()
+string getSapLoadBalanceURL(string mdlName, string wfName, string instName, string sap_client) {
+    string refStr = externalReferenceGet(EXT_WORKFLOW, \"SAP_LOADBALANCE_BASE_URL\");
+    string clientSet = getSapClientSet();
+
+/*
+    debug(\"1--->\" + sap_client);
+    debug(\"1--->\" + clientSet);
+    debug(\"1--->\" + mdlName);
+    debug(\"1--->\" + wfName);
+    debug(\"1--->\" + instName);
+*/    
+    if(sap_client != clientSet) {
+        string otherSystemMode = changeToOtherSystemMode(mdlName, wfName, instName, sap_client);
+        
+//        debug(\"1--->\");
+        if(otherSystemMode != null && otherSystemMode != \"\") {
+//        debug(\"2--->\");
+            refStr = otherSystemMode;
+        }
+    }
+
+    return refStr;
+}
+
+
+// 아래 getSapHttpBaseURL()은 블록 주석 안에 있어 실행되지 않는다.
+/*
+string getSapHttpBaseURL(string mdlName, string wfName, string instName, string sap_client) {
+    string refStr = null;
+    string clientSet = getSapClientSet();
+
+    try {
+        refStr = externalReferenceGet(EXT_WORKFLOW, \"SAP_HTTP_BASE_URL\");
+    } catch(ExceptionDetails e) {
+        debug(e);
+    }
+
+//    debug(\"1--->\" + sap_client);
+//    debug(\"1--->\" + clientSet);
+    if(sap_client != clientSet) {
+        string otherSystemMode = changeToOtherSystemMode(mdlName, wfName, instName, sap_client);
+        
+//        debug(\"1--->\");
+        if(otherSystemMode != null && otherSystemMode != \"\") {
+//            debug(\"2--->\");
+            refStr = otherSystemMode;
+        }
+    }
+
+    return refStr;
+}
+*/
+
+// 기능: getSapLoadBalanceURL()의 반환값에서 https://를 제거해 반환한다. null이면 null을 반환한다.
+// http://는 제거하지 않는다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.APL_WorkflowSet_Common의 getSapLoadBalanceURL()
+string getSapHostURL(string mdlName, string wfName, string instName, string sap_client) {
+    string refStr = getSapLoadBalanceURL(mdlName, wfName, instName, sap_client);
+
+    if(refStr != null) {
+        refStr = strREReplaceAll(refStr, \"https://\", \"\");
+    }
+
+    return refStr;
+}
+
+// 아래 getSapHttpURL()은 블록 주석 안에 있어 실행되지 않는다.
+/*
+string getSapHttpURL(string mdlName, string wfName, string instName, string sap_client) {
+    string refStr = getSapHttpBaseURL(mdlName, wfName, instName, sap_client);
+
+    if(refStr != null) {
+        refStr = strREReplaceAll(refStr, \"http://\", \"\");
+    }
+
+    return refStr;
+}
+*/
+
+
+// 기능: 전달받은 제목과 데이터를 traceLogData()에 그대로 전달한다.
+// 현재 Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 getTraceSet()이 항상 true여서 debug(title + data)를 실행한다.
+// 참조: Configuration/Common_APL/APL Code/Common_APL.System_Dependency의 traceLogData()
+void loggingData(string wfName, string instName, string sap_client, string title, any data) {
+    traceLogData(wfName, instName, sap_client, title, data);
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

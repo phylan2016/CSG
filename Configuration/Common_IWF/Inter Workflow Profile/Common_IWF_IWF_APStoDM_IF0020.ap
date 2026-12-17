@@ -1,0 +1,40 @@
+{
+  "Key": "DR1778540982020",
+  "Name": "IWF_APStoDM_IF0020",
+  "Type": "Inter Workflow Profile",
+  "Version": 2,
+  "Folder": "Common_IWF",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Version": 0,
+    "Root directory": "/home/mzadmin/solution/mzapp/data/iwf/collect/aps/if0020",
+    "Max number of bytes": 0,
+    "Max number of batches": 0,
+    "Pico group name": "ecsa_aps02",
+    "Compressed": false,
+    "Storage Type": "File Storage",
+    "StreamId": "default",
+    "DB Pool Size": 10,
+    "ExtRef Version": 1.0,
+    "ExtRef Profile": "DR1773383024380",
+    "ExtRef Map": [
+      {
+        "Key": "RootDir",
+        "Value": "IWF_APS_TO_DM_IF0020_DIR"
+      }
+    ],
+    "$Type": "dr.StorageAreaData",
+    "$Version": 9.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from C:\\Project\\창신INC\\소스백업\\export_cqs.20260518_180000.zip"
+}

@@ -1,0 +1,43 @@
+{
+  "Key": "DR1773383024380",
+  "Name": "EXT_Common",
+  "Type": "External Reference Profile",
+  "Version": 2,
+  "Folder": "Common_External",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Wf Param Profile Type Data": {
+      "File Location": "config/common.prop",
+      "Property List": [
+        {
+          "Local Key": "IWF_APS_TO_DM_IF0020_DIR",
+          "Property File Key": "IWF_APS_TO_DM_IF0020_DIR",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "ORACLE_THICK_LIB_PATH",
+          "Property File Key": "ORACLE_THICK_LIB_PATH",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        }
+      ],
+      "$Type": "dr.ExtRefPropFileTypeData",
+      "$Version": 1.0
+    },
+    "External Reference Type": "Properties File",
+    "$Type": "dr.ExtRefProfileData",
+    "$Version": 0.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "ORACLE_THICK_LIB_PATH 추가"
+}

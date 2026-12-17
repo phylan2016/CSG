@@ -1,0 +1,394 @@
+{
+  "Key": "DR1760429237997",
+  "Name": "APL_EXIF004",
+  "Type": "APL Code",
+  "Version": 13,
+  "Folder": "ModuleEX_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleEX_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleEX.OpenApiEX;
+
+
+
+// ✅ 전역 변수: TransResult 전용 전송 데이터 목록
+list<map<string, string>> transResultSentData = listCreate(map<string, string>);
+
+
+// ==================== 전역 변수 ====================
+// TransResult 전용 전송 데이터 목록
+// ✅ setReqBodyEX (import 함수)에서 SELECT 결과를 여기에 저장함
+list<map<string, string>> getTransResultSentData = listCreate(map<string, string>);
+
+
+// ✅ TransResult 전송 데이터 반환
+list<map<string, string>> getTransResultSentData() {
+    return transResultSentData;
+}
+
+// setReqBodyEXIF004 송신 건 전송 결과 수신에 대한 요청 Body 생성
+bytearray setReqBodyEXIF004(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyEXIF004\";
+    string reqDttm;
+    
+    
+    bytearray ba;
+    string resultBody, database, errMsg, jsonString = null;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200, reqCnt;
+    table tab;
+//    string piCode = \"EX-IF004\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    debug(\"[\" + methodNm + \"] [파라미터] dbname: \" + dbname + \", location: \" + location);
+
+        // ✅ 전송 데이터 목록 초기화
+    transResultSentData = listCreate(map<string, string>);
+    
+    // I/F Log 관련 값 셋팅    
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 요청 UDR 관련 Type 정의
+    ReqTransResult reqUDR = udrCreate(ReqTransResult);
+    ReqTransResult_D d = udrCreate(ReqTransResult_D);
+    ReqTransResult_D_RESULTInputToInfoNAV Item = udrCreate(ReqTransResult_D_RESULTInputToInfoNAV);
+    list<RESULTInput> items = listCreate(RESULTInput);
+    
+    try {
+        // DB Data 조회
+    //       database = getDbInfo(dbname, location);
+            database = getDbProfile(dbname, location, piCode);       
+           debug(\"[\" + methodNm + \"] [파라미터] dbname: \" + dbname + \", location: \" + location);
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : 대상 Database를 찾을 수 없습니다. [파라미터] dbname: \" + dbname + \", location: \" + location;
+        } else {
+            tab = sqlPrepSelect(SQL_EXIF004_SEL, \"R\", database);
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+            } else {
+                ifData.reqCnt = tableRowCount(tab);
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+
+                // 2️⃣ SELECT 결과 → UDR 리스트 매핑
+                for (int i = 0; i < ifData.reqCnt; i++) {
+                    RESULTInput item = udrCreate(RESULTInput);
+                    item.Sn        = (string)tableGet(tab, i, \"SN\");
+                    item.IfSeq     = (string)tableGet(tab, i, \"IF_SEQ\");
+                    item.TableName = (string)tableGet(tab, i, \"TABLE_NAME\");
+                    item.IfFlag    = (string)tableGet(tab, i, \"IF_FLAG\");
+                    item.Bpid    = (string)tableGet(tab, i, \"BPID\");
+                    item.EdiStatus = (string)tableGet(tab, i, \"EDI_STATUS\");
+                    item.EdiDate   = (string)tableGet(tab, i, \"EDI_DATE\");
+                    item.EaiStatus = (string)tableGet(tab, i, \"EAI_STATUS\");
+                    item.EaiDate   = strSubstring(reqDttm, 0, 14);
+
+                    listAdd(items, item);
+
+                    // 송신 데이터 기록용
+                    map<string, string> dataInfo = mapCreate(string, string);
+                    mapSet(dataInfo, \"SN\", item.Sn);
+                    mapSet(dataInfo, \"IF_SEQ\", item.IfSeq);
+                    mapSet(dataInfo, \"TABLE_NAME\", item.TableName);
+                    mapSet(dataInfo, \"BPID\", item.Bpid);
+                    mapSet(dataInfo, \"DATABASE\", database);
+                    listAdd(transResultSentData, dataInfo);
+
+                    debug(\"[\" + item.TableName + \"] R → P: SN=\" + item.Sn + \", IF_SEQ=\" + item.IfSeq);
+                }
+
+                //  전체 리스트 상태 UPDATE (R → P)
+                for (int i = 0; i < ifData.reqCnt; i++) {
+                    string Sn = (string)tableGet(tab, i, \"SN\");
+                    string IfSeq = (string)tableGet(tab, i, \"IF_SEQ\");
+                    string Bpid = (string)tableGet(tab, i, \"BPID\");
+
+                    int updCnt = sqlPrepUpdate(
+                        SQL_EXIF004_OANEGO_UP,
+                        \"P\",       // 상태값
+                        Sn,        // PK1
+                        IfSeq,     // PK2
+                        Bpid,       // 추가
+                        database
+                    );
+                }
+
+                debug(\"[\" + methodNm + \"] 상태 업데이트 완료: R → P (\" + printIntPrettyFormat(ifData.reqCnt) + \"건)\");
+                // 최종 응답데이터
+                Item.results = items;
+                d.RESULTInputToInfoNAV = Item;
+                d.Sn = \"00000\"; // 하드코딩된 Sn 값
+                reqUDR.d = d;
+                ifData.resultCode = \"S\";
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.reqCnt) + \" 건 처리\";
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+//         jsonString = errMsg;
+        jsonString = null;
+        debug(errMsg);
+    }else { 
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);    
+
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+
+
+// ==================== 전역 데이터 접근 함수 ====================
+/**
+ * TransResult 전송 데이터 초기화
+ * ✅ import 함수(setReqBodyEX)에서 호출됨
+ */
+void clearTransResultSentData() {
+    transResultSentData = listCreate(map<string, string>);
+    debug(\"[clearTransResultSentData] 전역 데이터 초기화 완료\");
+}
+
+/**
+ * TransResult 전송 데이터에 아이템 추가
+ * ✅ import 함수(setReqBodyEX)에서 SELECT 결과를 저장할 때 사용
+ * 
+ * @param sn         일련번호
+ * @param ifSeq      IF 순번
+ * @param tableName  테이블명 (OANEGO_IF, APPCOP_IF, PAYORD_IF)
+ * @param database   DB 프로필
+ */
+void addTransResultSentData(string sn, string ifSeq, string tableName, string Bpid, string database) {
+    map<string, string> dataInfo = mapCreate(string, string);
+    mapSet(dataInfo, \"SN\", sn);
+    mapSet(dataInfo, \"IF_SEQ\", ifSeq);
+    mapSet(dataInfo, \"TABLE_NAME\", tableName);
+    mapSet(dataInfo, \"BPID\", Bpid);
+    mapSet(dataInfo, \"DATABASE\", database);
+    listAdd(transResultSentData, dataInfo);
+    
+    debug(\"[addTransResultSentData] 추가: \" + tableName + \" | SN=\" + sn + \", IF_SEQ=\" + ifSeq);
+}
+
+/**
+ * 현재 저장된 전송 데이터 건수 반환
+ */
+int getTransResultSentDataCount() {
+    return listSize(transResultSentData);
+}
+
+// ==================== 응답 처리 후 상태 업데이트 ====================
+/**
+ * SAP 응답 처리 후 SELECT로 조회했던 데이터들의 상태를 최종 업데이트
+ * ✅ setReqBodyEX에서 저장한 transResultSentData를 기반으로 UPDATE 실행
+ * ✅ finalStatus에 따라 EAI_STATUS 변경:
+ *    - finalStatus = \"S\" → EAI_STATUS = \"S\" (성공)
+ *    - finalStatus = \"E\" → EAI_STATUS = \"R\" (실패 시 재전송 대상으로 복원)
+ * 
+ * @param finalStatus  최종 상태 (\"S\" = 성공, \"E\" = 실패)
+ * @param rtnCode      HTTP 응답 코드
+ * @param rtnMsg       응답 메시지
+ */
+void updateTransResultStatusE130(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateTransResultStatusE130\";
+    
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \", rtnCode: \" + rtnCode + \", rtnMsg: \" + rtnMsg);
+    
+    // setReqBodyEX에서 저장한 전역 데이터 가져오기
+    list<map<string, string>> dataList = transResultSentData;
+    
+    if(dataList == null || listSize(dataList) == 0) {
+        debug(\"[경고] 업데이트할 데이터가 없습니다.\");
+        debug(\"  → setReqBodyEX에서 transResultSentData에 데이터를 저장하지 않았거나\");
+        debug(\"  → 이미 초기화되었을 수 있습니다.\");
+        debug(\"========================================\");
+        return;
+    }
+    
+    // ✅ finalStatus에 따라 EAI_STATUS 값 결정
+    string eaiStatus = \"\";
+    if(finalStatus == \"S\") {
+        eaiStatus = \"S\";  // 성공 → S
+        debug(\"[처리 방침] SAP 전송 성공 → EAI_STATUS를 'S'로 업데이트\");
+    } else if(finalStatus == \"E\") {
+        eaiStatus = \"R\";  // 실패 → R (재전송 대상)
+        debug(\"[처리 방침] SAP 전송 실패 → EAI_STATUS를 'R'로 복원 (재전송 대상)\");
+    } else {
+        debug(\"[경고] 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        eaiStatus = \"R\";
+    }
+    
+    int totalCnt = listSize(dataList);
+    debug(\"[처리 대상] setReqBodyEX에서 SELECT한 \" + totalCnt + \"건\");
+    
+    int successCnt = 0;
+    int failCnt = 0;
+    int skipCnt = 0;
+    
+    // SELECT 결과를 기반으로 각 레코드 UPDATE
+    for(int i = 0; i < totalCnt; i++) {
+        map<string, string> data = listGet(dataList, i);
+        
+        string sn = mapGet(data, \"SN\");
+        string ifSeq = mapGet(data, \"IF_SEQ\");
+        string tableName = mapGet(data, \"TABLE_NAME\");
+        string bpid = mapGet(data, \"BPID\");
+        string database = mapGet(data, \"DATABASE\");
+        
+        debug(\"----------------------------------------\");
+        debug(\"[처리 중 \" + (i + 1) + \"/\" + totalCnt + \"]\");
+        debug(\"  TABLE: \" + tableName + \" | SN: \" + sn + \" | IF_SEQ: \" + ifSeq);
+        debug(\"  EAI_STATUS: \" + eaiStatus + \" (finalStatus: \" + finalStatus + \")\");
+        
+        // 필수 필드 검증
+        if(sn == null || strTrim(sn) == \"\" || 
+           ifSeq == null || strTrim(ifSeq) == \"\" ||
+           tableName == null || strTrim(tableName) == \"\") {
+            debug(\"[스킵] 필수 필드 누락\");
+            skipCnt = skipCnt + 1;
+            continue;
+        }
+        
+        // 테이블별 UPDATE 실행
+        try {
+            int rows = 0;
+            
+            if(tableName == \"OANEGO_IF\") {
+                // EAI_STATUS를 eaiStatus(S 또는 R)로 업데이트
+                rows = sqlPrepUpdate(SQL_EXIF004_OANEGO_UP, 
+                                    eaiStatus,    // EAI_STATUS (S 또는 R)
+                                    sn,           // WHERE SN = ?
+                                    ifSeq,        // AND IF_SEQ = ?
+                                    bpid,         // 추가
+                                    database);
+                
+            } else if(tableName == \"APPCOP_IF\") {
+                rows = sqlPrepUpdate(SQL_EXIF004_APPCOP_UP, 
+                                    eaiStatus, sn, ifSeq, database);
+                
+            } else if(tableName == \"PAYORD_IF\") {
+                rows = sqlPrepUpdate(SQL_EXIF004_PAYORD_UP, 
+                                    eaiStatus, sn, ifSeq, database);
+                
+            } else {
+                debug(\"[에러] 알 수 없는 TABLE_NAME: \" + tableName);
+                failCnt = failCnt + 1;
+                continue;
+            }
+            
+            // UPDATE 결과 확인
+            if(rows >= 0) {
+                if(rows > 0) {
+                    successCnt = successCnt + 1;
+                    debug(\"[성공] \" + tableName + \" 업데이트 완료 (\" + rows + \"건) → EAI_STATUS='\" + eaiStatus + \"'\");
+                } else {
+                    debug(\"[경고] 업데이트할 레코드가 없음 (rows=0)\");
+                    skipCnt = skipCnt + 1;
+                }
+            } else {
+                debug(\"[실패] \" + tableName + \" 업데이트 실패 (rows=\" + rows + \")\");
+                failCnt = failCnt + 1;
+            }
+            
+        } catch(ExceptionDetails e) {
+            debug(\"[예외] \" + tableName + \" | \" + e.message);
+            failCnt = failCnt + 1;
+        }
+    }
+    
+    // 최종 통계
+    debug(\"========================================\");
+    debug(\"[updateTransResultStatusE130] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"  EAI_STATUS 업데이트: '\" + eaiStatus + \"' (finalStatus: \" + finalStatus + \")\");
+    debug(\"  총 처리: \" + totalCnt + \"건\");
+    debug(\"  성공: \" + successCnt + \"건\");
+    debug(\"  실패: \" + failCnt + \"건\");
+    debug(\"  스킵: \" + skipCnt + \"건\");
+    debug(\"========================================\");
+    
+    // I/F 로그 저장
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    if(failCnt > 0) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = \"TransResult 상태 업데이트 실패 - 성공:\" + printIntPrettyFormat(successCnt) + \" 실패:\" + printIntPrettyFormat(failCnt);
+    } else {
+        if(finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.resultMsg = \"SUCCESS : TransResult 상태 업데이트 완료(S) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = \"TransResult SAP 전송 실패(R 복원) - 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        }
+    }
+    
+    ifData.resData = \"finalStatus=\" + finalStatus + \", eaiStatus=\" + eaiStatus + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[I/F 로그] saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    
+    // ✅ UPDATE 완료 후 전역 데이터 초기화 (다음 요청을 위해)
+    clearTransResultSentData();
+    debug(\"[초기화] UPDATE 완료 - 전역 데이터 초기화 (다음 요청 준비)\");
+}
+
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

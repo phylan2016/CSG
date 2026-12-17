@@ -1,0 +1,347 @@
+{
+  "Key": "DR1766470109134",
+  "Name": "APL_APSIF021",
+  "Type": "APL Code",
+  "Version": 11,
+  "Folder": "ModuleAPS_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleAPS_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleAPS_APL.APL_SQL_Functions;
+//import apl.ModuleAPS_APL.APL_SetReqBodyAPSIF021;
+import apl.Common_APL.APL_Func_Common;
+
+
+// Res 전송용 DB 데이터 정보
+map<string, string> fpRecvDbInfo = mapCreate(string, string);
+//string piCode = \"APS-IF0021\";
+
+
+// DB 정보 추가
+void addFpRecvDbInfo(string database) {
+    mapSet(fpRecvDbInfo, \"DATABASE\", database); 
+    debug(\"[addFpRecvDbSent] 추가: DATABASE = \" + database);  
+}
+
+// DB 정보 반환
+map<string, string> getFpRecvInfo() {
+ return fpRecvDbInfo;
+}
+
+// 초기화
+void clearFpRecvInfo() {
+    fpRecvDbInfo = mapCreate(string, string);
+    debug(\"[clearFpRecvInfo] 전역 데이터 초기화 완료\");
+}
+// ==================== APS-IF021 Request Body 생성 ====================
+bytearray setReqBodyAPSIF021(string wflNm, string instanceNm, string piCode, string dbname, string location) {
+    string methodNm = \"setReqBodyAPSIF021\";
+    
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    
+    bytearray ba;
+    string resultBody, database, errMsg = null, jsonString = null;
+    int statusCode = 200;
+    table tabData;    
+    
+    // I/F Log 관련 값 셋팅
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0, 6);
+    ifData.reqTime = reqDttm;
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+
+    // 요청 UDR 정의 (스키마명 변경)
+    ReqFpRecv reqUDR = udrCreate(ReqFpRecv);
+    list<ReqFpRecvItem> items = listCreate(ReqFpRecvItem);    
+    
+    try {
+        // DB조회
+//        database = getDbInfo(dbname, location);
+        database = getDbProfile(dbname, location, piCode);
+        addFpRecvDbInfo(database);
+        debug(\"[파라미터] dbname: \" + dbname + \", location: \" + location);
+        
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다. dbname: \" + dbname + \", location: \" + location;
+            debug(errMsg);
+            ifData.resultCode = \"E\";
+            ifData.resultMsg = errMsg;
+        } else {
+            // ========================================
+            // 1. PISTAT R → P UPDATE
+            // ========================================
+            debug(\"[\" + methodNm + \"] PISTAT R → P UPDATE 시작\");
+            try {
+                int rows = sqlPrepUpdate(
+                    SQL_APSIF021_UP, 
+                    piCode,
+                    \"P\",
+                    \"R\",
+                    database
+                );
+                
+                if (rows >= 0) {
+                    if (rows > 0) {
+                        debug(\"[\" + methodNm + \"] 성공: 업데이트 완료 (\" + rows + \"건) → PISTAT='P'\");
+                    } else {
+                        debug(\"[\" + methodNm + \"] 경고: 업데이트할 레코드가 없음 (rows=0)\");
+                    }
+                } else {
+                    debug(\"[\" + methodNm + \"] 실패: PISTAT='P' 업데이트 실패\");
+                }
+            } catch(ExceptionDetails e) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] pistat('R' -> 'P')UPDATE Error!! : \" + \"UPDATE 실행 오류 발생\";
+                debug(errMsg);
+                ifData.resultCode = \"E\";
+                ifData.resultMsg = errMsg;
+            }
+            
+            // ========================================
+            // 2. PISTAT = 'P' SELECT 
+            // ========================================
+            debug(\"[\" + methodNm + \"] PISTAT = 'P' SELECT 시작 \");
+            tabData = sqlPrepSelect(SQL_APSIF021_SEL, \"P\", database);
+            
+            if (tabData == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다\";
+                debug(debugMsg);
+            } else {
+                ifData.reqCnt = tableRowCount(tabData);
+                debug(\"[\" + methodNm + \"] 조회결과 : \" + ifData.reqCnt + \" 건 조회됨.\");
+                
+                for(int i=0; i<ifData.reqCnt; i++) {
+                    
+                    ReqFpRecvItem item = udrCreate(ReqFpRecvItem);
+                    item.apsvid = (string)tableGet(tabData, i, \"apsvid\");
+                    item.zseq = (string)tableGet(tabData, i, \"zseq\");
+                    item.matnr = (string)tableGet(tabData, i, \"matnr\");
+                    item.zz_style = (string)tableGet(tabData, i, \"zz_style\");
+                    item.groes = (string)tableGet(tabData, i, \"groes\");
+                    item.reswk = (string)tableGet(tabData, i, \"reswk\");
+                    item.farbpl = (string)tableGet(tabData, i, \"farbpl\");
+                    item.fline = (string)tableGet(tabData, i, \"fline\");
+                    item.werks = (string)tableGet(tabData, i, \"werks\");
+                    item.tarbpl = (string)tableGet(tabData, i, \"tarbpl\");
+                    item.tline = (string)tableGet(tabData, i, \"tline\");
+                    item.badat = (string)tableGet(tabData, i, \"badat\");
+                    item.seqnc = (string)tableGet(tabData, i, \"seqnc\");
+                    item.menge = toDouble(tableGet(tabData, i, \"menge\"));
+                    item.meins = (string)tableGet(tabData, i, \"meins\");
+                    item.ebeln = (string)tableGet(tabData, i, \"ebeln\");
+                    item.ebelp = (string)tableGet(tabData, i, \"ebelp\");
+                    item.zfgadt = (string)tableGet(tabData, i, \"zfgadt\");
+                    item.zfgaplant = (string)tableGet(tabData, i, \"zfgaplant\");
+                    item.fgaline = (string)tableGet(tabData, i, \"fgaline\");
+                    
+                    listAdd(items, item);
+                }
+                // 응답 UDR 구조
+                reqUDR.IT_INPUT = items;
+                
+                ifData.resultCode = \"S\";
+                ifData.resultMsg = \"Success\";
+            }
+            
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+        jsonString = null;
+    } else {
+        jsonString = jsonEncodeUdr(reqUDR);
+    }
+    
+    strToBA(ba, jsonString, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+
+
+// ==================== 소수점 자리 맞추는 함수 ====================
+double toDouble(any value) {
+    double result = 0.0;
+    if(value == null) {
+        return result;
+    }
+    string strValue = (string)value;
+    
+    if(strToDouble(result, strValue)) {
+        // 소수점 3자리 반올림
+        result = ((double)((long)(result * 1000.0 + 0.5))) / 1000.0;
+        // 범위 체크
+        if(result > 9999999999.999) {
+            debug(\"[경고] menge 범위 초과: \" + strValue);
+            result = 9999999999.999;
+        } else if(result < -9999999999.999) {
+            debug(\"[경고] menge 범위 미만: \" + strValue);
+            result = -9999999999.999;
+        }
+    } else {
+        debug(\"[경고] menge 변환 실패: \" + strValue);
+    }
+    return result;
+}
+
+
+
+// ==================== APS-IF021 응답 처리 및 상태 업데이트 ====================
+void updateFpRecvStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    string methodNm = \"updateFpRecvStatus\";
+    string errMsg = null;
+    
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 시작\");
+    debug(\"========================================\");
+    debug(\"[파라미터] finalStatus: \" + finalStatus + \", rtnCode: \" + rtnCode + \", rtnMsg: \" + rtnMsg);    
+    
+    map<string, string> dbInfo = getFpRecvInfo();
+    string database = mapGet(dbInfo, \"DATABASE\");
+
+    // finalStatus에 따라 PISTAT 값 결정
+    string piStat = \"\";
+    if (finalStatus == \"S\") {
+        piStat = \"S\";  // 성공
+        debug(\"[\" + methodNm + \"] 처리 방침: SAP 전송 성공 → PISTAT='S'로 업데이트\");
+    } else if (finalStatus == \"E\") {
+        piStat = \"R\";  // 실패 시 R로 복원 (재전송 대상)
+        errMsg = \"[\" + methodNm + \"] 처리 방침: SAP 전송 실패 → PISTAT='R'로 복원 (재전송 대상)\";
+        debug(errMsg);
+    } else {
+        debug(\"[\" + methodNm + \"] 경고: 알 수 없는 finalStatus: \" + finalStatus + \" → 기본값 'R' 사용\");
+        piStat = \"R\";
+    }
+    
+    // PIDATE, PITIME 생성
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    string piDate = strSubstring(reqDttm, 0, 8);    // YYYYMMDD
+    string piTime = strSubstring(reqDttm, 8, 14);   // HHMMSS
+    
+    int successCnt = 0;
+    int failCnt = 0;
+    try {
+        int rows = sqlPrepUpdate(
+            SQL_APSIF021_UP,
+            piCode,        // picode = ?
+            piStat,             // pistat = ?
+            \"P\",                // where절 조건
+            database
+        );
+            
+        // UPDATE 결과 확인
+        if (rows >= 0) {
+            if (rows > 0) {
+                successCnt = rows;
+                debug(\"[\" + methodNm + \"] 성공: csg.dro_mm_transfer_plan 업데이트 완료 (\" + rows + \"건) → PISTAT='\" + piStat + \"'\");
+            } else {
+                debug(\"[\" + methodNm + \"] 경고: 업데이트할 레코드가 없음 (rows=0)\");
+            }
+        } else {
+            failCnt = rows;
+            debug(\"[\" + methodNm + \"] 실패: csg.dro_mm_transfer_plan 업데이트 실패 (rows=\" + rows + \")\");
+        }
+            
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] 예외: csg.dro_mm_transfer_plan 업데이트 중 오류 발생\" + e.message;
+        debug(errMsg);
+        debug(\"  예외 메시지: \" + e.message);
+        debug(\"  스택 트레이스: \" + e.stackTrace);
+    }
+    
+        // 최종 통계
+    debug(\"========================================\");
+    debug(\"[\" + methodNm + \"] 완료\");
+    debug(\"----------------------------------------\");
+    debug(\"  PISTAT 업데이트: '\" + piStat + \"' (finalStatus: \" + finalStatus + \")\");
+    debug(\"  성공: \" + successCnt + \"건\");
+    debug(\"========================================\");
+    
+    // I/F 로그 저장
+/*
+    IfData_TI ifData = udrCreate(IfData_TI);
+    ifData.traceID = piDate + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(piDate, 0, 6);
+    ifData.reqTime = reqDttm;
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    if (failCnt > 0) {
+        ifData.resultCode = \"E\";
+        ifData.errorMsg = errMsg;
+        ifData.resultMsg = \"성공 :\" + printIntPrettyFormat(successCnt) + \" 실패 :\" + printIntPrettyFormat(failCnt);
+    } else {
+        if (finalStatus == \"S\") {
+            ifData.resultCode = \"S\";
+            ifData.errorMsg = errMsg;
+            ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(successCnt) + \"건 처리\";
+        } else {
+            ifData.resultCode = \"E\";
+            ifData.errorMsg = errMsg;             
+            ifData.resultMsg = \"FAILED : 총 \" + printIntPrettyFormat(successCnt) + \"건 PISTAT 복원\";
+        }
+    }
+    
+    ifData.resCnt = successCnt;
+    ifData.resData = \"finalStatus=\" + finalStatus + \", piStat=\" + piStat + \", rtnCode=\" + rtnCode + \", rtnMsg=\" + rtnMsg;
+    
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] I/F 로그 saveIfLog 결과: \" + rtn + \", traceID: \" + ifData.traceID);
+    
+    // UPDATE 완료 후 전역 데이터 초기화
+    clearFpRecvInfo();
+    debug(\"[\" + methodNm + \"] 초기화: UPDATE 완료 - 전역 데이터 초기화 (다음 요청 준비)\");
+    debug(\"========================================\");
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

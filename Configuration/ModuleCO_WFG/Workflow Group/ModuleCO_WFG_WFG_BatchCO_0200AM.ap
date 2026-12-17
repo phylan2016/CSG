@@ -1,0 +1,399 @@
+{
+  "Key": "DR1759358300473",
+  "Name": "WFG_BatchCO_0200AM",
+  "Type": "Workflow Group",
+  "Version": 3,
+  "Folder": "ModuleCO_WFG",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "member list": [
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 2,
+            "$Version": 2.0
+          },
+          "Workflow name": "DepMaster_HQ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 11,
+            "$Version": 2.0
+          },
+          "Workflow name": "DeptMaster_SH",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 8,
+            "$Version": 2.0
+          },
+          "Workflow name": "DepMaster_JJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 9,
+            "$Version": 2.0
+          },
+          "Workflow name": "DepMaster_RJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 7,
+            "$Version": 2.0
+          },
+          "Workflow name": "DepMaster_VJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 10,
+            "$Version": 2.0
+          },
+          "Workflow name": "DepMaster_QD",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 3,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmplMaster_HQ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 12,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmpMaster_SH",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 4,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmpMaster_JJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 5,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmpMaster_RJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 1,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmpMaster_VJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleCO_WFL",
+          "key": "DR1757917611180",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleCO_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1757917611180",
+            "INSTANCE_ID": 6,
+            "$Version": 2.0
+          },
+          "Workflow name": "EmpMaster_QD",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      }
+    ],
+    "group sched": {
+      "Dayplans, run": [
+        {
+          "Start t. o. d.": {
+            "Hour": 2,
+            "Minute": 0,
+            "Second": 0,
+            "$Version": 1.0
+          },
+          "Stop t. o. d. ": {
+            "Hour": -2147483648,
+            "Minute": -2147483648,
+            "Second": -2147483648,
+            "$Version": 1.0
+          },
+          "Interval hours": 0,
+          "Interval minutes": 0,
+          "Interval seconds": 0,
+          "Interval milli seconds": 0,
+          "Shall execute ": true,
+          "Start t. o. d seconds": 7200,
+          "Start t. o. d milli seconds": 7200000,
+          "Stop t. o. d seconds": -2147483648,
+          "$Type": "dr.DailyDP",
+          "$Version": 1.0
+        }
+      ],
+      "Dayplans, not run": [],
+      "$Version": 1.0
+    },
+    "max running": 0,
+    "delay": 0,
+    "primary type": "Realtime",
+    "exeSetting": {
+      "distributionType": "Round Robin",
+      "enabled": false,
+      "executionGroups": [],
+      "$Version": 1.0
+    },
+    "continuous exec": true,
+    "ecd": "",
+    "$Type": "dr.GroupData",
+    "$Version": 5.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from C:\\Project\\창신INC\\소스백업\\export_cqs.20260518_180000.zip"
+}

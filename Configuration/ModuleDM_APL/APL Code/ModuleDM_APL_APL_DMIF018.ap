@@ -1,0 +1,178 @@
+{
+  "Key": "DR1777272663839",
+  "Name": "APL_DMIF018",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Common;
+
+// ==================== DMIF018 Get MCS Code 응답 처리 메인 함수 ====================
+void processDMIF018(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {    
+    string methodNm = \"processDMIF018\";
+    
+    string strBody = baToStr(baBody, \"UTF-8\");
+    string piDate, piTime;
+    string piStat = \"S\";
+    table tab;
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+    string errMsg = null;
+    
+    // SOAP Envelope 키 변경
+    strBody = strREReplaceAll(strBody, \"\\\"SOAP-ENV:Envelope\\\"\", \"\\\"Envelope\\\"\");
+    strBody = strREReplaceAll(strBody, \"\\\"SOAP-ENV:Body\\\"\", \"\\\"Body\\\"\");
+    
+    debug(\"[\" + methodNm + \"] START | instanceNm: \" + instanceNm);
+    debug(\"[\" + methodNm + \"] Response Body: \" + strBody);    
+    
+    // I/F Log 관련 값 셋팅
+    dateToString(piDate, dateCreateNow(), \"yyyyMMdd\");
+    dateToString(piTime, dateCreateNow(), \"HHmmss\");
+
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    int rows, totalRows = 0, successCount, errorCount, skipCount;
+    
+    debug(\"[\" + methodNm + \"] JsonDecodeUdr로 변환 전 JSON String strBody ==> \" + strBody);
+    ResMscCodeGet res = udrCreate(ResMscCodeGet);
+    try {
+        jsonDecodeUdr(strBody, res, false);
+    } catch (ExceptionDetails e) {
+        errMsg = \"[\" + methodNm + \"] \" + \" 예외 | 오류: \" + e.message;
+        debug(errMsg);
+        piStat = \"E\";
+        saveIFErrLogWithData(null, null, piCode, piStat, errMsg, strBody);
+        return;
+    }
+    debug(\"[\" + methodNm + \"] ResMscCodeGet 변환 완료 ==> \" + res);
+    
+    // ========== ApplyItemResponse 추출 ==========
+    ResMscCodeGet_Envelope_Body_ApplyItemResponse udr = udrCreate(ResMscCodeGet_Envelope_Body_ApplyItemResponse);
+    
+    if(res != null && 
+       res.Envelope != null && 
+       res.Envelope.Body != null && 
+       res.Envelope.Body.ApplyItemResponse != null) {
+        
+        udr = res.Envelope.Body.ApplyItemResponse;
+        debug(\"[\" + methodNm + \"] ApplyItemResponse 추출 성공\");
+        
+    } else {
+        debug(\"[\" + methodNm + \"] SOAP Envelope 파싱 실패\");
+        debug(\"[\" + methodNm + \"] response: \" + res);
+        if(res != null) {
+            debug(\"[\" + methodNm + \"] response.Envelope: \" + res.Envelope);
+            if(res.Envelope != null) {
+                debug(\"[\" + methodNm + \"] response.Envelope.Body: \" + res.Envelope.Body);
+            }
+        }
+        
+        piStat = \"E\";
+        ifData.resultCode = piStat;
+        ifData.resultMsg  = \"SOAP Envelope Parse Error\";
+        ifData.resData = strBody;
+        int rtn = saveIfLog(ifData);
+        debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn);
+        debug(\"[\" + methodNm + \"] END | 파싱 실패로 종료\");
+        return;
+    }
+    
+    if(udr != null && udr.Result != null && udr.Result.Item != null) {
+        list<MscCodeGetItem> items = udr.Result.Item;
+        int itemCount = listSize(items);
+        debug(\"[\" + methodNm + \"] 처리할 아이템 수: \" + itemCount);
+        
+        for(int i = 0; i < itemCount; i++) {
+            MscCodeGetItem item = listGet(items, i);
+            try {
+                // 데이터 미 존재시만 Insert 요청
+//                tab = sqlPrepSelect(\"select count(1) from master.dmbs_mcs_mapping where pcx_mcs_cd = ?\", item._nike_mcs_number, \"Database_Profile.DB_POSTGRE_MESEDU\");
+                tab = sqlPrepSelect(\"select count(1) as cnt from master.dmbs_mcs_mapping where pcx_mcs_cd = ?\", item._nike_mcs_number, database);
+                // ==========  테이블 INSERT ==========
+//                 debug(\"[\" + methodNm + \"]  INSERT | mcs_cd: \" + item._nike_mcs_number + \"  item.modified_on : \" + item.modified_on);
+                if(tab != null ) {
+                        boolean noCount = (tableRowCount(tab) == 0 || ((int)tableGet(tab, 0, \"cnt\") == 0));
+
+                        if(noCount == true) {
+                        rows = sqlPrepUpdate(SQL_DMIF018, 
+                                             item._nike_mcs_number, item._nike_mcs_number, item.modified_on, item.created_on,
+                                             piCode, piDate, piTime, piStat,
+    //                                         \"Database_Profile.DB_POSTGRE_MESEDU\");
+                                             database);
+
+                        if(rows > 0) {
+                            successCount++; 
+        //                     debug(\"[\" + methodNm + \"] Header UPSERT 성공 | rows: \" );
+                        } else {
+        //                     debug(\"[\" + methodNm + \"] Header UPSERT 실패 | rows: \" );
+        //                     piStat = \"E\";
+                            errorCount++;   
+                        }
+                    } else {
+                        skipCount++;
+                    }
+                } else {
+                    skipCount++;
+                }
+                
+            } catch(ExceptionDetails e) {
+                errMsg = \"[\" + methodNm + \"] Header UPSERT 예외: \" + e.message;
+                debug(errMsg);
+                piStat = \"E\";
+                errorCount++;       
+            }
+        }
+
+        string resultMsg = \"총 \" + printIntPrettyFormat(itemCount) + \" 건\"
+                         + \" | 성공: \" + printIntPrettyFormat(successCount) + \" 건\" 
+                         + \" / 실패: \" + printIntPrettyFormat(errorCount) + \" 건\" 
+                         + \" / 제외: \" + printIntPrettyFormat(skipCount) + \" 건\";
+        debug(\"[\" + methodNm + \"] \" + resultMsg);
+
+        // I/F 로그 저장
+        if (piStat == \"E\") {
+            ifData.resultCode = piStat;
+            ifData.errorMsg = errMsg;
+            ifData.resultMsg  = \"Database Error : \" + resultMsg;
+        } else {
+            ifData.resultMsg = \"SUCCESS : \" + resultMsg;
+        }
+
+    } else {
+        piStat = \"E\";
+        errMsg = \"[\" + methodNm + \"] JSON 파싱 실패\";
+        debug(errMsg);
+        ifData.resultCode = piStat;
+        ifData.resultMsg  = \"JSON Parse Error or No Data\";    
+    }
+
+    ifData.resData = strBody;
+    int rtn = saveIfLog(ifData);
+    debug(\"[\" + methodNm + \"] saveIfLog 결과: \" + rtn + \" | traceID: \" + ifData.traceID);
+
+    debug(\"[\" + methodNm + \"] END | instanceNm: \" + instanceNm + \" | 최종 상태: \" + piStat);
+    return;    
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

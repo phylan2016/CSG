@@ -1,0 +1,182 @@
+{
+  "Key": "DR1777872335734",
+  "Name": "WFG_BatchDM_10Min",
+  "Type": "Workflow Group",
+  "Version": 4,
+  "Folder": "ModuleDM_WFG",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "member list": [
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleDM_WFL",
+          "key": "DR1758085031602",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleDM_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1758085031602",
+            "INSTANCE_ID": 17,
+            "$Version": 2.0
+          },
+          "Workflow name": "StationSet_VJ",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleDM_WFL",
+          "key": "DR1758085031602",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleDM_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1758085031602",
+            "INSTANCE_ID": 18,
+            "$Version": 2.0
+          },
+          "Workflow name": "StationSet_VJ2",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleDM_WFL",
+          "key": "DR1758085031602",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleDM_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1758085031602",
+            "INSTANCE_ID": 19,
+            "$Version": 2.0
+          },
+          "Workflow name": "StationSet_VJ3",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      },
+      {
+        "type": "Realtime workflow",
+        "config": {
+          "folder": "ModuleDM_WFL",
+          "key": "DR1758085031602",
+          "name": "WFL_Consumer",
+          "type": "Workflow",
+          "$Version": 1.0
+        },
+        "wf_instance_id": {
+          "System name": "",
+          "Template name": "ModuleDM_WFL.WFL_Consumer",
+          "Workflow key": {
+            "TEMPLATE_KEY": "DR1758085031602",
+            "INSTANCE_ID": 21,
+            "$Version": 2.0
+          },
+          "Workflow name": "ScrapReturn",
+          "Version": 0,
+          "dynamic": 0,
+          "$Version": 1.0
+        },
+        "prereq list": [],
+        "valid type": "Not Validated",
+        "is dynamic": false,
+        "$Version": 2.0
+      }
+    ],
+    "group sched": {
+      "Dayplans, run": [
+        {
+          "Start t. o. d.": {
+            "Hour": 0,
+            "Minute": 0,
+            "Second": 0,
+            "$Version": 1.0
+          },
+          "Stop t. o. d. ": {
+            "Hour": 23,
+            "Minute": 59,
+            "Second": 59,
+            "$Version": 1.0
+          },
+          "Interval hours": 0,
+          "Interval minutes": 10,
+          "Interval seconds": 600,
+          "Interval milli seconds": 600000,
+          "Shall execute ": true,
+          "Start t. o. d seconds": 0,
+          "Start t. o. d milli seconds": 0,
+          "Stop t. o. d seconds": 86399,
+          "$Type": "dr.DailyDP",
+          "$Version": 1.0
+        }
+      ],
+      "Dayplans, not run": [],
+      "$Version": 1.0
+    },
+    "max running": 0,
+    "delay": 0,
+    "primary type": "Realtime",
+    "exeSetting": {
+      "distributionType": "Round Robin",
+      "enabled": false,
+      "executionGroups": [],
+      "$Version": 1.0
+    },
+    "continuous exec": true,
+    "ecd": "",
+    "$Type": "dr.GroupData",
+    "$Version": 5.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

@@ -1,0 +1,167 @@
+{
+  "Key": "DR1774252680829",
+  "Name": "APL_SD_I_101",
+  "Type": "APL Code",
+  "Version": 14,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleSD.OpenApiSD;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleSD_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_WorkflowSet_Common;
+
+
+// SD-I-101 - Mercury PULL Carton master에 대한 응답 데이터 추출
+Response setRespSD_I_101(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespSD_I_101\";
+    
+    debug(\"[\" + methodNm + \"] start ========\");
+    string database, werks, matnr, fromDt, toDt, ebeln, ebelp;
+    string jsonString = null;
+    string errMsg = null;
+    date fromDTTM, toDTTM;
+    list<any> defaultLst = listCreate(any, 1);
+    int statusCode = 200;
+    table tab;
+    
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    // 응답 UDR 관련 Type 정의
+    Response resp = udrCreate(Response);
+    ResCartonInfoNav respUDR = udrCreate(ResCartonInfoNav);
+    ResCartonInfoNav_D d = udrCreate(ResCartonInfoNav_D);
+    ResCartonInfoNav_D_CartonInputToCartonInfoNav cartonInfoNav = udrCreate(ResCartonInfoNav_D_CartonInputToCartonInfoNav);
+    list<CartonInfoNavItem> results = listCreate(CartonInfoNavItem);
+
+    try {
+        // DB Data 조회하기
+        werks = CONST_VJ;
+        fromDt = (string)api.d.TargetData.FromDt;
+        toDt = (string)api.d.TargetData.ToDt;
+        strToDate(fromDTTM, fromDt, \"yyyyMMddHHmmss\");
+        strToDate(toDTTM, toDt, \"yyyyMMddHHmmss\");
+        dateToString(fromDt, fromDTTM, \"yyyy-MM-dd HH:mm:ss\");
+        dateToString(toDt, toDTTM, \"yyyy-MM-dd HH:mm:ss\");
+        matnr = (string)api.d.TargetData.Matnr;
+        if(matnr == null || strTrim(matnr) == \"\") matnr = \"%\";
+        
+//        database = getDbInfo(CONST_MERC, werks);
+        database = getDbProfile(CONST_MERCURY, werks, piCode);
+        if (database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            tab = sqlPrepSelect(SQL_SD_I_101, fromDt, toDt, matnr, database);
+            if (tab == null) {
+                statusCode = 500;
+                errMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"요청 건에 대한 데이터 조회 실패하였습니다.\";
+                debug(errMsg);
+            } else {
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" +  tableRowCount(tab) + \" 조회 됨.\");
+                ifData.resCnt = tableRowCount(tab);
+                for (int i = 0; i < tableRowCount(tab); i++) {
+                    CartonInfoNavItem result = udrCreate(CartonInfoNavItem);
+                    result.Matnr         = (string)tableGet(tab, i, \"Matnr\");
+                    result.Customer      = \"NIKE\";
+                    result.Werks         = werks;
+                    result.CrtnTyp       = (string)tableGet(tab, i, \"CrtnTyp\");
+                    result.Sortseq       = (string)(int)tableGet(tab, i, \"Sortseq\");
+                    result.Status        = (string)tableGet(tab, i, \"Status\");
+                    result.Sizedesc      = (string)tableGet(tab, i, \"Sizedesc\");
+                    result.CrtnTypInner  = (string)tableGet(tab, i, \"CrtnTypInner\");
+                    result.CrtnTypOvrd  = (string)tableGet(tab, i, \"CrtnTypOvrd\"); // 추가
+                    result.FfsCrtnDescMetric  = (string)tableGet(tab, i, \"FfsCrtnDescMetric\");
+                    result.FfsCrtnVolume  = (string)tableGet(tab, i, \"FfsCrtnVolume\");
+                    result.FfsCrtnVolumeUnit  = (string)tableGet(tab, i, \"FfsCrtnVolumeUnit\");
+                    result.FfsCrtnWeight  = (string)tableGet(tab, i, \"FfsCrtnWeight\");
+                    result.PackFactor    = (int)tableGet(tab, i, \"PackFactor\");
+                    result.NetNetWght    = (string)(float)tableGet(tab, i, \"NetNetWght\");
+                    result.NetWght       = (string)(float)tableGet(tab, i, \"NetWght\");
+                    result.GrossWght     = (string)(float)tableGet(tab, i, \"GrossWght\");
+                    result.WeightUnit    = (string)tableGet(tab, i, \"WeightUnit\");
+                    result.Upc           = (string)tableGet(tab, i, \"Upc\");
+                    result.OiaCartonSku  = \"NA\";
+                    result.MaraChngDttm  = (string)tableGet(tab, i, \"MaraChngDttm\");
+                    result.ChngDttm      = (string)tableGet(tab, i, \"ChngDttm\");
+                    result.SvrSetupDttm  = (string)tableGet(tab, i, \"SvrSetupDttm\");
+
+                    listAdd(results, result);
+                }
+
+                // 최종 응답데이터
+                cartonInfoNav.results = results;
+                d.Matnr = \"\";
+                d.Sortseq = \"\";
+                d.CartonInputToCartonInfoNav = cartonInfoNav;
+                respUDR.d = d;
+                ifData.resultMsg = \"SUCCESS : 총 \" + printIntPrettyFormat(ifData.resCnt) + \" 건 처리\";
+            }
+        }
+    } catch (ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+
+    // 에러 발생 시
+    if (errMsg != null) {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+
+        respUDR.resMsg = errMsg;
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+    } else {
+        mapSet(resp.headers, \"Content-Type\", [\"application/json\"]);
+        jsonString = jsonEncodeUdr(respUDR);
+        resp.body = jsonString;
+        resp.openAPIUDR = respUDR;
+        
+        ifData.resData = jsonString;
+    }
+    // Audit 및 I/F Log
+    int rtn = saveIfLog(ifData); 
+    
+    resp.statusCode = statusCode;
+    loggingData(null, null, null, \"[\" + methodNm + \"] 응답UDR resp ==> \",  resp);
+    debug(\"[\" + methodNm + \"] end ========\");
+    return resp;
+}",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

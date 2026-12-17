@@ -1,0 +1,100 @@
+{
+  "Key": "DR1783406641691",
+  "Name": "System_Dependency",
+  "Type": "APL Code",
+  "Version": 20,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+//import apl.Database_APL.APL_DB_Constraints;
+
+
+final string SYSTEM_MODE = \"P\";
+final string SYSTEM_TYPE = \"PROD\";
+final string ALARM_MAIL_SEND = \"Y\";
+final string SAVE_ERROR_LOG = \"Y\";
+final string SYSTEM_NAME = \"DRPROD01\";
+
+
+// Workflow 내 SAP URL을 다른 시스템(품질 혹은 운영)과 연동할지 판별
+string  changeToOtherSystemMode(string mdlName, string wfName, string instName, string sap_client) {
+    string result = null;
+
+    return result;
+}
+
+
+
+// mdlName, wflName, instName은 Python에만 적용되고 있음.
+// APL Code에서의 DB 정보 변경할 때는 piCode를 정의해야 함.
+// APL 코드는 Workflow Name, Instance Name 값을 전달하지 않으므로, piCode 만으로 MESEDU DB 사용 여부 판별해야 함.
+boolean changeToMESEDU(string mdlName, string wflName, string instName, string piCode) {
+    boolean flag = false;
+
+    return flag;
+}
+
+// 기본 설정된 DB 외의 다른 DB 접속 정보를 사용할지 판별
+string changeToOtherDBName(string mdlName, string wflName, string instName, string piCode) {
+    string dbname = null;
+
+    return dbname;
+}
+
+// APL에서 사용되는 메도스이며, 다른 Profile을 사용할지 판별
+string changeToOtherProfile(string system, string factory, string piCode) {
+    string profile = null;
+
+    return profile;
+}
+
+// Factory 정보를 변경할지 판별
+string changeToOtherFactory(string system, string factory, string piCode) {
+    string new_factory = factory;
+    
+    return new_factory;
+}
+
+
+
+// 시스템 별 Customized DB Info 정보 설정
+string getCustomizedDbInfo(string system, string factory, string dbProfile) {
+    string new_profile = dbProfile;
+
+    return new_profile;
+}
+
+// 시스템 별 Customized JDBC Conn Str 정보 설정
+string getCustomizedJdbcConnStr(string system, string factory, string connStr) {
+    string new_connStr = connStr;
+
+    return new_connStr;
+}
+
+
+// DR 송/수신 로그를 debug 로그 파일에 기록
+void traceLogData(string wfName, string instName, string sap_client, string title, any data) {
+    if(getTraceSet() == true) {
+        debug(title + data);
+    }
+}
+
+boolean getTraceSet() {
+    return true;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

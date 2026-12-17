@@ -1,0 +1,1275 @@
+{
+  "Key": "DR1765498524913",
+  "Name": "OpenApiAPS",
+  "Type": "Open API Profile",
+  "Version": 16,
+  "Folder": "ModuleAPS",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: APS Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared APS Module API specifications.
+paths:
+  /DR/APS/GmpRecv:
+    $ref: \"./GmpRecv.yaml#/paths/~1DR~1APS~1GmpRecv\"
+  /DR/APS/GmpSrv:
+    $ref: \"./GmpSrv.yaml#/paths/~1DR~1APS~1GmpSrv\"
+  /DR/APS/PlanDeepSrv:
+    $ref: \"./PlanDeepSrv.yaml#/paths/~1DR~1APS~1PlanDeepSrv\"
+  /DR/APS/FpRecv:
+    $ref: \"./FpRecv.yaml#/paths/~1DR~1APS~1FpRecv\"
+  /DR/APS/FPInputToInfoNav:
+    $ref: \"./FPInputToInfoNav.yaml#/paths/~1DR~1APS~1FPInputToInfoNav\"
+  # MM MP ROH Send
+  /DR/APS/MmMpRohSend:
+    $ref: \"./MmMpRohSend.yaml#/paths/~1DR~1APS~1MmMpRohSend\"
+  # APSIF046 Work Center Calendar Form APS I/F
+  /DR/APS/WcInfoSet:
+    $ref: \"./WcInfoSet.yaml#/paths/~1DR~1APS~1WcInfoSet\"
+  # PLMIF001 PLM Resource Plan Receive Form APS I/F
+  /DR/APS/PlmResourcePlan:
+    $ref: \"./PlmResourcePlan.yaml#/paths/~1DR~1APS~1PlmResourcePlan\"
+  # APSIF070
+  /DR/APS/PutGmpInfoRecv:
+    $ref: \"./PutGmpInfoRecv.yaml#/paths/~1DR~1APS~1PutGmpInfoRecv\"
+  /DR/PULSE:
+    $ref: \"./Pulse.yaml#/paths/~1DR~1PULSE\"
+  /DR/APS/ProductMaster:
+    $ref: \"./ProductMaster.yaml#/paths/~1DR~1APS~1ProductMaster\"
+  /DR/APS/ScoOrderRecv:
+    $ref: \"./ScoOrderRecv.yaml#/paths/~1DR~1APS~1ScoOrderRecv\"",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "FPInputToInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/FPInputToInfoNav:\r
+    post:\r
+      summary: SD-I-170_get_FP_from_APS_ODATA\r
+      description: SD-I-170_get_FP_from_APS_ODATA\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFPInputToInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFPInputToInfoNav'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqFPInputToInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            FPInputToInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ReqFPInputToInfoNavItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResFPInputToInfoNav:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(results)\r
+    ReqFPInputToInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        ZzEbeln:\r
+          type: string\r
+        ZzEbelp:\r
+          type: string\r
+        PlanDate:\r
+          type: string\r
+        StartDate:\r
+          type: string\r
+        EndDate:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Kwmeng:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        FgaLine:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "FpRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/FpRecv:\r
+    post:\r
+      summary: APS-IF021 반제품 이동계획 전송\r
+      description: 반제품 이동계획 전송\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFpRecv'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFpRecv'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqFpRecv:\r
+      type: object\r
+      properties:\r
+        IT_INPUT:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqFpRecvItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResFpRecv:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(IT_INPUT)\r
+    ReqFpRecvItem:\r
+      type: object\r
+      properties:\r
+        apsvid:\r
+          type: string\r
+        zseq:\r
+          type: string\r
+        matnr:\r
+          type: string\r
+        zz_style:\r
+          type: string\r
+        groes:\r
+          type: string\r
+        reswk:\r
+          type: string\r
+        farbpl:\r
+          type: string\r
+        fline:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        tarbpl:\r
+          type: string\r
+        tline:\r
+          type: string\r
+        badat:\r
+          type: string\r
+        uzeit:\r
+          type: string\r
+        seqnc:\r
+          type: string\r
+        menge:\r
+          type: double\r
+        meins:\r
+          type: string\r
+        ebeln:\r
+          type: string\r
+        ebelp:\r
+          type: string\r
+        zfgadt:\r
+          type: string\r
+        zfgaplant:\r
+          type: string\r
+        fgaline:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GmpRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/GmpRecv:\r
+    post:\r
+      summary: APS-IF023 Interface API\r
+      description: 원자재 소요량 전송\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGmpRecv'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGmpRecv'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqGmpRecv:\r
+      type: object\r
+      properties:\r
+        IT_INPUT:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqGmpRecvItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResGmpRecv:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(IT_INPUT)\r
+    ReqGmpRecvItem:\r
+      type: object\r
+      properties:\r
+        apsvid:\r
+          type: string\r
+        zseq:\r
+          type: string\r
+        matnr:\r
+          type: string\r
+        zz_style:\r
+          type: string\r
+        groes:\r
+          type: string\r
+        zsizeind:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        arbpl:\r
+          type: string\r
+        badat:\r
+          type: string\r
+        menge:\r
+          type: double\r
+        meins:\r
+          type: string\r
+        ebeln:\r
+          type: string\r
+        ebelp:\r
+          type: string\r
+        zfgadt:\r
+          type: string\r
+        zfgaplant:\r
+          type: string\r
+        fgaline:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GmpSrv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/GmpSrv:\r
+    post:\r
+      summary: EP-IF010 Interface API\r
+      description: GMP 4개월 생산계획 \r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGmpSrv'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGmpSrv'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqGmpSrv:\r
+      type: object\r
+      properties:\r
+        Zerdat:\r
+          type: string\r
+        HeaderToItem:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqGmpSrvItem'\r
+        HeaderToReturn:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqGmpSrvReturn'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResGmpSrv:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+              \r
+    # 요청데이터(HeaderToItem)\r
+    ReqGmpSrvItem:\r
+      type: object\r
+      properties:\r
+        Zerdat:\r
+          type: string\r
+        Zseq:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        ZfunclocLine:\r
+          type: string\r
+        ZplanStartDate:\r
+          type: string\r
+        Partner:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Mtart:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+          \r
+    # 요청데이터(HeaderToItem)\r
+    ReqGmpSrvReturn:\r
+      type: object\r
+      properties:\r
+        Zerdat:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "MmMpRohSend.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/MmMpRohSend:\r
+    post:\r
+      summary: MM MP ROH Send Interface API\r
+      description: MM MP ROH Send\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqMmMpRohSend'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResMmMpRohSend'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqMmMpRohSend:\r
+      type: object\r
+      properties:\r
+        IT_INPUT:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqMmMpRohSendItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResMmMpRohSend:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(IT_INPUT)\r
+    ReqMmMpRohSendItem:\r
+      type: object\r
+      properties:\r
+        vbeln:\r
+          type: string\r
+#        posnr:\r
+#          type: string\r
+#        parent_matnr:\r
+#          type: string\r
+        roh_matnr:\r
+          type: string\r
+        badat:\r
+          type: string\r
+        apsid:\r
+          type: string\r
+        werks:\r
+          type: string\r
+        auart:\r
+          type: string\r
+        zz_style:\r
+          type: string\r
+        menge:\r
+          type: double\r
+        meins:\r
+          type: string\r
+        zz_buy_date:\r
+          type: string\r
+        zebeln:\r
+          type: string\r
+        zebelp:\r
+          type: string\r
+        roh_menge:\r
+          type: double\r
+        roh_meins:\r
+          type: string\r
+#        arbpl:\r
+#          type: string\r
+#        dispo:\r
+#          type: string\r
+        num_flag:\r
+          type: string\r
+        reason_cd:\r
+          type: string\r
+        apsid_seq:\r
+          type: double\r
+        sobsl:\r
+          type: string\r
+        picode:\r
+          type: string\r
+        pistat:\r
+          type: string\r
+        pidate:\r
+          type: string\r
+        pitime:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PlanDeepSrv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/PlanDeepSrv:\r
+    post:\r
+      summary: APSIFPO01 APS연속생산PO개념\r
+      description: 연속생산PO개념\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: \"#/components/schemas/ReqPlanDeepSrv\"\r
+      responses:\r
+        \"200\":\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: \"#/components/schemas/ResPlanDeepSrv\"\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqPlanDeepSrv:\r
+      type: object\r
+      properties:\r
+        PlanHeadSet:\r
+          type: array\r
+          items:\r
+            $ref: \"#/components/schemas/PlanHeadSetItem\"\r
+        PlanDetailSet:\r
+          type: array\r
+          items:\r
+            $ref: \"#/components/schemas/PlanDetailSetItem\"\r
+        PegInfoSet:\r
+          type: array\r
+          items:\r
+            $ref: \"#/components/schemas/PegInfoSetItem\"\r
+        PrtInfoSet:\r
+          type: array\r
+          items:\r
+            $ref: \"#/components/schemas/PrtInfoSetItem\"\r
+        DemInfoSet:\r
+          type: array\r
+          items:\r
+            $ref: \"#/components/schemas/DemInfoSetItem\"\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPlanDeepSrv:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(PlanHeadSet)\r
+    PlanHeadSetItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Podt:\r
+          type: string\r
+        Poseq:\r
+          type: string\r
+        Ptype:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Lgort:\r
+          type: string\r
+        Auart:\r
+          type: string\r
+        Zgubn:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Psttr:\r
+          type: string\r
+        Pedtr:\r
+          type: string\r
+        Gsuzs:\r
+          type: string\r
+        Gluzs:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Stlal:\r
+          type: string\r
+        Xmnga:\r
+          type: string\r
+        Zext01:\r
+          type: string\r
+        Zext02:\r
+          type: string\r
+        Zext03:\r
+          type: string\r
+\r
+    # 요청데이터(PlanDetailSet)\r
+    PlanDetailSetItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Plndt:\r
+          type: string\r
+        Pseqe:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Mcs:\r
+          type: string\r
+        Color:\r
+          type: string\r
+        Psttr:\r
+          type: string\r
+        Pedtr:\r
+          type: string\r
+        Zdseq:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        Zch04:\r
+          type: string\r
+        Zmold:\r
+          type: string\r
+        Bstmi:\r
+          type: string\r
+\r
+    # 요청데이터(PegInfoSet)\r
+    PegInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Plndt:\r
+          type: string\r
+        Pseqe:\r
+          type: string\r
+        Zdpeg:\r
+          type: string\r
+        Menge:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Znmenge:\r
+          type: string\r
+        Znwerks:\r
+          type: string\r
+        Znarbpl:\r
+          type: string\r
+        Zvendor_yn:\r
+          type: string\r
+\r
+    # 요청데이터(PrtInfoSet)\r
+    PrtInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Plndt:\r
+          type: string\r
+        Pseqe:\r
+          type: string\r
+        Usr00:\r
+          type: string\r
+        Psnfh:\r
+          type: string\r
+        Patnr:\r
+          type: string\r
+        Equnr:\r
+          type: string\r
+        Ctime:\r
+          type: string\r
+        Pim:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+\r
+    # 요청데이터(DemInfoSet)\r
+    DemInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Poid:\r
+          type: string\r
+        Apsid:\r
+          type: string\r
+        Plndt:\r
+          type: string\r
+        Pseqe:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Auart:\r
+          type: string\r
+        Augru:\r
+          type: string\r
+        Ogac:\r
+          type: string\r
+        Gac:\r
+          type: string\r
+        Style:\r
+          type: string\r
+        ZsizeT:\r
+          type: string\r
+        Fwerk:\r
+          type: string\r
+        Fline:\r
+          type: string\r
+        Fdate:\r
+          type: string\r
+        Full_yn:\r
+          type: string\r
+        Farbpl:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PlmResourcePlan.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/PlmResourcePlan:\r
+    get:\r
+      summary: PLMIF001 PLM Resource Plan Receive Interface API\r
+      description: PLM Resource Plan Receive정보를 paging 처리하여 응답\r
+      parameters:\r
+        - name: offset\r
+          in: query\r
+          description: \"건너뛸 레코드 수 (시작 지점)\"\r
+          required: false\r
+          schema:\r
+            type: integer\r
+            default: 0\r
+            example: 20\r
+        - name: limit\r
+          in: query\r
+          description: \"한 페이지에 표시할 레코드 수\"\r
+          required: false\r
+          schema:\r
+            type: integer\r
+            default: 10\r
+            maximum: 100\r
+            example: 10\r
+        - name: werks\r
+          in: query\r
+          description: \"플랜트 코드\"\r
+          required: true\r
+          schema:\r
+            type: string\r
+            example: \"C200\"\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPlmResourcePlan'\r
+        '400':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPlmResourcePlan'\r
+        '500':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPlmResourcePlan'\r
+\r
+components:\r
+  schemas:\r
+# 응답 전체 구조\r
+    ResPlmResourcePlan:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            TotalCount:\r
+              type: integer\r
+              description: \"조건에 맞는 전체 데이터 건수\"\r
+              example: 1250\r
+            Offset:\r
+              type: integer\r
+              example: 20\r
+            Limit:\r
+              type: integer\r
+              example: 10\r
+            PlmResourcePlan:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/PlmResourcePlanItem'\r
+  \r
+    # 개별 데이터 항목 구조\r
+    PlmResourcePlanItem:\r
+      type: object\r
+      properties:\r
+        Apsid:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        OperationCode:\r
+          type: string\r
+        SubOperationCode:\r
+          type: string\r
+        Building:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Line:\r
+          type: string\r
+        MachinePrt:\r
+          type: string\r
+        FromDate:\r
+          type: string\r
+        ToDate:\r
+          type: string\r
+        Company:\r
+          type: string\r
+        ResourceType:\r
+          type: string\r
+        OverShortType:\r
+          type: string\r
+        RetainQty:\r
+          type: number\r
+        ActualQty:\r
+          type: number\r
+        RequiredQty:\r
+          type: number\r
+        standardDailyCapa:\r
+          type: number\r
+        RequiredDailyCapa:\r
+          type: number\r
+        CaoaAdjust:\r
+          type: number",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ProductMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/ProductMaster:\r
+    post:\r
+      summary: 'APS-IF0065 Get Product Master'\r
+      description: 'APS-IF0065 Get Product Master 결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqProductMaster'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResProductMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqProductMaster:\r
+      type: object\r
+      properties:\r
+        modifiedOn:\r
+          type: string\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+          \r
+    # 응답데이터 구조 정의\r
+    ResProductMaster:\r
+      type: object\r
+      properties:\r
+        page:\r
+          type: string\r
+        size:\r
+          type: string\r
+        totalCount:\r
+          type: integer\r
+        data:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ProductMasterItem'\r
+\r
+   # 데이터 Item 구조\r
+    ProductMasterItem:\r
+      type: object\r
+      properties:\r
+        _product_code:\r
+          type: string\r
+        _prod_factory:\r
+          type: string\r
+        _br_prod_desc:\r
+          type: string\r
+        _br_category:\r
+          type: string\r
+        _br_dev_season:\r
+          type: string\r
+        _br_dev_style:\r
+          type: string\r
+        _br_dev_year:\r
+          type: string\r
+        classification:\r
+          type: string\r
+        _model_id:\r
+          type: string\r
+        _IPW:\r
+          type: string\r
+        created_on:\r
+          type: string\r
+        modified_on:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PutGmpInfoRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/PutGmpInfoRecv:\r
+    post:\r
+      summary: APS-IF070 Interface API\r
+      description: 공정중 외주 Inforecord 전송\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPutGmpInfoRecv'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPutGmpInfoRecv'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPutGmpInfoRecv:\r
+      type: object\r
+      properties:\r
+        IT_INPUT:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqPutGmpInfoRecvItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPutGmpInfoRecv:\r
+      type: object\r
+      properties:\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(IT_INPUT)\r
+    ReqPutGmpInfoRecvItem:\r
+      type: object\r
+      properties:\r
+        IfId:\r
+          type: integer\r
+          format: int32\r
+        Plant:\r
+          type: string\r
+        VendorCode:\r
+          type: string\r
+        Material:\r
+          type: string\r
+        RoutingNo:\r
+          type: string\r
+        Uom:\r
+          type: string\r
+        UnitPrice:\r
+          type: number\r
+          format: double\r
+        Currency:\r
+          type: string\r
+        LeadTime:\r
+          type: integer\r
+          format: int32\r
+        DeleteYn:\r
+          type: string\r
+        ValidFrom:\r
+          type: string\r
+        ValidTo:\r
+          type: string\r
+        PeriodUnitPrice:\r
+          type: number\r
+          format: double\r
+        CreateDate:\r
+          type: string\r
+        CreateTime:\r
+          type: string\r
+        PiCode:\r
+          type: string\r
+        PiStat:\r
+          type: string\r
+        PiDate:\r
+          type: string\r
+        PiTime:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ScoOrderRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/ScoOrderRecv:\r
+    post:\r
+      summary: \"APS-IF0071 SCO Order APS to MM\"\r
+      description: \"SAP Action: /sap/opu/odata4/sap/zmm_sco_ord_recv_sb/srvd_a2x/sap/zmm_sco_ord_recv_srv/0001/ZMM_I_SCO_ORD_RECV0/SAP__self.put_sco_order\"\r
+      requestBody:\r
+        content:\r
+          \"application/json\":\r
+            schema:\r
+              \"$ref\": \"#/components/schemas/APSIF071Request\"\r
+      responses:\r
+        \"200\":\r
+          description: \"Read MSGTY and ET_OUTPUT; HTTP 200 alone does not imply success.\"\r
+          content:\r
+            \"application/json\":\r
+              schema:\r
+                \"$ref\": \"#/components/schemas/APSIF071Response\"\r
+components:\r
+  schemas:\r
+    APSIF071Header:\r
+      type: \"object\"\r
+      properties:\r
+        scoid:\r
+          type: \"string\"\r
+        plndt:\r
+          type: \"string\"\r
+        pseqe:\r
+          type: \"string\"\r
+        ptype:\r
+          type: \"string\"\r
+        zoutdat_s:\r
+          type: \"string\"\r
+        zoutdat_e:\r
+          type: \"string\"\r
+        werks:\r
+          type: \"string\"\r
+        matnr:\r
+          type: \"string\"\r
+        lifnr:\r
+          type: \"string\"\r
+        menge:\r
+          type: \"number\"\r
+          format: \"double\"\r
+        meins:\r
+          type: \"string\"\r
+        xmnga:\r
+          type: \"number\"\r
+          format: \"double\"\r
+    APSIF071Detail:\r
+      type: \"object\"\r
+      properties:\r
+        scoid:\r
+          type: \"string\"\r
+        dyseq:\r
+          type: \"string\"\r
+        plndt:\r
+          type: \"string\"\r
+        pseqe:\r
+          type: \"string\"\r
+        zoutdat:\r
+          type: \"string\"\r
+        zindat:\r
+          type: \"string\"\r
+        werks:\r
+          type: \"string\"\r
+        menge:\r
+          type: \"number\"\r
+          format: \"double\"\r
+        meins:\r
+          type: \"string\"\r
+    APSIF071Peg:\r
+      type: \"object\"\r
+      properties:\r
+        scoid:\r
+          type: \"string\"\r
+        dyseq:\r
+          type: \"string\"\r
+        plndt:\r
+          type: \"string\"\r
+        pseqe:\r
+          type: \"string\"\r
+        zdpeg:\r
+          type: \"string\"\r
+        peg_qty:\r
+          type: \"number\"\r
+          format: \"double\"\r
+          nullable: true\r
+        peg_uom:\r
+          type: \"string\"\r
+        zdpeg_plant:\r
+          type: \"string\"\r
+        zdpeg_wc:\r
+          type: \"string\"\r
+        pd_werks:\r
+          type: \"string\"\r
+        pd_arbpl:\r
+          type: \"string\"\r
+    APSIF071Request:\r
+      type: \"object\"\r
+      properties:\r
+        IT_HEADER:\r
+          type: \"array\"\r
+          items:\r
+            \"$ref\": \"#/components/schemas/APSIF071Header\"\r
+        IT_DETAIL:\r
+          type: \"array\"\r
+          items:\r
+            \"$ref\": \"#/components/schemas/APSIF071Detail\"\r
+        IT_PEG:\r
+          type: \"array\"\r
+          items:\r
+            \"$ref\": \"#/components/schemas/APSIF071Peg\"\r
+    APSIF071Rejected:\r
+      type: \"object\"\r
+      properties:\r
+        tabnm:\r
+          type: \"string\"\r
+        scoid:\r
+          type: \"string\"\r
+        dyseq:\r
+          type: \"string\"\r
+        plndt:\r
+          type: \"string\"\r
+        pseqe:\r
+          type: \"string\"\r
+        zdpeg:\r
+          type: \"string\"\r
+        msgtx:\r
+          type: \"string\"\r
+    APSIF071Result:\r
+      type: \"object\"\r
+      properties:\r
+        MSGTY:\r
+          type: \"string\"\r
+        MSGTX:\r
+          type: \"string\"\r
+        ET_OUTPUT:\r
+          type: \"array\"\r
+          items:\r
+            \"$ref\": \"#/components/schemas/APSIF071Rejected\"\r
+    APSIF071Response:\r
+      type: \"object\"\r
+      properties:\r
+        value:\r
+          type: \"array\"\r
+          items:\r
+            \"$ref\": \"#/components/schemas/APSIF071Result\"",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "WcInfoSet.yaml",
+        "fileContent": "paths:\r
+  /DR/APS/WcInfoSet:\r
+    post:\r
+      summary: APSIF046 Work Center Calendar Form APS I/F Interface API\r
+      description: Work Center Calendar Form APS I/F\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqWcInfoSet'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResWcInfoSet'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqWcInfoSet:\r
+      type: object\r
+      properties:\r
+        WcInfoSet:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqWcInfoSetItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResWcInfoSet:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        results:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ReqWcInfoSetItem'\r
+\r
+    # 요청데이터(IT_INPUT)\r
+    ReqWcInfoSetItem:\r
+      type: object\r
+      properties:\r
+        Werks:\r
+          type: string\r
+        Zifdate:\r
+          type: string\r
+        Zdseq:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Budat:\r
+          type: string\r
+        Nosht:\r
+          type: string\r
+        Shift:\r
+          type: string\r
+        Hoday:\r
+          type: string\r
+        Begzt:\r
+          type: string\r
+        Endzt:\r
+          type: string\r
+        Zbszt:\r
+          type: string\r
+        Zbezt:\r
+          type: string",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

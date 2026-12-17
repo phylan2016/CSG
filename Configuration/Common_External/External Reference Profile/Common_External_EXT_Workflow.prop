@@ -1,0 +1,612 @@
+{
+  "Key": "DR1780903467817",
+  "Name": "EXT_Workflow",
+  "Type": "External Reference Profile",
+  "Version": 22,
+  "Folder": "Common_External",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Wf Param Profile Type Data": {
+      "File Location": "config/workflow.prop",
+      "Property List": [
+        {
+          "Local Key": "SAP_APS_USER",
+          "Property File Key": "SAP_APS_USER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_APS_PASSWD",
+          "Property File Key": "SAP_APS_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_HTTP_BASE_URL",
+          "Property File Key": "SAP_HTTP_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_LOADBALANCE_BASE_URL",
+          "Property File Key": "SAP_LOADBALANCE_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_DM_USER",
+          "Property File Key": "SAP_DM_USER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_DM_PASSWD",
+          "Property File Key": "SAP_DM_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_BASE_URL",
+          "Property File Key": "DMC_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_CLIENT_ID",
+          "Property File Key": "DMC_CLIENT_ID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_DATABASE",
+          "Property File Key": "DMC_DATABASE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_GRANT_TYE",
+          "Property File Key": "DMC_GRANT_TYE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_SCOPE",
+          "Property File Key": "DMC_SCOPE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_USERNAME",
+          "Property File Key": "DMC_USERNAME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_PASSWD",
+          "Property File Key": "DMC_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DMC_TOKEN_URI",
+          "Property File Key": "DMC_TOKEN_URI",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_BASE_URL",
+          "Property File Key": "PLM_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_CLIENT_ID",
+          "Property File Key": "PLM_CLIENT_ID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_DATABASE",
+          "Property File Key": "PLM_DATABASE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_GRANT_TYE",
+          "Property File Key": "PLM_GRANT_TYE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_SCOPE",
+          "Property File Key": "PLM_SCOPE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_USERNAME",
+          "Property File Key": "PLM_USERNAME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_PASSWD",
+          "Property File Key": "PLM_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "PLM_TOKEN_URI",
+          "Property File Key": "PLM_TOKEN_URI",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_CLIENT_SET",
+          "Property File Key": "SAP_CLIENT_SET",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF001_VJ_FILTER",
+          "Property File Key": "DM_IF001_VJ_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF001_VJ2_FILTER",
+          "Property File Key": "DM_IF001_VJ2_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF001_VJ3_FILTER",
+          "Property File Key": "DM_IF001_VJ3_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF002_FILTER",
+          "Property File Key": "DM_IF002_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF003_VJ_FILTER",
+          "Property File Key": "DM_IF003_VJ_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF003_VJ2_FILTER",
+          "Property File Key": "DM_IF003_VJ2_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF003_VJ3_FILTER",
+          "Property File Key": "DM_IF003_VJ3_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF005_FILTER",
+          "Property File Key": "DM_IF005_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF009_FILTER",
+          "Property File Key": "DM_IF009_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF010_FILTER",
+          "Property File Key": "DM_IF010_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF013_FILTER",
+          "Property File Key": "DM_IF013_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF014_FILTER",
+          "Property File Key": "DM_IF014_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF020_VJ_FILTER",
+          "Property File Key": "DM_IF020_VJ_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF020_VJ2_FILTER",
+          "Property File Key": "DM_IF020_VJ2_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF020_VJ3_FILTER",
+          "Property File Key": "DM_IF020_VJ3_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF023_FILTER",
+          "Property File Key": "DM_IF023_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF024_FILTER",
+          "Property File Key": "DM_IF024_FILTER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_100_TARGETDATA_YMD",
+          "Property File Key": "SD_I_100_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_140_TARGETDATA_F_TIME",
+          "Property File Key": "SD_I_140_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_140_TARGETDATA_T_TIME",
+          "Property File Key": "SD_I_140_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_140_TARGETDATA_YMD",
+          "Property File Key": "SD_I_140_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_090_TARGETDATA_F_TIME",
+          "Property File Key": "SD_I_090_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_090_TARGETDATA_T_TIME",
+          "Property File Key": "SD_I_090_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_090_TARGETDATA_YMD",
+          "Property File Key": "SD_I_090_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_110_TARGETDATA_F_TIME",
+          "Property File Key": "SD_I_110_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_110_TARGETDATA_T_TIME",
+          "Property File Key": "SD_I_110_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_110_TARGETDATA_YMD",
+          "Property File Key": "SD_I_110_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_170_TARGETDATA_YMD",
+          "Property File Key": "SD_I_170_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SD_I_020_TARGETDATA_YMD",
+          "Property File Key": "SD_I_020_TARGETDATA_YMD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "WERKS_VJ",
+          "Property File Key": "WERKS_VJ",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "WERKS_VJ2",
+          "Property File Key": "WERKS_VJ2",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "WERKS_VJ3",
+          "Property File Key": "WERKS_VJ3",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF016_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF016_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF016_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF016_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF021_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF021_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF021_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF021_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF017_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF017_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF017_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF017_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF009_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF009_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF009_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF009_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF013_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF013_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF013_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF013_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF010_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF010_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF010_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF010_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF014_TARGETDATA_F_TIME",
+          "Property File Key": "DM_IF014_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DM_IF014_TARGETDATA_T_TIME",
+          "Property File Key": "DM_IF014_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_CO_USER",
+          "Property File Key": "SAP_CO_USER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_CO_PASSWD",
+          "Property File Key": "SAP_CO_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_TEST_LOADBALANCE_BASE_URL",
+          "Property File Key": "SAP_TEST_LOADBALANCE_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_EX_USER",
+          "Property File Key": "SAP_EX_USER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_EX_PASSWD",
+          "Property File Key": "SAP_EX_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_SD_USER",
+          "Property File Key": "SAP_SD_USER",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "SAP_SD_PASSWD",
+          "Property File Key": "SAP_SD_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_PROC_SHELL",
+          "Property File Key": "DR_PROC_SHELL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_LONG_TIME_LIMIT",
+          "Property File Key": "DR_LONG_TIME_LIMIT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_HOST",
+          "Property File Key": "DR_HOST",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_APS_LISTEN_PORT",
+          "Property File Key": "DR_APS_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_CO_LISTEN_PORT",
+          "Property File Key": "DR_CO_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_DM_LISTEN_PORT",
+          "Property File Key": "DR_DM_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_EX_LISTEN_PORT",
+          "Property File Key": "DR_EX_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_FI_LISTEN_PORT",
+          "Property File Key": "DR_FI_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_PLM_LISTEN_PORT",
+          "Property File Key": "DR_PLM_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_SD_LISTEN_PORT",
+          "Property File Key": "DR_SD_LISTEN_PORT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "DR_RESPONSE_TIMEOUT",
+          "Property File Key": "DR_RESPONSE_TIMEOUT",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_IF0065_TARGETDATA_T_TIME",
+          "Property File Key": "APS_IF0065_TARGETDATA_T_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_IF0065_TARGETDATA_F_TIME",
+          "Property File Key": "APS_IF0065_TARGETDATA_F_TIME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_BASE_URL",
+          "Property File Key": "APS_BASE_URL",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_GRANT_TYE",
+          "Property File Key": "APS_GRANT_TYE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_CLIENT_ID",
+          "Property File Key": "APS_CLIENT_ID",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_USERNAME",
+          "Property File Key": "APS_USERNAME",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_PASSWD",
+          "Property File Key": "APS_PASSWD",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_DATABASE",
+          "Property File Key": "APS_DATABASE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_SCOPE",
+          "Property File Key": "APS_SCOPE",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        },
+        {
+          "Local Key": "APS_TOKEN_URI",
+          "Property File Key": "APS_TOKEN_URI",
+          "Parameter Type": "String",
+          "$Version": 2.0
+        }
+      ],
+      "$Type": "dr.ExtRefPropFileTypeData",
+      "$Version": 1.0
+    },
+    "External Reference Type": "Properties File",
+    "$Type": "dr.ExtRefProfileData",
+    "$Version": 0.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1
+}

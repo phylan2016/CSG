@@ -1,0 +1,200 @@
+{
+  "Key": "DR1756349761086",
+  "Name": "APL_FI00260",
+  "Type": "APL Code",
+  "Version": 8,
+  "Folder": "ModuleFI_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import ultra.http;
+import ultra.openapi.ModuleFI.OpenApiFI;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.ModuleFI_APL.APL_SQL_Functions;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.Common_APL.APL_Constants;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Audit;
+
+
+/// DR/FI/SalarySet - 급여 데이터 업데이트 API (Multi)
+Response setRespFI00260(string wflNm, string instanceNm, string piCode, any api) {
+    string methodNm = \"setRespFI00260\";
+    
+    
+    debug(\"[\" + methodNm + \"] === Multi 처리 시작 ===\");
+    
+    int totalInput = 0;
+    int totalSuccess = 0;
+    int totalFailed = 0;
+    string message = \"\";
+    int statusCode = 200;
+    
+    
+    // DB 에러 중복 방지
+    map<string, boolean> dbErrorMap = mapCreate(string, boolean);
+
+    Response resp = udrCreate(Response);
+    resp.headers = mapCreate(string, list<string>);
+
+    // I/F Log 관련 값 셋팅    
+/*
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+    IfData_TI ifData = udrCreate(IfData_TI);
+    
+    ifData.traceID = strSubstring(reqDttm, 0, 8) + getTraceID();
+    ifData.piCode = piCode;
+    ifData.baseYM = strSubstring(reqDttm, 0,6);
+    ifData.reqTime = reqDttm; 
+    ifData.resultCode = \"S\";
+    ifData.resultMsg = \"SUCCESS\";    
+*/
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    try {
+        // Multi 요청 처리
+        list<any> targetList = (list<any>)api.d.TargetData;
+
+        if (targetList == null || listSize(targetList) == 0) {
+            statusCode = 400;
+            message = \"Failure: No data to process\";
+        } else {
+            totalInput = listSize(targetList);
+            debug(\"[\" + methodNm + \"] 처리 대상: \" + totalInput + \"건\");
+
+            for (int i = 0; i < totalInput; i++) {
+                any target = listGet(targetList, i);
+
+                string bukrs         = (string)target.Bukrs;
+                string gsber         = (string)target.Gsber;
+                string gjahr         = (string)target.Gjahr;
+                string month         = (string)target.Month;
+                string closingStatus = (string)target.ClosingStatus;
+                string runType       = (string)target.RunType;
+                string subRunType    = (string)target.SubRuntype;
+                int seq              = (int)target.Seq;
+                string belnr         = (string)target.Belnr;
+
+                // -------- 필수값 검증 --------
+                boolean isValid = true;
+                if (bukrs == null || bukrs == \"\") {
+                    isValid = false;
+                    debug(\"[\" + methodNm + \"] 항목[\" + (i+1) + \"] BUKRS is required\");
+                } else if (gjahr == null || gjahr == \"\") {
+                    isValid = false;
+                    debug(\"[\" + methodNm + \"] 항목[\" + (i+1) + \"] GJAHR is required\");
+                } else if (month == null || month == \"\") {
+                    isValid = false;
+                    debug(\"[\" + methodNm + \"] 항목[\" + (i+1) + \"] MONTH is required\");
+                } else if (belnr == null || belnr == \"\") {
+                    isValid = false;
+                    debug(\"[\" + methodNm + \"] 항목[\" + (i+1) + \"] BELNR is required\");
+                }
+
+                if (!isValid) {
+                    totalFailed++;
+                    continue;
+                }
+
+                // -------- DB 조회 --------
+                string database = \"\";
+                if (strLength(bukrs) >= 4) {
+                    string system = CONST_HUBIC;
+                    string factory = strSubstring(bukrs, 0, 4);
+//                    database = getDbInfo(system, factory);
+                    database = getDbProfile(system, factory, piCode);
+                }
+
+                if (database == null || database == \"\") {
+                    string dbErrorKey = \"DB_NOT_FOUND_\" + bukrs;
+                    if (!mapContains(dbErrorMap, dbErrorKey)) {
+                        mapSet(dbErrorMap, dbErrorKey, true);
+                        debug(\"[\" + methodNm + \"] Error!! : Target database not found. BUKRS=\" + bukrs);
+                    }
+                    totalFailed++;
+                    continue;
+                }
+
+                string gsberParam = (bukrs != CONST_C400 && bukrs != CONST_C410) ? null : 
+                                    ((gsber == \"\" || gsber == null) ? null : gsber);
+
+                int updatedRows = sqlPrepUpdate(SQL_FI00260_UPDATE, 
+                                               belnr, bukrs, gsberParam, gjahr, month, 
+                                               closingStatus, runType, subRunType, seq, database); 
+
+                if (updatedRows > 0) {
+                    totalSuccess++;   // ✅ 입력 단위 기준 성공 처리
+                } else {
+                    string dbErrorKey = \"DB_ERROR_\" + (string)updatedRows;
+                    if (!mapContains(dbErrorMap, dbErrorKey)) {
+                        mapSet(dbErrorMap, dbErrorKey, true);
+                        debug(\"[\" + methodNm + \"] DB Error!! Code=\" + updatedRows);
+                    }
+                    totalFailed++;
+                }
+            }
+
+            // -------- 최종 결과 --------
+            message =   \"총 \" + printIntPrettyFormat(totalInput)
+                      + \"/ 성공 : \" + printIntPrettyFormat(totalSuccess) + \" 건\"
+                      + \"/ 실패 : \" + printIntPrettyFormat(totalFailed) + \" 건\"
+                      ;
+
+            if (totalFailed == 0) {
+                statusCode = 200;
+                message = \"SUCCESS : \" + message;
+                ifData.resultMsg = message;
+                ifData.resultCode = \"S\";
+            } else {
+                statusCode = 500; // ✅ Partial도 Failure 처리
+                message = \"FAILURE : \" + message;
+                ifData.errorMsg = message;
+                ifData.resultCode = \"E\";
+            }
+        }
+
+    } catch (ExceptionDetails e) {
+        statusCode = 500;
+        message = \"[\" + methodNm + \"] Exception Error: \" + \"Failure: System error - \" + e.message;
+        ifData.errorMsg = message;
+        ifData.resultCode = \"E\";
+        debug(message);
+    }
+
+    // Audit 및 I/F Log
+//    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);           
+    
+    // -------- 응답 헤더 --------
+    list<string> contentTypeList = listCreate(string);
+    listAdd(contentTypeList, \"application/json; charset=UTF-8\");
+    mapSet(resp.headers, \"Content-Type\", contentTypeList);
+
+    list<string> msgList = listCreate(string);
+    listAdd(msgList, message);
+    mapSet(resp.headers, \"dr-message\", msgList);
+
+    resp.body = \"\"; // 항상 비움
+    resp.statusCode = statusCode;
+
+    debug(\"[\" + methodNm + \"] 응답 메시지: \" + message);
+    debug(\"[\" + methodNm + \"] === 완료 (StatusCode: \" + statusCode + \") ===\");
+    return resp;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

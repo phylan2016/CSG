@@ -1,0 +1,335 @@
+{
+  "Key": "DR1756272882758",
+  "Name": "OpenApiFI",
+  "Type": "Open API Profile",
+  "Version": 10,
+  "Folder": "ModuleFI",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: FI Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared FI Module API specifications.
+paths:
+  /DR/FI/SalarySet:
+    $ref: './SalarySet.yaml#/paths/~1DR~1FI~1SalarySet'
+  /DR/FI/SalaryInfo:
+    $ref: './SalaryInfo.yaml#/paths/~1DR~1FI~1SalaryInfo'
+  /DR/PULSE:
+    $ref: './Pulse.yaml#/paths/~1DR~1PULSE'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "SalaryInfo.yaml",
+        "fileContent": "openapi: 3.0.0\r
+info:\r
+  title: Salary Information API\r
+  version: 1.0.0\r
+  description: 급여 정보 조회 API\r
+\r
+paths:\r
+  /DR/FI/SalaryInfo:\r
+    post:\r
+      summary: Salary Information 조회\r
+      description: 요청 데이터를 기반으로 급여 정보를 반환합니다.\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqSalaryInfo'\r
+      responses:\r
+        '200':\r
+          description: Successful response with Salary Information details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSalaryInfo'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSalaryInfo'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSalaryInfo'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqSalaryInfo:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetSalaryInfo'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResSalaryInfo:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            SalaryInfo:\r
+              type: object\r
+              properties:\r
+                resMsg:\r
+                  type: string\r
+                results:\r
+                  type: array\r
+                  description: Array of salary information records.\r
+                  items:\r
+                    $ref: '#/components/schemas/SalaryInfoItem'\r
+\r
+    # 요청데이터(TargetData)\r
+    TargetSalaryInfo:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          description: 회사코드\r
+        Gsber:\r
+          type: string\r
+        Gjahr:\r
+          type: string\r
+          description: 년도\r
+        Month:\r
+          type: string\r
+          description: 월\r
+        ClosingStatus:\r
+          type: string\r
+          description: 결산구분(2:Real)\r
+        RunType:\r
+          type: string\r
+          description: RUN_TYPE\r
+        SubRunType:\r
+          type: string\r
+          description: SUB_RUN_TYPE\r
+\r
+    # 응답데이터(SalaryInfo)\r
+    SalaryInfoItem:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          description: 회사코드\r
+        Gsber:\r
+          type: string\r
+        Gjahr:\r
+          type: string\r
+          description: 년도\r
+        Month:\r
+          type: string\r
+          description: 월\r
+        ClosingStatus:\r
+          type: string\r
+          description: 결산구분(1:Soft, 2:Real)\r
+        RunType:\r
+          type: string\r
+          description: 작업구분(CS_A:급여, CS_R:퇴직월급여, CS_B:상여, CS_C:성과급)\r
+        SubRunType:\r
+          type: string\r
+          description: SUB_RUN_TYPE(A:급여성비용-개인분, B:건강보험-회사분, C:국민연금-회사분, D:고용보험-회사분, E:산재보험-회사분)\r
+        Seq:\r
+          type: integer\r
+          description: 일련번호\r
+        ErdCd:\r
+          type: string\r
+          description: 수당/공제구분\r
+        DeptNo:\r
+          type: string\r
+          description: 부서코드\r
+        WorkDiv:\r
+          type: string\r
+          description: 임직원구분(10:임원, 14:직원)\r
+        Waers:\r
+          type: string\r
+          description: 통화키(CSI:KRW, JJ:IDR…)\r
+        Hrbtr:\r
+          type: string\r
+          description: 금액\r
+        Belnr:\r
+          type: string\r
+          description: 전표번호\r
+        LaborTp:\r
+          type: string\r
+          description: Labor 타입",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "SalarySet.yaml",
+        "fileContent": "openapi: 3.0.0\r
+info:\r
+  title: SalarySet API\r
+  version: 1.0.1\r
+  description: SalarySet API Specification (FI00260 기반) - 급여 데이터 업데이트\r
+paths:\r
+  /DR/FI/SalarySet:\r
+    post:\r
+      summary: Salary Data Update (Multi)\r
+      description: 급여 데이터를 일괄 업데이트합니다.\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqSalarySet'\r
+      responses:\r
+        '200':\r
+          description: Update successful\r
+          headers:\r
+            dr-message:\r
+              description: 처리 결과 메시지\r
+              schema:\r
+                type: string\r
+        '207':\r
+          description: Multi-Status (부분 성공)\r
+          headers:\r
+            dr-message:\r
+              description: 처리 결과 메시지\r
+              schema:\r
+                type: string\r
+        '400':\r
+          description: Bad Request\r
+          headers:\r
+            dr-message:\r
+              description: 에러 메시지\r
+              schema:\r
+                type: string\r
+        '500':\r
+          description: Internal Server Error\r
+          headers:\r
+            dr-message:\r
+              description: 에러 메시지\r
+              schema:\r
+                type: string\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의 - Multi\r
+    ReqSalarySet:\r
+      type: object\r
+      required:\r
+        - d\r
+      properties:\r
+        d:\r
+          type: object\r
+          required:\r
+            - TargetData\r
+          properties:\r
+            TargetData:\r
+              type: array  # 배열로 변경\r
+              items:\r
+                $ref: '#/components/schemas/TargetDataSalary'\r
+              minItems: 1\r
+              maxItems: 100\r
+    \r
+    # 요청데이터 (TargetData 개별 항목)\r
+    TargetDataSalary:\r
+      type: object\r
+      required:\r
+        - Bukrs\r
+        - Gjahr\r
+        - Month\r
+        - Belnr\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          maxLength: 4\r
+          description: 회사코드\r
+        Gsber:\r
+          type: string\r
+          maxLength: 4\r
+          description: 사업영역\r
+        Gjahr:\r
+          type: string\r
+          maxLength: 4\r
+          description: 년도\r
+        Month:\r
+          type: string\r
+          maxLength: 2\r
+          description: 월\r
+        ClosingStatus:\r
+          type: string\r
+          maxLength: 1\r
+          description: 결산구분\r
+        RunType:\r
+          type: string\r
+          maxLength: 10\r
+          description: 작업구분\r
+        SubRunType:\r
+          type: string\r
+          maxLength: 1\r
+          description: SUB_RUN_TYPE\r
+        Seq:\r
+          type: integer\r
+          maxLength: 5\r
+          description: 일련번호\r
+        Belnr:\r
+          type: string\r
+          maxLength: 10\r
+          description: 전표번호",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\b.zip"
+}

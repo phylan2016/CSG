@@ -1,0 +1,558 @@
+{
+  "Key": "DR1786589321435",
+  "Name": "WFL_CheckProviderService",
+  "Type": "Workflow",
+  "Version": 8,
+  "Folder": "Monitor_WFL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Auxiliary Data": {
+    "Entries": [
+      {
+        "Key": "Type",
+        "Value": "Realtime"
+      },
+      {
+        "Key": "Standalone",
+        "Value": "false"
+      },
+      {
+        "Key": "Count",
+        "Value": "7"
+      },
+      {
+        "Key": "Autostart",
+        "Value": "false"
+      },
+      {
+        "Key": "DynamicConfig",
+        "Value": "false"
+      },
+      {
+        "Key": "BatchScalable",
+        "Value": "false"
+      }
+    ],
+    "$Version": 2.0
+  },
+  "Data": {
+    "dynamicFields": [
+      {
+        "category": "OPTIONS",
+        "defaultValue": "",
+        "description": "",
+        "fieldType": "String",
+        "name": "Method",
+        "$Version": 1.0
+      },
+      {
+        "category": "OPTIONS",
+        "defaultValue": "0",
+        "description": "",
+        "fieldType": "Integer",
+        "name": "Port",
+        "$Version": 1.0
+      },
+      {
+        "category": "OPTIONS",
+        "defaultValue": "10",
+        "description": "",
+        "fieldType": "Integer",
+        "name": "Time-out",
+        "$Version": 1.0
+      }
+    ],
+    "dynamicInstances": false,
+    "errorMimNames": [],
+    "externalReferenceProfile": {
+      "folder": "Common_External",
+      "key": "DR1780903467817",
+      "name": "EXT_Workflow",
+      "type": "External Reference Profile",
+      "$Version": 1.0
+    },
+    "fieldTypes": [
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Method",
+        "nodeId": -184528836,
+        "nodeName": "OPTIONS",
+        "section": "OPTIONS",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Port",
+        "nodeId": -184528836,
+        "nodeName": "OPTIONS",
+        "section": "OPTIONS",
+        "$Version": 1.0
+      },
+      {
+        "exportAlias": "",
+        "exportDescription": "",
+        "fieldInstanceType": "Default",
+        "fieldName": "Time-out",
+        "nodeId": -184528836,
+        "nodeName": "OPTIONS",
+        "section": "OPTIONS",
+        "$Version": 1.0
+      }
+    ],
+    "instances": [
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_APS_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 21,
+        "instanceName": "WFL_ProviderAPS",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_CO_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 22,
+        "instanceName": "WFL_ProviderCO",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_DM_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 23,
+        "instanceName": "WFL_ProviderDM",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "POST",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_EX_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 24,
+        "instanceName": "WFL_ProviderEX",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_FI_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 25,
+        "instanceName": "WFL_ProviderFI",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_PLM_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 26,
+        "instanceName": "WFL_ProviderPLM",
+        "validType": "Valid",
+        "$Version": 1.0
+      },
+      {
+        "cellValues": [
+          {
+            "type": "VALUE",
+            "value": {
+              "$Value": "GET",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_SD_LISTEN_PORT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          },
+          {
+            "type": "EXTREF",
+            "value": {
+              "$Value": "DR_RESPONSE_TIMEOUT",
+              "$Type": "string"
+            },
+            "$Version": 1.0
+          }
+        ],
+        "instanceId": 27,
+        "instanceName": "WFL_ProviderSD",
+        "validType": "Valid",
+        "$Version": 1.0
+      }
+    ],
+    "nodes": [
+      {
+        "Name": "Mapping",
+        "ID": -540133671,
+        "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.wfc.analysis.AnalysisRealtimeInsp",
+            "Data": {
+              "sourceCode": "import ultra.http;
+import ultra.RESTClient;
+import apl.Monitor_APL.APL_Func_Email;
+import apl.Common_APL.APL_Constants;
+import apl.Common_APL.System_Dependency;
+import apl.Monitor_APL.APL_Func_CheckDRStatus;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Func_Audit;
+
+string host, path;
+string wflNm, instanceNm;
+int port, timeout;
+string method;
+
+initialize {
+    wflNm = getWfName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));
+    instanceNm = getWfInstanceName((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME));    
+    
+    // DB 별 요청
+    path = (string)externalReferenceGet(EXT_WORKFLOW, EXT_DR_PROC_SHELL);
+    host = (string)externalReferenceGet(EXT_WORKFLOW, EXT_DR_HOST);
+    host = (string)externalReferenceGet(EXT_WORKFLOW, EXT_DR_HOST);
+    port = (int)dynamicFieldGet(CONST_OPTIONS, CONST_PORT);
+    timeout = (int)dynamicFieldGet(CONST_OPTIONS, CONST_TIME_OUT);
+    method = (string)dynamicFieldGet(CONST_OPTIONS, CONST_METHOD);
+
+    debug(\"workflowNm : \" + wflNm + \",  instanceNm : \" + instanceNm + \", host : \" + host + \", port : \" + port + \", timeout : \" + timeout + \", method = \" + method);
+}
+
+
+consume {
+
+    if(SYSTEM_TYPE != SYSTEM_TYPE_DEV)  {
+        if(isMatchWFStatus(null, instanceNm, null, null, CONST_START) == true) {
+            string reason = null;
+            bytearray arr = null;
+            string reqDttm;
+
+            dateToString(reqDttm, dateCreateNow(), \"yyyy-MM-dd HH:mm:ss.S\");
+            debug(\"Request Time : \" + reqDttm);
+            strToBA(arr, \"{\\\"time\\\":\\\"\" + reqDttm + \"\\\"}\");
+
+            try {
+                if(method == CONST_POST) {
+                    Response res = httpPost(host, \"/DR/PULSE\", arr, \"application/json\", \"h2\", port, false, timeout * 1000, timeout * 1000, null, null, null);
+                    setResult(res, \"No response\");
+                } else if(method == CONST_GET) {
+                    Response res = httpGet(host, \"/DR/PULSE\", \"h2\", port, false, timeout * 1000, timeout * 1000, null, null, null);
+                    setResult(res, \"No response\");
+                } else {
+                    debug(\"un-defined method \" + method);
+                }
+            } catch (ExceptionDetails exception) { 
+                debug(\"EXCEPTION: \" + exception.message);
+                reason = exception.message;
+                setResult(null, reason);
+            }
+        } else {
+            debug(\"workflowNm : \" + instanceNm + \" was set to \" + CONST_FINISH + \" in database.\");
+        }
+    }
+
+    string stopRtn =  wfStop((string)mimGet(CONST_WORKFLOW, CONST_WORKFLOW_NAME), false);
+}
+
+
+void setResult(Response res, string reason) {
+    ScriptResult rc;
+
+    if(res == null) {
+        rc = scriptExec(path, \"active\", instanceNm);
+        string activeList = rc.StdOut;
+        debug(\"rc= \"+ activeList);
+
+        list<string>  wfl_active = getDataByIndex(strToList(activeList), 0);
+        
+        if(listSize(wfl_active) > 0) {
+            debug(\"send a mail with a message : \" + reason);
+            if(isMatchNotifyAlarm(null, instanceNm, null, null, NOTIFY_TYPE_PULSE, CONST_UNSET) == true) {
+                needToCheckProviderService(instanceNm, reason);
+                setNotifyAlarm(null, instanceNm, null, null, NOTIFY_TYPE_PULSE, CONST_SET);
+            }
+        } else {
+            debug(\"set status of \" + instanceNm + \" to \" + CONST_FINISH);
+            setWFStatus(null, instanceNm, null, null, CONST_FINISH);
+        }
+    } else {
+        debug(res);
+    }
+}",
+              "udrTypes": [
+                {
+                  "typeName": "PulseUDR",
+                  "$Version": 1.0
+                }
+              ],
+              "$Type": "dr.StuffyMapperData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 260,
+          "y": 100,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      },
+      {
+        "Name": "Trigger",
+        "ID": 33159177,
+        "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+        "Configuration": [
+          {
+            "Type": 1,
+            "Classname": "com.digitalroute.mz.pulse.agent.PulseCollectorAgentInspRT",
+            "Data": {
+              "center": 1.0,
+              "data": "",
+              "dataEntered": true,
+              "dataRandomData": false,
+              "dataRandomOrderSeq": false,
+              "dataRangeEnd": 10,
+              "dataRangeStart": 0,
+              "dataSequentialOrder": true,
+              "dataSequentialRange": false,
+              "dataSize": 1,
+              "dataUnit": "Bytes",
+              "intervalFixed": 1,
+              "intervalType": "Single",
+              "poissonRate": 1.0,
+              "rate": 1,
+              "start": 1,
+              "stop": 10,
+              "unit": "SECONDS",
+              "width": 1.0,
+              "$Type": "dr.PulseData",
+              "$Version": 10.0
+            },
+            "$Version": 1.0
+          }
+        ],
+        "XYposition": {
+          "x": 80,
+          "y": 90,
+          "$Version": 1.0
+        },
+        "$Version": 2.0
+      }
+    ],
+    "persistentData": {
+      "$Version": 10.0
+    },
+    "routes": [
+      {
+        "destinationId": -540133671,
+        "id": -2,
+        "name": "toMapping",
+        "realtimeMode": "Not set",
+        "routeStyle": "Straight",
+        "sourceId": 33159177,
+        "stroke": [
+          {
+            "x": 110,
+            "y": 85,
+            "$Version": 1.0
+          },
+          {
+            "x": 231,
+            "y": 91,
+            "$Version": 1.0
+          }
+        ],
+        "$Version": 1.0
+      }
+    ],
+    "services": [],
+    "templateValid": true,
+    "threadData": {
+      "countInterval": 1,
+      "queueSize": 1000,
+      "queueStrategy": "Blocking queue",
+      "queueWorkerStrategy": "RoundRobin",
+      "standalone": false,
+      "threads": 8,
+      "$Version": 10.0
+    },
+    "wfExecutionConfig": {
+      "debugType": "File",
+      "executionSettings": {
+        "distributionType": "Round Robin",
+        "enabled": true,
+        "executionGroups": [
+          "GRP_CM01"
+        ],
+        "$Version": 1.0
+      },
+      "noOfFilesToKeep": 0,
+      "txnHandler": "Default Handler",
+      "$Version": 10.0
+    },
+    "wfIdCounter": 27,
+    "$Type": "dr.WorkflowRealtimeData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\b.zip"
+}

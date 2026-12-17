@@ -1,0 +1,192 @@
+{
+  "Key": "DR1794284732900",
+  "Name": "APL_DMIF036",
+  "Type": "APL Code",
+  "Version": 1,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+
+
+void processDMIF036(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {
+    string methodNm = \"processDMIF036\";
+    int rtn;
+    string strBody, errMsg;
+    string ifDate, ifTime;
+
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+    ifDate = strSubstring(reqDttm, 0, 8);
+    ifTime = strSubstring(reqDttm, 8, 14);
+    
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+    
+    // 응답 Body 파싱
+    strBody = baToStr(baBody, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 응답 Body ==> \" + strBody);
+
+    if(resCode == 200 || resCode == 201) {
+        rtn = sqlPrepUpdate(SQL_DMIF036_UP, piCode, \"S\", ifDate, ifTime, \"P\", database);
+    } else {
+        debug(\"[\" + methodNm + \"] HTTP Error!! resCode ==> \" + resCode);
+        rtn = sqlPrepUpdate(SQL_DMIF036_UP, piCode, \"R\", ifDate, ifTime, \"P\", database);
+        string piStat = \"E\";
+        saveIFErrLog(null, null, piCode, piStat, strBody);
+    }
+    
+    debug(\"[\" + methodNm + \"] DB Update 결과 (rtn) ==> \" + rtn);
+    return;
+}
+
+
+// DMIF036 Dispatching Adjustment History 송신에 대한 요청 Body 생성
+bytearray setReqBodyDMIF036(string wflNm,  string instanceNm, string piCode, string tmp) {
+    string methodNm = \"setReqBodyDMIF036\";
+    debug(\"[\" + methodNm + \"] start ========\");
+    bytearray ba;
+    string resultBody, database, errMsg = null, jsonString = null;
+    string ifDate, ifTime;
+    int statusCode = 200;
+    table tab;
+    int fetchedCount = 0;
+    
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+    // I/F Log 관련 값 셋팅    
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+
+    ifDate = strSubstring(reqDttm, 0, 8);
+    ifTime = strSubstring(reqDttm, 8, 14);
+
+    // 요청 UDR 관련 Type 정의
+    ReqDispAdjHeadToHist respUDR = udrCreate(ReqDispAdjHeadToHist);
+    ReqDispAdjHeadToHist_D respUDR_d = udrCreate(ReqDispAdjHeadToHist_D);
+    ReqDispAdjHeadToHist_D_DispAdjHeadToHistNav moldNav = udrCreate(ReqDispAdjHeadToHist_D_DispAdjHeadToHistNav);
+    list<DispAdjHeadToHistItem> results = listCreate(DispAdjHeadToHistItem);
+    
+    try {
+        // DB Data 조회하기
+        database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+        
+        if(database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            // 처리중으로 Update
+            int rtn = sqlPrepUpdate(SQL_DMIF036_UP, piCode, \"P\", ifDate, ifTime, \"R\", database); 
+                debug(\"[\" + methodNm + \"] DB 처리대상 Update 결과 (rtn) ==> \" + rtn);
+            tab = sqlPrepSelect(SQL_DMIF036_SEL, \"P\", database);
+            if(tab == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다(No data found)\";
+                debug(debugMsg);
+            } else {
+                fetchedCount = tableRowCount(tab);
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" + fetchedCount + \" 조회 됨.\");
+
+                for(int i = 0; i < tableRowCount(tab); i++) {
+                    DispAdjHeadToHistItem result = udrCreate(DispAdjHeadToHistItem);
+                    result.Adjid       = (string)tableGet(tab, i, \"adjid\");    
+                    result.Zaseq       = (string)tableGet(tab, i, \"zaseq\");
+                    result.Poid        = (string)tableGet(tab, i, \"prod_order\");
+                    result.Apsid       = (string)tableGet(tab, i, \"apsid\");
+                    result.Dspid       = (string)tableGet(tab, i, \"dspid\");
+                    result.Dsdat       = (string)tableGet(tab, i, \"dsdat\");
+                    result.Dtype       = (string)tableGet(tab, i, \"dtype\");
+                    result.Arbpl       = (string)tableGet(tab, i, \"work_center\");
+                    result.Line        = (string)tableGet(tab, i, \"line_cd\");
+                    result.Zmac        = (string)tableGet(tab, i, \"zmac\");
+                    result.StationType = (string)tableGet(tab, i, \"station_type\");
+                    result.Station     = (string)tableGet(tab, i, \"station_no\");
+                    result.Layer       = (string)tableGet(tab, i, \"mac_layer\");
+                    result.Shift       = (string)tableGet(tab, i, \"shift\");
+                    result.Zsseq       = (string)tableGet(tab, i, \"zsseq\");
+                    result.Rapsid      = (string)tableGet(tab, i, \"next_dspid\");
+                    result.Equnr       = (string)tableGet(tab, i, \"equip_id\");
+                    result.Parbpl      = (string)tableGet(tab, i, \"pre_work_center\");
+                    result.Pline       = (string)tableGet(tab, i, \"pre_line_cd\");
+                    result.Pzmac       = (string)tableGet(tab, i, \"pre_zmac\");
+                    result.Pstation    = (string)tableGet(tab, i, \"pre_station_no\");
+                    result.Pshift      = (string)tableGet(tab, i, \"pre_shift\");
+                    result.OrgDate     = (string)tableGet(tab, i, \"pre_date\");
+                    result.ChgDate     = (string)tableGet(tab, i, \"chg_date\");
+                    result.Menge       = (string)tableGet(tab, i, \"dsqty\");
+                    result.Meins       = (string)tableGet(tab, i, \"uom\");
+                    result.Matnr       = (string)tableGet(tab, i, \"material\");
+                    result.Zmold       = (string)tableGet(tab, i, \"mold_prt\");
+                    result.Zsize       = (string)tableGet(tab, i, \"mat_size\");
+
+                    listAdd(results, result);
+                }
+                // 최종 요청데이터
+                moldNav.results = results;
+                respUDR_d.DispAdjHeadToHistNav = moldNav;
+                respUDR_d.Adjid = \"\";
+                respUDR_d.Zaseq = \"00\";                
+                respUDR_d.Poid = \"\";
+                respUDR_d.Apsid = \"\";
+                respUDR_d.Dspid = \"\";
+                respUDR.d = respUDR_d;
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+        jsonString = errMsg;
+        ifData.reqData = jsonString;
+        int rtn = saveIfLog(ifData);
+        return null;
+    } else {
+        if(fetchedCount > 0) {
+            jsonString = jsonEncodeUdr(respUDR);
+        }
+        ifData.resultMsg = \"SUCCESS : 총 \" + fetchedCount + \" 건 처리\";
+    }
+
+    strToBA(ba, jsonString);
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);    
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

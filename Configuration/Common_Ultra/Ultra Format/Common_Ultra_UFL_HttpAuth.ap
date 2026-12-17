@@ -1,0 +1,44 @@
+{
+  "Key": "DR1774843714450",
+  "Name": "UFL_HttpAuth",
+  "Type": "Ultra Format",
+  "Version": 1,
+  "Folder": "Common_Ultra",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+internal Auth_int {
+    string baseURL;     // http://203.228.101.197
+    string resourceURL; // /digitalPCC/Server/odata/Method/method.ZX_IF_Product_TO_DM
+    string userName;    // admin
+    string password;    // 607920b64fe136f9ab2389e371852af2
+    string clientID;    // sap client ID
+};
+
+internal Auth20_Int {
+    string tokenURL;    // http://203.228.101.197/digitalPCC/oauthserver/connect/token
+    string baseURL;     // http://203.228.101.197
+    string resourceURL; // /digitalPCC/Server/odata/Method/method.ZX_IF_Product_TO_DM
+    string garantType;  // password
+    string userName;    // admin
+    string password;    // 607920b64fe136f9ab2389e371852af2
+    string clientID;    // IOMApp
+    string database;    // DigitalPCC_Gen
+    string scope;       // Innovator
+    string token;
+};",
+    "$Type": "dr.UltraFormatConfig",
+    "$Version": 2.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from C:\\Project\\창신INC\\소스백업\\export_cqs.20260518_180000.zip"
+}

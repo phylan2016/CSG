@@ -1,0 +1,171 @@
+{
+  "Key": "DR1789716055349",
+  "Name": "APL_DMIF030",
+  "Type": "APL Code",
+  "Version": 7,
+  "Folder": "ModuleDM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "import apl.Common_APL.APL_Constants;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Database_APL.APL_DB_Constraints;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleDM_APL.APL_SQL_Functions;
+import ultra.Common_Ultra.UFL_Audit;
+import ultra.openapi.ModuleDM.OpenApiDM;
+
+
+void processDMIF030(string wflNm, string instanceNm, string piCode, int resCode, bytearray baBody) {
+    string methodNm = \"processDMIF030\";
+    int rtn;
+    string strBody, errMsg;
+    string ifDate, ifTime;
+
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+    ifDate = strSubstring(reqDttm, 0, 8);
+    ifTime = strSubstring(reqDttm, 8, 14);
+    
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+    string database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+    
+    // 응답 Body 파싱
+    strBody = baToStr(baBody, \"UTF-8\");
+    debug(\"[\" + methodNm + \"] 응답 Body ==> \" + strBody);
+
+    if(resCode == 200 || resCode == 201) {
+        rtn = sqlPrepUpdate(SQL_DMIF030_UP, piCode, \"S\", ifDate, ifTime, \"P\", database);
+    } else {
+        debug(\"[\" + methodNm + \"] HTTP Error!! resCode ==> \" + resCode);
+        rtn = sqlPrepUpdate(SQL_DMIF030_UP, piCode, \"R\", ifDate, ifTime, \"P\", database);
+        string piStat = \"E\";
+        saveIFErrLog(null, null, piCode, piStat, strBody);
+    }
+    
+    debug(\"[\" + methodNm + \"] DB Update 결과 (rtn) ==> \" + rtn);
+    return;
+}
+
+
+// DMIF030 생산 실적 송신에 대한 요청 Body 생성
+bytearray setReqBodyDMIF030(string wflNm,  string instanceNm, string piCode, string tmp) {
+    string methodNm = \"setReqBodyDMIF030\";
+    debug(\"[\" + methodNm + \"] start ========\");
+    bytearray ba;
+    string resultBody, database, errMsg = null, jsonString = null;
+    string ifDate, ifTime;
+    int statusCode = 200;
+    table tab;
+    int fetchedCount = 0;
+    
+    string reqDttm;
+    dateToString(reqDttm, dateCreateNow(), \"yyyyMMddHHmmss.S\");
+
+    // I/F Log 관련 값 셋팅    
+    IfData_TI ifData = createIFData(wflNm, instanceNm, piCode);
+
+
+    ifDate = strSubstring(reqDttm, 0, 8);
+    ifTime = strSubstring(reqDttm, 8, 14);
+
+    // 요청 UDR 관련 Type 정의
+    ReqMoldShotCountAgg respUDR = udrCreate(ReqMoldShotCountAgg);
+    ReqMoldShotCountAgg_D respUDR_d = udrCreate(ReqMoldShotCountAgg_D);
+    ReqMoldShotCountAgg_D_MoldShotInputToInfoNAV moldNav = udrCreate(ReqMoldShotCountAgg_D_MoldShotInputToInfoNAV);
+    list<MoldShotCountAggItem> results = listCreate(MoldShotCountAggItem);
+    
+    try {
+        // DB Data 조회하기
+        database = getDbProfile(CONST_POSTGRE, CONST_MES, piCode);
+        
+        if(database == null) {
+            statusCode = 400;
+            errMsg = \"[\" + methodNm + \"] Error!! : \" + \"대상 Database를 찾을 수 없습니다.\";
+            debug(errMsg);
+        } else {
+            // 처리중으로 Update
+            int rtn = sqlPrepUpdate(SQL_DMIF030_UP, piCode, \"P\", ifDate, ifTime, \"R\", database); 
+                debug(\"[\" + methodNm + \"] DB 처리대상 Update 결과 (rtn) ==> \" + rtn);
+            tab = sqlPrepSelect(SQL_DMIF030_SEL, \"P\", database);
+            if(tab == null) {
+                statusCode = 500;
+                string debugMsg = \"[\" + methodNm + \"] DB Error!! : \" + \"PiStat = \\\"R\\\" 상태 데이터가 없습니다\";
+                debug(debugMsg);
+            } else {
+                fetchedCount = tableRowCount(tab);
+                debug(\"[\" + methodNm + \"] DB 조회결과 : \" + fetchedCount + \" 조회 됨.\");
+
+                for(int i = 0; i < tableRowCount(tab); i++) {
+                    MoldShotCountAggItem result = udrCreate(MoldShotCountAggItem);
+                    result.WERKS        = (string)tableGet(tab, i, \"plant\");
+                    result.WORK_DATE    = (string)tableGet(tab, i, \"work_date\");
+                    result.START_TIME   = (string)tableGet(tab, i, \"start_time\");
+                    result.END_TIME     = (string)tableGet(tab, i, \"end_time\");
+                    result.STN_NUM      = (string)tableGet(tab, i, \"station_id\");
+                    result.ZZ_PROCESS   = (string)tableGet(tab, i, \"process\");
+                    result.ZZ_LINE      = (string)tableGet(tab, i, \"line_cd\");
+                    result.ZZ_MO_CURCNT = getIntWithOutPrettyFormat((int)tableGet(tab, i, \"press_cnt\"));
+                    result.PICODE       = (string)tableGet(tab, i, \"picode\");
+                    result.PISTAT       = (string)tableGet(tab, i, \"pistat\");
+                    result.PIDATE       = (string)tableGet(tab, i, \"pidate\");
+                    result.PITIME       = (string)tableGet(tab, i, \"pitime\");
+
+                    listAdd(results, result);
+                }
+                // 최종 요청데이터
+                moldNav.results = results;
+                respUDR_d.MoldShotInputToInfoNAV = moldNav;
+                respUDR_d.WERKS = \"\";                
+                respUDR.d = respUDR_d;
+            }
+        }
+    } catch(ExceptionDetails e) {
+        statusCode = 500;
+        errMsg = \"[\" + methodNm + \"] Exception Error!! : \" + e.message;
+        debug(errMsg);
+    }
+    
+    // 에러 발생 시
+    if(errMsg != null) {
+        ifData.resultCode = \"E\";
+        ifData.resultMsg = errMsg;
+        jsonString = errMsg;
+        ifData.reqData = jsonString;
+        int rtn = saveIfLog(ifData);
+        return null;
+    } else {
+        if(fetchedCount > 0) {
+            jsonString = jsonEncodeUdr(respUDR);
+        }
+        ifData.resultMsg = \"SUCCESS : 총 \" + fetchedCount + \" 건 처리\";
+    }
+
+    strToBA(ba, jsonString);
+    debug(\"[\" + methodNm + \"] 요청 Body ==> \" + jsonString);
+    
+    // Audit 및 I/F Log
+    ifData.reqData = jsonString;
+    int rtn = saveIfLog(ifData);    
+    
+    debug(\"[\" + methodNm + \"] end ========\");
+    return ba;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

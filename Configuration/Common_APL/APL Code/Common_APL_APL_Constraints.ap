@@ -1,0 +1,128 @@
+{
+  "Key": "DR1753746259911",
+  "Name": "APL_Constraints",
+  "Type": "APL Code",
+  "Version": 25,
+  "Folder": "Common_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+//import apl.Database_APL.APL_DB_Constraints;
+//import apl.Common_APL.APL_Func_Common;
+
+/***************************************/
+/***** Rest API 주요 응답 코드 정리 *****/
+/***************************************/
+// 이 맵은 setResultMap()을 먼저 호출한 뒤 getResultMsg()에서 조회한다.
+map<int,string> resultMap = mapCreate(int, string);
+// 기능: HTTP 응답 코드와 사용자용 메시지를 resultMap에 등록한다.
+void setResultMap(){
+    // 성공 코드 (2xx)
+    mapSet(resultMap, 200, \"요청 성공.\");  
+    mapSet(resultMap, 201, \"요청 성공 및 리소스 생성.\");
+    mapSet(resultMap, 204, \"요청 성공 but 응답 본문에 내용 없음.\");
+    
+    // ReDirection 코드(3xx)
+    mapSet(resultMap, 301, \"요청한 리소스의 URI가 영구적으로 변경됨.\");
+    mapSet(resultMap, 302, \"요청한 리소스가 일시적으로 다른 URI에 존재함.\");
+    mapSet(resultMap, 307, \"HTTP 메서드를 변경하지 않도록 권장함\");
+    
+    // Client 오류(4xx)
+    mapSet(resultMap, 400, \"잘못된 요청 구문으로 인해 서버가 요청을 이해할 수 없음.\");
+    mapSet(resultMap, 401, \"요청에 대한 인증 필요함.\");
+    mapSet(resultMap, 403, \"클라이언트가 요청한 리소스에 대한 접근 권한이 없음.\");
+    mapSet(resultMap, 404, \"요청한 리소스를 찾을 수 없음.\");
+    mapSet(resultMap, 409, \"요청이 현재 서버의 상태와 충돌됨.\");
+    
+    // 서버 오류(5xx)
+    mapSet(resultMap, 500, \"서버 내부 오류로 인해 요청을 처리할 수 없음.\");
+    mapSet(resultMap, 502, \"게이트웨이 또는 프록시 역할을 하는 서버가 상위 서버로부터 유효하지 않은 응답을 받았음.\");
+    mapSet(resultMap, 503, \"서버가 일시적으로 요청을 처리할 준비가 되지 않았음.\");
+}
+
+// 기능: 등록된 HTTP 코드의 메시지를 반환하고, 미등록 코드는 기본 메시지를 반환한다.
+string getResultMsg(int rtnCode){
+    if(mapContains(resultMap, rtnCode)) return mapGet(resultMap, rtnCode);
+    else return \"정의된 응답결과 메세지 없음.\";
+}
+
+/***************************************/
+/***** path에 대응하는 PICODE 셋팅 *****/
+/***************************************/
+// Provider가 수신한 HTTP 경로를 PI 코드로 바꿀 때 쓰는 Map setting .
+// 이 맵은 setPathMap()을 먼저 호출한 뒤 getPiCode()에서 조회한다.
+map<string,string> pathMap = mapCreate(string, string);
+// 기능: 수신 HTTP 경로와 해당 PI 코드를 pathMap에 등록한다.
+map<string,string>  setPathMap(){
+    mapSet(pathMap, \"/DR/APS/PlmResourcePlan\",      \"PLM-IF002\"); // PLMIF002 PLM Resource Plan Receive
+
+    mapSet(pathMap, \"/DR/CO/CostcenterMaster\",      \"CO-I-030\"); // Cost Master
+    mapSet(pathMap, \"/DR/CO/CostcenterDept\",        \"CO-I-040\"); // Cost 부서
+
+\tmapSet(pathMap, \"/DR/DM/DispatchingInfoSet\",    \"DM-IF004\"); // Dispatching 수신
+\tmapSet(pathMap, \"/DR/DM/ProdOrderHeader\",       \"DM-IF008\"); // Production Order Header Info 수신
+    mapSet(pathMap, \"/DR/DM/ProductionOrderDtl\",    \"DM-IF015\"); // Production Order Detail 송신
+\tmapSet(pathMap, \"/DR/DM/GetProdOrderHeader\",    \"DM-IF025\"); // Production Order Header Info 조회
+\tmapSet(pathMap, \"/DR/DM/LastMaterialInfo\",      \"DM-IF026\"); // Last Material Info 조회
+\tmapSet(pathMap, \"/DR/DM/LastMaterialLineInfo\",  \"DM-IF027\"); // Last Line Material Info 조회
+\tmapSet(pathMap, \"/DR/DM/GetProdOrderConfirm\",   \"DM-IF028\"); // Production Order Cpnfirm Info 조회
+    mapSet(pathMap, \"/DR/DM/ShortageSummary\",       \"DM-IF033\"); // Shortage Summary 조회
+    mapSet(pathMap, \"/DR/DM/DispatchingBottomStationList\",     \"DM-IF034\"); // Dispatching Bottom Station List 조회
+    mapSet(pathMap, \"/DR/DM/DispatchingDataPool\",   \"DM-IF035\"); // Dispatching data pool 조회
+
+
+\tmapSet(pathMap, \"/DR/EX/TradePotal\",            \"EX-IF002\"); // O/A 매입신청서
+    mapSet(pathMap, \"/DR/EX/TradeAppPcr\",           \"EX-IF006\"); // 외화획득용구매확인 신청서(ERP-> KTNET) 송신 인터페이
+    mapSet(pathMap, \"/DR/EX/TradeOanego\",           \"EX-IF007\"); // OANEGO 외상 수출채권 매입의뢰서 송신(EKTNET-> SAP) 송신 인터페이
+    mapSet(pathMap, \"/DR/EX/GENRESSHInputSet\",      \"EX-IF011\"); // (서흥)GENRES일반응답(오류통보)(KTNET-> ERP) 송신 
+    mapSet(pathMap, \"/DR/EX/CustomsDeclSend\",       \"EX-IF014\"); // Ecis 수출통관용 서류 전송(ERP-->Ecis)
+    mapSet(pathMap, \"/DR/EX/CustomsDeclRecv\",       \"EX-IF015\"); // Ecis 수출통관용 서류 수신(Ecis-->ERP)
+    mapSet(pathMap, \"/DR/IM/TradeJaepumM\",          \"IM-IF001\"); // 환급제품코드 BOM Master 송신 인터페이 Ecis 송신
+    mapSet(pathMap, \"/DR/IM/TradeBundutyM\",         \"IM-IF002\"); // 분증인수증M(SAP-> Ecis) 송신 인터페이 Ecis 송신    
+    mapSet(pathMap, \"/DR/IM/TradeJajaeM\",           \"IM-IF004\"); // 자재정보(SAP-> Ecis) 송신  인터페이 Ecis 송신 
+    mapSet(pathMap, \"/DR/IM/TradeExpmst\",           \"IM-IF005\"); // 수출신고필증(SAP-> Ecis) 송신  인터페이 Ecis 송신  
+
+    mapSet(pathMap, \"/DR/FI/SalaryInfo\",            \"FI00230\"); // 급여전표 IF
+    mapSet(pathMap, \"/DR/FI/SalarySet\",             \"FI00260\"); // 급여전표 생성
+
+    mapSet(pathMap, \"/DR/PLM/LineEqptDispatchPlan\", \"PLM-IF0003\"); // Line Equipment Dispatch Plan
+
+    mapSet(pathMap, \"/DR/SD/InvoiceHeader\",         \"SD10220\"); // Invoice Header수신
+    mapSet(pathMap, \"/DR/SD/InvoiceItem\",           \"SD10230\"); // Invoice Item 수신
+    mapSet(pathMap, \"/DR/SD/InvoiceRecv\",           \"SD10270\"); // Invoice Recv 수신
+    mapSet(pathMap, \"/DR/SD/PackingInfo\",           \"EX10021\"); // Mercury Packing 정보 조회
+    mapSet(pathMap, \"/DR/SD/ShipInputSet\",          \"SD-I-021\"); // Mercury PULL shipment info
+    mapSet(pathMap, \"/DR/SD/UGIInfoNav\",            \"SD-I-091\"); // WMS Get Carton (UCC) Scan/ 출고 정보
+    mapSet(pathMap, \"/DR/SD/CartonInfoNav\",         \"SD-I-101\"); // Mercury PULL Carton master
+    mapSet(pathMap, \"/DR/SD/UCCPacInfoNav\",         \"SD-I-111\"); // Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙)
+    mapSet(pathMap, \"/DR/SD/UCCInfoNav\",            \"SD-I-131\"); // 출고 스캔 정보 수신
+    mapSet(pathMap, \"/DR/SD/UCCUPCInfo\",            \"SD-I-141\"); // Mercury의 UCC와 ERP의 SO(PO) 전송
+    mapSet(pathMap, \"/DR/SD/GRInputSet\",            \"SD-I-151\"); // LMES PULL NBY GR_GI
+    mapSet(pathMap, \"/DR/SD/GRInfoNav\",             \"SD-I-160\"); // NBY 오더 생산 실적 수신
+    mapSet(pathMap, \"/DR/SD/FPInfo\",                \"SD-I-171\"); // FPInfo (FGA 생산 계획)
+
+    return pathMap; 
+}
+
+// 기능: REST 경로에 대응하는 PI 코드를 찾고, 미등록 경로는 기록 후 빈 문자열을 반환한다.
+string getPiCode(string apiPath){
+    if(mapContains(pathMap, apiPath)) return mapGet(pathMap, apiPath);
+    else debug (\"apipath \" + apiPath ); 
+    return \"\";
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from C:\\zz_Install\\Source\\ModuleDM_IF034_035_Modify_20261106.zip"
+}

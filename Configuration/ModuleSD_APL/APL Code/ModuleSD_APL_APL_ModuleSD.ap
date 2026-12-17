@@ -1,0 +1,127 @@
+{
+  "Key": "DR1788160652482",
+  "Name": "APL_ModuleSD",
+  "Type": "APL Code",
+  "Version": 2,
+  "Folder": "ModuleSD_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.http;
+import apl.Common_APL.APL_Constraints;
+import apl.ModuleSD_APL.APL_EX10021;
+import apl.ModuleSD_APL.APL_SD_I_021;
+import apl.ModuleSD_APL.APL_SD_I_091;
+import apl.ModuleSD_APL.APL_SD_I_101;
+import apl.ModuleSD_APL.APL_SD_I_111;
+import apl.ModuleSD_APL.APL_SD_I_131;
+import apl.ModuleSD_APL.APL_SD_I_151;
+import apl.ModuleSD_APL.APL_SD_I_160;
+import apl.ModuleSD_APL.APL_SD_I_171;
+import apl.ModuleSD_APL.APL_SD10220;
+import apl.ModuleSD_APL.APL_SD10230;
+import apl.ModuleSD_APL.APL_SD10270;
+
+
+
+// 요청 Data별 응답 Data 추출
+Response setRespSD(string wflNm, string instanceNm, string path, any openAPIUDR) {
+    Response resp = udrCreate(Response);
+    string piCode = getPiCode(path);
+    
+    switch(piCode) {
+        case \"SD10220\" { resp = setRespSD10220(wflNm, instanceNm, piCode, openAPIUDR); }   // Invoice Header 수신
+        case \"SD10230\" { resp = setRespSD10230(wflNm, instanceNm, piCode, openAPIUDR); }   // Invoice Item 수신
+        case \"SD10270\" { resp = setRespSD10270(wflNm, instanceNm, piCode, openAPIUDR); }   // Invoice recv 수신
+        case \"EX10021\" { resp = setRespEX10021(wflNm, instanceNm, piCode, openAPIUDR); }   // Packing 정보 수신
+        case \"SD-I-021\" { resp = setRespSD_I_021(wflNm, instanceNm, piCode, openAPIUDR); }  // Mercury PULL shipment info
+        case \"SD-I-091\" { resp = setRespSD_I_091(wflNm, instanceNm, piCode, openAPIUDR); }  // WMS Get Carton (UCC) Scan/ 출고 정보 송신
+//        case \"SD-I-100\" { resp = setRespSD_I_100(piCode, openAPIUDR); }  // Carton 기준 정보 수신
+        case \"SD-I-101\" { resp = setRespSD_I_101(wflNm, instanceNm, piCode, openAPIUDR); }  // Mercury PULL Carton master
+        case \"SD-I-111\" { resp = setRespSD_I_111(wflNm, instanceNm, piCode, openAPIUDR); }  // Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙) 송신
+//        case \"SD-I-130\" { resp = setRespSD_I_130(piCode, openAPIUDR); }  // 출고 스캔 정보 수신
+        case \"SD-I-131\" { resp = setRespSD_I_131(wflNm, instanceNm, piCode, openAPIUDR); }  // 출고 스캔 정보 송신
+//        case \"SD-I-141\" { resp = setRespSD_I_141(piCode, openAPIUDR); }  // Mercury의 UCC와 ERP의 SO(PO) 송신
+//        case \"SD-I-150\" { resp = setRespSD_I_150(piCode, openAPIUDR); }  // NBY 오더 입고/출고 실적 수신
+        case \"SD-I-151\" { resp = setRespSD_I_151(wflNm, instanceNm, piCode, openAPIUDR); }  // LMES PULL NBY GR_GI
+        case \"SD-I-160\" { resp = setRespSD_I_160(wflNm, instanceNm, piCode, openAPIUDR); }  // NBY 오더 생산 실적 수신
+        case \"SD-I-171\" { resp = setRespSD_I_171(wflNm, instanceNm, piCode, openAPIUDR); }  // Full FP from APS
+        else {
+            resp.statusCode = 404;
+            resp.body = \"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\";
+        }
+    }    
+    return resp;
+}
+
+
+void updateFPInfoStatus(string wflNm, string instanceNm, string piCode, string finalStatus, string rtnCode, string rtnMsg) {
+    updateFPInfoStatus(wflNm, instanceNm, piCode, finalStatus, rtnCode, rtnMsg);
+}
+
+
+// 요청 Data별 응답 Data 추출
+bytearray setReqBodySD(string wflNm, string instanceNm, string piCode, string fromDttm, string toDttm, string factory, string ebeln, string ebelp) {    // yyyy-MM-dd hh:MM:ss 포멧
+    string methodNm = \"setReqBodySD\";
+    
+    debug(\"[\" + methodNm + \"] instance : \" + instanceNm);
+    string trgtDate;
+    if(fromDttm != null) trgtDate =  strSubstring(strREReplaceAll(fromDttm, \"-\", \"\"), 0,8);  // yyyyMMdd
+    bytearray ba;
+
+/*
+    if(instanceNm != null) {
+        if (instanceNm == \"CartonInfoNav\") { ba = setReqBodySD_I_100(piCode, fromDttm, toDttm); }  // SD-1-100 Carton 기준 정보 수신
+        else if (instanceNm == \"UCCInfoNav\") { ba = setReqBodySD_I_130(piCode); }                     // SD-1-130 출고 스캔 정보 수신
+        else if (instanceNm == \"UGIInfoNav\") { ba = setReqBodySD_I_090(piCode, fromDttm, toDttm); }     // SD-1-090 WMS Get Carton (UCC) Scan/ 출고 정보
+        else if (strStartsWith(instanceNm, \"UCCPacInfoNav\")) { ba = setReqBodySD_I_110(piCode, fromDttm, toDttm, factory); }  // SD-1-110 Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙)
+        else if (instanceNm == \"FPInfo\") { ba = setReqBodySD_I_170(piCode, fromDttm, toDttm); }         // SD-1-170 FPInfo
+        else if (strStartsWith(instanceNm, \"ShipInputSet\")) { ba = setReqBodySD_I_020(instanceNm, piCode, fromDttm, toDttm); }   // SD-I-020 Mercury shipment 수신
+        else if (instanceNm == \"GRInputSet\") { ba = setReqBodySD_I_150(piCode, factory, trgtDate); }           // SD-1-150 NBY 오더 입고/출고 실적 수신
+        else {
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+        }
+    }
+*/
+    if(piCode != null) {
+/*
+        if (piCode == \"SD-I-100\") {   // SD-1-100 Carton 기준 정보 수신
+            ba = setReqBodySD_I_100(wflNm, instanceNm, piCode, fromDttm, toDttm); 
+        } else if (piCode == \"SD-I-130\") { // SD-1-130 출고 스캔 정보 수신
+            ba = setReqBodySD_I_130(wflNm, instanceNm, piCode); 
+        } else if (piCode == \"SD-I-090\") { // SD-1-090 WMS Get Carton (UCC) Scan/ 출고 정보
+            ba = setReqBodySD_I_090(wflNm, instanceNm, piCode, fromDttm, toDttm); 
+        } else if (piCode == \"SD-I-110\") { // SD-1-110 Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙)
+            ba = setReqBodySD_I_110(wflNm, instanceNm, piCode, fromDttm, toDttm, factory); 
+        } else if (piCode == \"SD-I-170\") { // SD-1-170 FPInfo
+            ba = setReqBodySD_I_170(wflNm, instanceNm, piCode, fromDttm, toDttm); 
+        } else if (piCode == \"SD-I-150\") {  // SD-1-150 NBY 오더 입고/출고 실적 수신
+            ba = setReqBodySD_I_150(wflNm, instanceNm, piCode, factory, trgtDate); 
+        } else if (piCode == \"SD-I-020\") { // SD-I-020 Mercury shipment 수신
+            ba = setReqBodySD_I_020(wflNm, instanceNm, piCode, fromDttm, toDttm); 
+        } else {
+*/
+            string error = \"요청한 PICODE 대응하는 Function을 찾을 수 없습니다.\";
+            strToBA(ba, error);
+//        }
+    }
+
+    return ba;
+}
+ ",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

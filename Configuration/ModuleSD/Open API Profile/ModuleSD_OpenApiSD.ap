@@ -1,0 +1,1943 @@
+{
+  "Key": "DR1756966833104",
+  "Name": "OpenApiSD",
+  "Type": "Open API Profile",
+  "Version": 18,
+  "Folder": "ModuleSD",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: SD Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared SD Module API specifications.
+paths:
+  /DR/SD/InvoiceHeader:
+    $ref: './InvoiceHeader.yaml#/paths/~1DR~1SD~1InvoiceHeader'
+  /DR/SD/InvoiceItem:
+    $ref: './InvoiceItem.yaml#/paths/~1DR~1SD~1InvoiceItem'
+  /DR/SD/PackingInfo:
+    $ref: './PackingInfo.yaml#/paths/~1DR~1SD~1PackingInfo'
+  /DR/SD/InvoiceRecv:
+    $ref: './InvoiceRecv.yaml#/paths/~1DR~1SD~1InvoiceRecv'
+  /DR/SD/GIInfoNav:
+    $ref: './GIInfoNav.yaml#/paths/~1DR~1SD~1GIInfoNav'
+  /DR/SD/GRInfoNav:
+    $ref: './GRInfoNav.yaml#/paths/~1DR~1SD~1GRInfoNav'
+  /DR/SD/GRInputSet:
+    $ref: './GRInputSet.yaml#/paths/~1DR~1SD~1GRInputSet'
+  /DR/SD/CartonInfoNav:
+    $ref: './CartonInfoNav.yaml#/paths/~1DR~1SD~1CartonInfoNav'
+  /DR/SD/UCCInfoNav:
+    $ref: './UCCInfoNav.yaml#/paths/~1DR~1SD~1UCCInfoNav'
+  /DR/SD/UGIInfoNav:
+    $ref: './UGIInfoNav.yaml#/paths/~1DR~1SD~1UGIInfoNav'
+  /DR/SD/UCCUPCInfo:
+    $ref: './UCCUPCInfo.yaml#/paths/~1DR~1SD~1UCCUPCInfo'
+  /DR/SD/UCCPacInfoNav:
+    $ref: './UCCPacInfoNav.yaml#/paths/~1DR~1SD~1UCCPacInfoNav'
+  /DR/SD/ShipInputSet:
+    $ref: './ShipInputSet.yaml#/paths/~1DR~1SD~1ShipInputSet'
+  /DR/SD/FPInfo:
+    $ref: './FPInfo.yaml#/paths/~1DR~1SD~1FPInfo'
+  /DR/SD/SOAPSInputToInfoNav:
+    $ref: './SOAPSInputToInfoNav.yaml#/paths/~1DR~1SD~1SOAPSInputToInfoNav'
+  /DR/PULSE:
+    $ref: './Pulse.yaml#/paths/~1DR~1PULSE'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "CartonInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/CartonInfoNav:\r
+    post:\r
+      summary: Carton 기준 정보 수신(SD-I-100/SD-I-101)\r
+      description: '요청 데이터를 기반으로 Carton 기준 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCartonInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCartonInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCartonInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCartonInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqCartonInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetCartonInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResCartonInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Matnr:\r
+              type: string\r
+            Sortseq:\r
+              type: string\r
+            CartonInputToCartonInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice header records.\r
+                  items:\r
+                    $ref: '#/components/schemas/CartonInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetCartonInfoNav:\r
+      type: object\r
+      properties:\r
+        FromDt :\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+          \r
+    #응답데이터(CartonInfoNav)\r
+    CartonInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Matnr:\r
+          type: string\r
+        Customer:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        CrtnTyp:\r
+          type: string\r
+        Sortseq:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Sizedesc:\r
+          type: string\r
+        CrtnTypInner:\r
+          type: string\r
+        CrtnTyp:\r
+          type: string\r
+        CrtnTypOvrd:\r
+          type: string\r
+        FfsCrtnDescMetric:\r
+          type: string\r
+        FfsCrtnVolume:\r
+          type: string\r
+        FfsCrtnVolumeUnit:\r
+          type: string\r
+        FfsCrtnWeight:  \r
+          type: string\r
+        PackFactor:\r
+          type: integer\r
+        NetNetWght:\r
+          type: string\r
+        NetWght:\r
+          type: string\r
+        GrossWght:\r
+          type: string\r
+        WeightUnit:\r
+          type: string\r
+        Upc:\r
+          type: string\r
+        OiaCartonSku:\r
+          type: string\r
+        MaraChngDttm:\r
+          type: string\r
+        ChngDttm:\r
+          type: string\r
+        SvrSetupDttm:\r
+          type: string\r
+        aaa:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "FPInfo.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/FPInfo:\r
+    post:\r
+      summary: FGA 생산 계획 전송 (SD-I-170)/SDD-I-171\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFPInfo'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFPInfo'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFPInfo'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFPInfo'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqFPInfo:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetFPInfo'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResFPInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            FPInputToInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/FPInfoItem'\r
+                  \r
+    #요청데이터(TargetData)\r
+    TargetFPInfo:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        PlanDate:\r
+          type: string\r
+    \r
+    FPInfoItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        ZzEbeln:\r
+          type: string\r
+        ZzEbelp:\r
+          type: string\r
+        PlanDate:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        FgaLine:\r
+          type: string\r
+        StartDate:\r
+          type: string\r
+        EndDate:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Kwmeng:\r
+          type: string\r
+        Meins:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GIInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/GIInfoNav:\r
+    post:\r
+      summary: NBY 오더 출고 실적 수신(SD-1-150)\r
+      description: '요청 데이터를 기반으로 NBY 오더 출고 실적 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGIInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGIInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGIInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGIInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqGIInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetGIInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResGIInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Shipgroupid:\r
+              type: string\r
+            Zfcivno:\r
+              type: string\r
+            GIInputToGIInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice header records.\r
+                  items:\r
+                    $ref: '#/components/schemas/GIInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetGIInfoNav:\r
+      type: object\r
+      properties:\r
+        UpdYmd:\r
+          type: string\r
+          \r
+    #응답데이터(GIInfoNav)\r
+    GIInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Shipgroupid:\r
+          type: string\r
+        Zfcivno:\r
+          type: string\r
+        Venum:\r
+          type: string\r
+        VjFob:\r
+          type: string\r
+        DsFob:\r
+          type: string\r
+        Brgew:\r
+          type: string\r
+        Ntgew:\r
+          type: string\r
+        Gewei:\r
+          type: string\r
+        Volum:\r
+          type: string\r
+        Voleh:\r
+          type: string\r
+        PackQty:\r
+          type: string\r
+        Erdat:\r
+          type: string\r
+        Erzet:\r
+          type: string\r
+        Ernam:\r
+          type: string\r
+        Ercprog:\r
+          type: string\r
+        Erdatlo:\r
+          type: string\r
+        Ertimlo:\r
+          type: string\r
+        Erzonlo:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GRInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/GRInfoNav:\r
+    post:\r
+      summary: NBY 오더 생산 실적 수신(SD-1-160)\r
+      description: '요청 데이터를 기반으로 NBY 오더 생산 실적 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGRInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqGRInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetGRInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResGRInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Shipgroupid:\r
+              type: string\r
+            Workorderid:\r
+              type: string\r
+            GRInputToGRInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/GRInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetGRInfoNav:\r
+      type: object\r
+      properties:\r
+        UpdYmd:\r
+          type: string\r
+          \r
+    #응답데이터(GRInfoNav)\r
+    GRInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Shipgroupid:\r
+          type: string\r
+        Workorderid:\r
+          type: string\r
+        Total:\r
+          type: integer\r
+        UpdFlag:\r
+          type: string\r
+        Erdat:\r
+          type: string\r
+        Erzet:\r
+          type: string\r
+        Ernam:\r
+          type: string\r
+        Ercprog:\r
+          type: string\r
+        Erdatlo:\r
+          type: string\r
+        Ertimlo:\r
+          type: string\r
+        Erzonlo:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GRInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/GRInputSet:\r
+    post:\r
+      summary: NBY 오더 생산/출고 실적 수신(SD-I-150/SD-I-151)\r
+      description: '요청 데이터를 기반으로 NBY 오더 생산/출고 실적 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGRInputSet'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInputSet'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInputSet'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGRInputSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqGRInputSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetGRInputSet'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResGRInputSet:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            GRInputToGRInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice header records.\r
+                  items:\r
+                    $ref: '#/components/schemas/GRInputSetItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetGRInputSet:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        ScanDate:\r
+          type: string\r
+          \r
+    #응답데이터(GRInputSet)\r
+    GRInputSetItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        Shipgroupid:\r
+          type: string\r
+        Workorderid:\r
+          type: string\r
+        Orderid:\r
+          type: string\r
+        RecvDate:\r
+          type: string\r
+        IniShipDate:\r
+          type: string\r
+        ReqShipDate:\r
+          type: string\r
+        CGacDate:\r
+          type: string\r
+        PlanDate:\r
+          type: string\r
+        FinishDate:\r
+          type: string\r
+        ScanDate:\r
+          type: string\r
+        Shiptoregion:\r
+          type: string\r
+        Billtoregion:\r
+          type: string\r
+        StyleCd:\r
+          type: string\r
+        Gender:\r
+          type: string\r
+        J3asize:\r
+          type: string\r
+        Maktx:\r
+          type: string\r
+        Qty:\r
+          type: integer\r
+        PackQty:\r
+          type: integer\r
+        DsFob:\r
+          type: number\r
+        FacFob:\r
+          type: number\r
+        Zterm:\r
+          type: string\r
+        InvDate:\r
+          type: string\r
+        InvNo:\r
+          type: string\r
+        ConNo:\r
+          type: string\r
+        Brgew:\r
+          type: number\r
+        Ntgew:\r
+          type: number\r
+        CbmVol:\r
+          type: number",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "InvoiceHeader.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/InvoiceHeader:\r
+    post:\r
+      summary: Invoice Header 내역 조회(SD10220)\r
+      description: '요청 데이터를 기반으로 Invoice Header 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqInvoiceHeader'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceHeader'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceHeader'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceHeader'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqInvoiceHeader:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetHeader'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResInvoiceHeader:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            InvoiceHeader:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice header records.\r
+                  items:\r
+                    $ref: '#/components/schemas/InvoiceHeaderItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetHeader:\r
+      type: object\r
+      properties:\r
+        Key:\r
+          type: string\r
+        TargetSys:\r
+          type: string\r
+          \r
+    #응답데이터(InvoiceHeader)\r
+    InvoiceHeaderItem:\r
+      type: object\r
+      properties:\r
+        FactoryCode:\r
+          type: string\r
+        InvoiceNo:\r
+          type: string\r
+        PONumber:\r
+          type: string\r
+        Cartons:\r
+          type: string\r
+        LC:\r
+          type: string\r
+        ShipDate:\r
+          type: string\r
+        InvoiceDate:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "InvoiceItem.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/InvoiceItem:\r
+    post:\r
+      summary: Invoice Item 내역 조회(SD10230)\r
+      description: '요청 데이터를 기반으로 Invoice Item 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqInvoiceItem'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice item details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceItem'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceItem'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceItem'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqInvoiceItem:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResInvoiceItem:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            InvoiceItem:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice Items records.\r
+                  items:\r
+                    $ref: '#/components/schemas/InvoiceItemItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetItem:\r
+      type: object\r
+      properties:\r
+        Key:\r
+          type: string\r
+        TargetSys:\r
+          type: string\r
+    \r
+    #응답데이터(InvoiceItem)\r
+    InvoiceItemItem:\r
+      type: object\r
+      properties:\r
+        FactoryCode:\r
+          type: string\r
+        InvoiceNo:\r
+          type: string\r
+        PoNumber:\r
+          type: string\r
+        ItemSeq:\r
+          type: string\r
+        TotalQty:\r
+          type: string\r
+        Price:\r
+          Type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "InvoiceRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/InvoiceRecv:\r
+    post:\r
+      summary: Invoice Recive 내역 조회(SD10270)\r
+      description: '요청 데이터를 기반으로 Invoice Receive 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqInvoiceRecv'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceRecv'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceRecv'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResInvoiceRecv'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqInvoiceRecv:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetRecv'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResInvoiceRecv:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            InvoiceRecv:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice recive records.\r
+                  items:\r
+                    $ref: '#/components/schemas/InvoiceRecvItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetRecv:\r
+      type: object\r
+      properties:\r
+        Key:\r
+          type: string\r
+        TargetSys:\r
+          type: string\r
+          \r
+    #응답데이터(InvoiceReceive)\r
+    InvoiceRecvItem:\r
+      type: object\r
+      properties:\r
+        FactoryCode:\r
+          type: string\r
+        InvoiceNo:\r
+          type: string\r
+        PoNumber:\r
+          type: string\r
+        ItemSeq:\r
+          type: string\r
+        Cartons:\r
+          type: string\r
+        ShipDate:\r
+          type: string\r
+        InvoiceDate:\r
+          type: string\r
+        TotalQty:\r
+          type: string\r
+        NtGew:\r
+          type: string\r
+        BrGew:\r
+          type: string\r
+        Volum:\r
+          type: string\r
+        Fob:\r
+          type: string\r
+        Tracy:\r
+          type: string\r
+        Waers:\r
+          type: string\r
+        Meins:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PackingInfo.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/PackingInfo:\r
+    post:\r
+      summary: Packing 정보 조회(EX10021)\r
+      description: '요청 데이터를 기반으로 Packing 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPackingInfo'\r
+      responses:\r
+        '200':\r
+          description: Successful response with packing info details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPackingInfo'\r
+        '400':\r
+          description: Error response with packing info details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPackingInfo'\r
+        '500':\r
+          description: Error response with packing info details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPackingInfo'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqPackingInfo:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetPacking'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResPackingInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            PackingInfo:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of packing info records.\r
+                  items:\r
+                    $ref: '#/components/schemas/PackingInfoItem'\r
+\r
+    #요청데이터(TargetData)\r
+    TargetPacking:\r
+      type: object\r
+      properties:\r
+        LiFnr:\r
+          type: string\r
+        EbEln:\r
+          type: string\r
+        EbElp:\r
+          type: string\r
+        TargetSys:\r
+          type: string\r
+    \r
+    #응답데이터(PackingInfo)\r
+    PackingInfoItem:\r
+      type: object\r
+      properties:\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Etenr:\r
+          type: string\r
+        J3asize:\r
+          type: string\r
+        CrtnQty:\r
+          type: integer\r
+        Venum:\r
+          type: string\r
+        CrtnTyp:\r
+          type: string\r
+        Exidv:\r
+          type: string\r
+        Eannr:\r
+          type: string\r
+        LengOut:\r
+          type: string\r
+        WidOut:\r
+          type: string\r
+        HgtOut:\r
+          type: string\r
+        CrtnVol:\r
+          type: string\r
+        CrtnWgt:\r
+          type: string\r
+        CrtnDesc:\r
+          type: string\r
+        WgtUnit:\r
+          type: string\r
+        SizeUnit:\r
+          type: string\r
+        VolUnit:\r
+          type: string\r
+        UseType:\r
+          type: string\r
+        Tknum:\r
+          type: string\r
+        Zfcivno:\r
+          type: string\r
+        GrsWgt:\r
+          type: string\r
+        NetWgt:\r
+          type: string\r
+        TotGrsWgt:\r
+          type: string\r
+        TotNetWgt:\r
+          type: string\r
+        TotVol:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Netpr:\r
+          type: string\r
+        Waers:\r
+          type: string\r
+        ShipTo:\r
+          type: string\r
+        DestDesc:\r
+          type: string\r
+        DestOrigin:\r
+          type: string\r
+        Werks:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "SOAPSInputToInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/SOAPSInputToInfoNav:\r
+    post:\r
+      summary: get ZCS (SLT/FLT)(SD-1-180)\r
+      description: 'get ZCS (SLT/FLT) 정보를 전송합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqSOAPSInputToInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSOAPSInputToInfoNav'\r
+        '400':\r
+          description: Bad Request response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSOAPSInputToInfoNav'\r
+        '500':\r
+          description: Server Error response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResSOAPSInputToInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqSOAPSInputToInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Factory:\r
+              type: string\r
+            Ebeln:\r
+              type: string\r
+            Ebelp:\r
+              type: string\r
+            Matnr:\r
+              type: string\r
+            SOAPSInputToInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/SOAPSInputToInfoNavItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResSOAPSInputToInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: string\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetSOAPSInputToInfoNav:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+          \r
+    #응답데이터(SOAPSInputToInfoNav)\r
+    SOAPSInputToInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        ScmCd:\r
+          type: string\r
+        NikePlant:\r
+          type: string\r
+        Bedat:\r
+          type: string\r
+        GacDate:\r
+          type: string\r
+        BuyDate:\r
+          type: string\r
+        Kdmat:\r
+          type: string\r
+        Zmeng:\r
+          type: string\r
+        Zieme:\r
+          type: string\r
+        ZzPlanning:\r
+          type: string\r
+        ZzYear:\r
+          type: string\r
+        ZzCCountry:\r
+          type: string\r
+        Vbeln:\r
+          type: string\r
+          ",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "ShipInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/ShipInputSet:\r
+    post:\r
+      summary: Mercury PULL shipment info 송신 (SD-I-020/SD-I-021)\r
+      description: 'Mercury Shipment를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqShipInputNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResShipInputNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResShipInputNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResShipInputNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqShipInputNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetShipInputNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResShipInputNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            ShipInputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ShipInputNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetShipInputNav:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+          \r
+    #응답데이터(ShipInputNav)\r
+    ShipInputNavItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        Tknum:\r
+          type: string\r
+        PoNo:\r
+          type: string\r
+        PoItem:\r
+          type: string\r
+        InvoiceNo:\r
+          type: string\r
+        InvoiceDate:\r
+          type: string\r
+        LspBkgnNbr:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        Xblnr:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Ntgew:\r
+          type: string\r
+        Brgew:\r
+          type: string\r
+        Volum:\r
+          type: string\r
+        GrossWeight:\r
+          type: string\r
+        NetWeight:\r
+          type: string\r
+        LotNo:\r
+          type: string\r
+        CtQty:\r
+          type: string\r
+        ShoeQty:\r
+          type: string\r
+        UccFrom:\r
+          type: string\r
+        UccTo:\r
+          type: string\r
+        Meins:\r
+          type: string\r
+        Gewei:\r
+          type: string\r
+        Voleh:\r
+          type: string\r
+        ErdatLo:\r
+          type: string\r
+        BookingId:\r
+          type: string\r
+        FfsLspCd:\r
+          type: string\r
+        FfsLspDesc:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "UCCInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/UCCInfoNav:\r
+    post:\r
+      summary: 출고 스캔 정보 수신(SD-1-130) 및 SD-I-131\r
+      description: '요청 데이터를 기반으로 출고 스캔 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqUCCInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response with invoice header details.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqUCCInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetUCCInfoNav'\r
+            SuccessData:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/SuccessUCCInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResUCCInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sdate:\r
+              type: string\r
+            Stime:\r
+              type: string\r
+            UCCInputToUCCInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  description: Array of invoice header records.\r
+                  items:\r
+                    $ref: '#/components/schemas/UCCInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetUCCInfoNav:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+\r
+    #요청데이터(SuccessData)\r
+    SuccessUCCInfoNav:\r
+      type: object\r
+      properties:\r
+        SDate:\r
+          type: string\r
+        STime:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Exidv:\r
+          type: string\r
+        Pistate:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+          \r
+    #응답데이터(UCCInfoNav)\r
+    UCCInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Sdate:\r
+          type: string\r
+        Stime:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Exidv:\r
+          type: string\r
+        Werks:\r
+          type: string\r
+        LgortFr:\r
+          type: string\r
+        LgortTo:\r
+          type: string\r
+        Lgpla:\r
+          type: string\r
+        Brgew:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "UCCPacInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/UCCPacInfoNav:\r
+    post:\r
+      summary: Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙)(SD-1-110) 및 SD-I-111\r
+      description: 'Carton (UCC) 기준 정보 (제품 Size별 Carton 스펙) 정보를 전송합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqUCCPacInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCPacInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCPacInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCPacInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqUCCPacInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetUCCPacInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResUCCPacInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            ZzFactory:\r
+              type: string\r
+            Exidv:\r
+              type: string\r
+            UCCPacInputToUCCPacInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/UCCPacInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetUCCPacInfoNav:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+          \r
+    #응답데이터(UCCPacInfoNav)\r
+    UCCPacInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Etenr:\r
+          type: string\r
+        J3asize:\r
+          type: string\r
+        CrtnQty:\r
+          type: integer\r
+        Venum:\r
+          type: string\r
+        CrtnTyp:\r
+          type: string\r
+        Exidv:\r
+          type: string\r
+        Eannr:\r
+          type: string\r
+        LengOut:\r
+          type: string\r
+        WidOut:\r
+          type: string\r
+        HgtOut:\r
+          type: string\r
+        CrtnVol:\r
+          type: string\r
+        CrtnWgt:\r
+          type: string\r
+        BoxWgt:\r
+          type: string\r
+        CrtnDesc:\r
+          type: string\r
+        WgtUnit:\r
+          type: string\r
+        SizeUnit:\r
+          type: string\r
+        VolUnit:\r
+          type: string\r
+        UseType:\r
+          type: string\r
+        Tknum:\r
+          type: string\r
+        Zfcivno:\r
+          type: string\r
+        GrsWgt:\r
+          type: string\r
+        NetWgt:\r
+          type: string\r
+        TotGrsWgt:\r
+          type: string\r
+        TotNetWgt:\r
+          type: string\r
+        TotVol:\r
+          type: string\r
+        Matnr:\r
+          type: string\r
+        Netpr:\r
+          type: string\r
+        Waers:\r
+          type: string\r
+        ShipTo:\r
+          type: string\r
+        DestDesc:\r
+          type: string\r
+        DestOrigin:\r
+          type: string\r
+        ZzFactory:\r
+          type: string\r
+        Genderage:\r
+          type: string\r
+        Genderagename:\r
+          type: string\r
+        FfsAddDttm:\r
+          type: string\r
+        FfsChngDttm:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "UCCUPCInfo.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/UCCUPCInfo:\r
+    post:\r
+      summary: Mercury의 UCC와 ERP의 SO(PO) 전송(SD-1-140) 및 SD-I-141\r
+      description: 'Mercury의 UCC와 ERP의 SO(PO) 전송요청하여 반환받은 정보를 DB에 저장한다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqUCCUPCInfo'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCUPCInfo'\r
+        '400':\r
+          description: Error response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCUPCInfo'\r
+        '500':\r
+          description: Error response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUCCUPCInfo'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqUCCUPCInfo:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetUCCUPCInfo'\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/UCCUPCInfoItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResUCCUPCInfo:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            results:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/UCCUPCInfoItem'\r
+\r
+    #요청데이터(TargetData)\r
+    TargetUCCUPCInfo:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+          \r
+    #응답데이터(results)\r
+    UCCUPCInfoItem:\r
+      type: object\r
+      properties:\r
+        __metadata:\r
+          type: object\r
+          $ref: '#/components/schemas/metadata'\r
+        Exidv:\r
+          type: string\r
+        Eannr:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        J3asize:\r
+          type: string\r
+        CrtnTyp:\r
+          type: string\r
+        CrtnQty:\r
+          type: integer\r
+        Matnr:\r
+          type: string\r
+        CrtnWgt:\r
+          type: number\r
+        BoxWgt:\r
+          type: number\r
+        GrsWgt:\r
+          type: number\r
+        MatnrCs:\r
+          type: string\r
+        ZzCustomer:\r
+          type: string\r
+        Auart:\r
+          type: string\r
+        Audat:\r
+          type: string\r
+        Erdat:\r
+          type: string\r
+        Erzet:\r
+          type: string\r
+        Erzetf:\r
+          type: string\r
+        Erzett:\r
+          type: string\r
+        ZzPlanning:\r
+          type: string\r
+        ZzYear:\r
+          type: string\r
+        DelFlag:\r
+          type: string\r
+        FfsAddDate:\r
+          type: string\r
+        FfsAddTime:\r
+          type: string\r
+        FfsChngDate:\r
+          type: string\r
+        FfsChngTime:\r
+          type: string\r
+\r
+    #응답데이터(results:metadata)\r
+    metadata:\r
+      type: object\r
+      properties:\r
+        id:\r
+          type: string\r
+        uri:\r
+          type: string\r
+        type:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "UGIInfoNav.yaml",
+        "fileContent": "paths:\r
+  /DR/SD/UGIInfoNav:\r
+    post:\r
+      summary: WMS Get Carton (UCC) Scan/ 출고 정보(SD-1-090) 및 SD-I-091\r
+      description: 'WMS Get Carton (UCC) Scan/ 출고 정보를 전송합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqUGIInfoNav'\r
+      responses:\r
+        '200':\r
+          description: Successful response.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUGIInfoNav'\r
+        '400':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUGIInfoNav'\r
+        '500':\r
+          description: Error Message return.\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResUGIInfoNav'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqUGIInfoNav:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            TargetData:\r
+              $ref: '#/components/schemas/TargetUGIInfoNav'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResUGIInfoNav:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+#            Lifnr:\r
+#              type: string\r
+#            Exidv:\r
+#              type: string\r
+            UGIInputToUGIInfoNav:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/UGIInfoNavItem'\r
+        \r
+\r
+    #요청데이터(TargetData)\r
+    TargetUGIInfoNav:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        FromDt:\r
+          type: string\r
+        ToDt:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+          \r
+    #응답데이터(UGIInfoNav)\r
+    UGIInfoNavItem:\r
+      type: object\r
+      properties:\r
+        Factory:\r
+          type: string\r
+        Ebeln:\r
+          type: string\r
+        Ebelp:\r
+          type: string\r
+        Exidv:\r
+          type: string\r
+        Venum:\r
+          type: string\r
+        Tknum:\r
+          type: string\r
+        FfsChngDttm:\r
+          type: string",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "SD-131 기능 추가"
+}

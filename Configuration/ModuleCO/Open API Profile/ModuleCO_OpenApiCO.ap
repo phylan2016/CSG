@@ -1,0 +1,680 @@
+{
+  "Key": "DR1757637333757",
+  "Name": "OpenApiCO",
+  "Type": "Open API Profile",
+  "Version": 9,
+  "Folder": "ModuleCO",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: CO Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared CO Module API specifications.
+paths:
+  /DR/CO/DeptMaster:
+    $ref: './DeptMaster.yaml#/paths/~1DR~1CO~1DeptMaster'
+  /DR/CO/EmpMaster:
+    $ref: './EmpMaster.yaml#/paths/~1DR~1CO~1EmpMaster'
+  /DR/CO/CostcenterMaster:
+    $ref: './CostcenterMaster.yaml#/paths/~1DR~1CO~1CostcenterMaster'
+  /DR/CO/CostcenterDept:
+    $ref: './CostcenterDept.yaml#/paths/~1DR~1CO~1CostcenterDept'
+  /DR/PULSE:
+    $ref: './Pulse.yaml#/paths/~1DR~1PULSE'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "CostcenterDept.yaml",
+        "fileContent": "paths:\r
+  /DR/CO/CostcenterDept:\r
+    post:\r
+      summary: 코스트센터 부서매핑(CO00510)\r
+      description: '요청 데이터를 기반으로 코스트센터 부서매핑 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCostcenterDept'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterDept'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterDept'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterDept'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqCostcenterDept:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            IfStat:\r
+              $ref: '#/components/schemas/IfStatInfo'\r
+            CostcenterDept:\r
+              type: object\r
+              properties:\r
+                items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/CostcenterDeptItem'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResCostcenterDept:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            result:\r
+              type: object\r
+              properties:\r
+                Rtncd:\r
+                  type: string\r
+                Rtnmsg:\r
+                  type: string\r
+\r
+ #요청데이터(CostcenterDept)\r
+    CostcenterDeptItem:\r
+      type: object\r
+      properties:\r
+        Zifcd:\r
+          type: string\r
+        Diekz:\r
+          type: string\r
+        Bukrs:\r
+          type: string\r
+        Deptno:\r
+          type: string\r
+        Kostl:\r
+          type: string\r
+        Ltxko:\r
+          type: string\r
+        Datab:\r
+          type: string\r
+        Ernamcm:\r
+          type: string\r
+        Erdatgl:\r
+          type: string\r
+        Aenamcm:\r
+          type: string\r
+        Aedatgl:\r
+          type: string\r
+        Zimecsnflg:\r
+          type: string\r
+        Auslt:\r
+          type: string\r
+        Plant:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Arbplnm:\r
+          type: string\r
+\r
+        \r
+    #요청데이터(Ifstat)\r
+    IfStatInfo:\r
+      type: object\r
+      properties:\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+        ",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "CostcenterMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/CO/CostcenterMaster:\r
+    post:\r
+      summary: 코스트센터 Master(CO00500)\r
+      description: '요청 데이터를 기반으로 코스트센터 Master 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCostcenterMaster'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterMaster'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterMaster'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCostcenterMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqCostcenterMaster:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            IfStat:\r
+              $ref: '#/components/schemas/IfStatInfo'\r
+            CostcenterMaster:\r
+              type: object\r
+              properties:\r
+                items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/CostcenterMasterItem'\r
+      \r
+    #응답데이터 구조 정의\r
+    ResCostcenterMaster:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+            type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            result:\r
+              type: object\r
+              properties:\r
+                Rtncd:\r
+                  type: string\r
+                Rtnmsg:\r
+                  type: string        \r
+\r
+    #요청데이터(CostcenterMaster)\r
+    CostcenterMasterItem:\r
+      type: object\r
+      properties:\r
+        Zifcd:\r
+          type: string\r
+        Diekz:\r
+          type: string\r
+        Bukrs:\r
+          type: string\r
+        Kostl:\r
+          type: string\r
+        Ltxen:\r
+          type: string\r
+        Ltxko:\r
+          type: string\r
+        Plant:\r
+          type: string\r
+        Arbpl:\r
+          type: string\r
+        Arbplnm:\r
+          type: string\r
+        Kosar:\r
+          type: string\r
+        Datab:\r
+          type: string\r
+        Datbi:\r
+          type: string\r
+        Alltext:\r
+          type: string\r
+        Usnam:\r
+          type: string\r
+        Ersda:\r
+          type: string\r
+        Username:\r
+          type: string\r
+        Udate:\r
+          type: string\r
+        Zimecsnflg:\r
+          type: string\r
+        Auslt:\r
+          type: string\r
+          \r
+    #요청데이터(Ifstat)\r
+    IfStatInfo:\r
+      type: object\r
+      properties:\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+          ",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DeptMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/CO/DeptMaster:\r
+    post:\r
+      summary: 부서마스터 송신(CO-IF010, CO-IF020 통합)\r
+      description: '부서마스터 정보를 전송한 후 SAP 처리결과를 반환받습니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDeptMaster'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDeptMaster'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDeptMaster'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDeptMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqDeptMaster:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          description: 회사코드\r
+        HeaderToItem:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/HeaderToItemItem'\r
+        HeaderToReturn: \r
+          type: array\r
+          items:\r
+            type: object  \r
+            $ref: '#/components/schemas/HeaderToReturnItem'   \r
+    \r
+    # 응답데이터 구조 정의\r
+    ResDeptMaster:\r
+      type: object\r
+      properties:\r
+         d:\r
+           type: object\r
+           properties:\r
+            HeaderToReturn:\r
+             type: object\r
+             properties:\r
+               results:\r
+                type: array\r
+                items: \r
+                 $ref: '#/components/schemas/HeaderToReturnItem'\r
+        \r
+    # 요청데이터(HeaderToItem)\r
+    HeaderToItemItem:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          description: 회사코드\r
+        Zdepid:\r
+          type: string\r
+          description: 부서ID\r
+        Zdepnl:\r
+          type: string\r
+          description: 부서명(한글)\r
+        Zdepne:\r
+          type: string\r
+          description: 부서명(영문)\r
+        Ztrelv:\r
+          type: string\r
+          description: 트리레벨\r
+        Zparid:\r
+          type: string\r
+          description: 상위부서ID\r
+        Zorglv:\r
+          type: string\r
+          description: 조직레벨\r
+        Zorgty:\r
+          type: string\r
+          description: 조직유형\r
+        Zedtfr:\r
+          type: string\r
+          description: 유효시작일자\r
+        Zedtto:\r
+          type: string\r
+          description: 유효종료일자\r
+        Zeffst:\r
+          type: string\r
+          description: 유효상태\r
+        Zstats:\r
+          type: string\r
+          description: 상태\r
+        Zdeplo:\r
+          type: string\r
+          description: 부서위치\r
+        Picode:\r
+          type: string\r
+          description: PI코드\r
+        Pistat:\r
+          type: string\r
+          description: PI상태\r
+        Pidate:\r
+          type: string\r
+          description: PI날짜\r
+        Pitime:\r
+          type: string\r
+          description: PI시간\r
+          \r
+    # 응답데이터(HeaderToReturn)\r
+    HeaderToReturnItem:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+          description: 회사코드\r
+        Zdepid:\r
+          type: string\r
+          description: 부서ID\r
+        Zrtncd:\r
+          type: string\r
+          description: 리턴코드\r
+        Zrtnmg:\r
+          type: string\r
+          description: 리턴메시지\r
+        Picode:\r
+          type: string\r
+          description: PI코드\r
+        Pistat:\r
+          type: string\r
+          description: PI상태\r
+        Pidate:\r
+          type: string\r
+          description: PI날짜\r
+        Pitime:\r
+          type: string\r
+          description: PI시간",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "EmpMaster.yaml",
+        "fileContent": "paths:\r
+  /DR/CO/EmpMaster:\r
+    post:\r
+      summary: 사원마스터 수신(C-I-060, CO00060)\r
+      description: '요청 데이터를 기반으로 부서마스터 정보를 반환합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqEmpMaster'\r
+      responses:\r
+        '200':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResEmpMaster'\r
+        '400':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResEmpMaster'\r
+        '500':\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResEmpMaster'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqEmpMaster:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+        HeaderToItem:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/HeaderToItem'\r
+        HeaderToItem2:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/HeaderToItem2'\r
+        HeaderToReturn:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/HeaderToReturnItem'\r
+        HeaderToReturn2:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/HeaderToReturn2Item'\r
+    \r
+    #응답데이터 구조 정의\r
+    ResEmpMaster:\r
+      type: object\r
+      properties:\r
+         d:\r
+           type: object\r
+           properties:\r
+            HeaderToReturn:\r
+             type: object\r
+             properties:\r
+               results:\r
+                type: array\r
+                items: \r
+                 $ref: '#/components/schemas/HeaderToReturnItem'\r
+            HeaderToReturn2:\r
+             type: object\r
+             properties:\r
+               results:\r
+                type: array\r
+                items: \r
+                 $ref: '#/components/schemas/HeaderToReturn2Item'\r
+\r
+    #요청데이터(HeaderToItem)\r
+    HeaderToItem:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+        Zempid:\r
+          type: string\r
+        Zempnm:\r
+          type: string\r
+        Zdepid:\r
+          type: string\r
+        Zdepnm:\r
+          type: string\r
+        Zpphcd:\r
+          type: string\r
+        Zbnkct:\r
+          type: string\r
+        Zbnkid:\r
+          type: string\r
+        Zbacno:\r
+          type: string\r
+        Zemail:\r
+          type: string\r
+        Zjobrk:\r
+          type: string\r
+        Zjobps:\r
+          type: string\r
+        Zsupty:\r
+          type: string\r
+        Zempst:\r
+          type: string\r
+        Zfore0:\r
+          type: string\r
+        Zfore1:\r
+          type: string\r
+        Zfore2:\r
+          type: string\r
+        Zfore3:\r
+          type: string\r
+        Zfore4:\r
+          type: string\r
+        Zfore5:\r
+          type: string\r
+        Zeffdt:\r
+          type: string\r
+        Zjobcd:\r
+          type: string\r
+        Zeffst:\r
+          type: string\r
+        Zstats:\r
+          type: string\r
+        Zforei:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+\r
+    #요청데이터(HeaderToItem2 - 겸직정보)\r
+    HeaderToItem2:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+        Zempid:\r
+          type: string\r
+        Zdepid:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+\r
+    #응답데이터(HeaderToReturn)\r
+    HeaderToReturnItem:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+        Zempid:\r
+          type: string\r
+        Zrtncd:\r
+          type: string\r
+        Zrtnmg:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+\r
+    #응답데이터(HeaderToReturn2)\r
+    HeaderToReturn2Item:\r
+      type: object\r
+      properties:\r
+        Bukrs:\r
+          type: string\r
+        Zempid:\r
+          type: string\r
+        Zdepid:\r
+          type: string\r
+        Zrtncd:\r
+          type: string\r
+        Zrtnmg:\r
+          type: string\r
+        Picode:\r
+          type: string\r
+        Pistat:\r
+          type: string\r
+        Pidate:\r
+          type: string\r
+        Pitime:\r
+          type: string\r
+          ",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    get:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\b.zip"
+}

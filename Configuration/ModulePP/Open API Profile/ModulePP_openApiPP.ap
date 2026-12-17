@@ -1,0 +1,229 @@
+{
+  "Key": "DR1756105076669",
+  "Name": "openApiPP",
+  "Type": "Open API Profile",
+  "Version": 3,
+  "Folder": "ModulePP",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.3
+info:
+  title: SAP PP Target Service API Master
+  version: 1.0.0
+  description: Master file referencing PP00140 and PP00150 API specifications
+
+servers:
+  - url: http://cserpdev.dskorea.com:8080/sap/rest
+    description: Development Server
+
+paths:
+  /pp/oper-confirm:
+    $ref: './PP00140.yaml#/paths/~1pp~1oper-confirm'
+  /pp/stock-transfer:
+    $ref: './PP00150.yaml#/paths/~1pp~1stock-transfer'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "PP00140.yaml",
+        "fileContent": "openapi: 3.0.3\r
+paths:\r
+  /pp/oper-confirm:\r
+    post:\r
+      summary: Operation Confirmation (PP00140)\r
+      description: Accepts PP00140 operation confirmation data\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ZDRTARGET_MESSAGE_PP00140'\r
+      responses:\r
+        '200':\r
+          description: Success\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ZPPSPICD'\r
+\r
+components:\r
+  schemas:\r
+    ZPPSPICD:\r
+      type: object\r
+      properties:\r
+        PICODE:\r
+          type: string\r
+        PISTAT:\r
+          type: string\r
+        PIDATE:\r
+          type: string\r
+        PITIME:\r
+          type: string\r
+\r
+    ZPPTARGET_DATA_PP00140_IN_TAB1:\r
+      type: object\r
+      properties:\r
+        ZIF_NO: { type: string }\r
+        ZCOUNTRY: { type: string }\r
+        ZGUBUN: { type: string }\r
+        WERKS: { type: string }\r
+        AUFNR: { type: string }\r
+        MATNR: { type: string }\r
+        VORNR: { type: string }\r
+        ARBPL: { type: string }\r
+        BUDAT: { type: string }\r
+        ZTYPE: { type: string }\r
+        STEUS: { type: string }\r
+        ZFINAL: { type: string }\r
+        J_3AMSTAT: { type: string }\r
+        LMNGA: { type: string }\r
+        XMNGA: { type: string }\r
+        GRUND: { type: string }\r
+        J_3ASIZE: { type: string }\r
+        MENGE: { type: string }\r
+        CHARG: { type: string }\r
+        MEINS: { type: string }\r
+        AUERU: { type: string }\r
+        BLDAT: { type: string }\r
+        ZSHIFT: { type: string }\r
+        ZTYPE_EXT: { type: string }\r
+        LIFNR: { type: string }\r
+        ZTEXT1: { type: string }\r
+        ZTEXT2: { type: string }\r
+        LGORT: { type: string }\r
+        ZIF_SDATE: { type: string }\r
+        ZIF_STIME: { type: string }\r
+        ZIF_BNAME: { type: string }\r
+\r
+    ZPPTARGET_DATA_PP00140_I_TAB1:\r
+      type: object\r
+      properties:\r
+        item:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ZPPTARGET_DATA_PP00140_IN_TAB1'\r
+\r
+    ZPPTARGET_DATA_PP00140_IFSTAT1:\r
+      type: object\r
+      properties:\r
+        PICODE: { type: string }\r
+        PISTAT: { type: string }\r
+        PIDATE: { type: string }\r
+        PITIME: { type: string }\r
+\r
+    ZDRTARGET_DATA_PP00140:\r
+      type: object\r
+      properties:\r
+        IN_TAB: { $ref: '#/components/schemas/ZPPTARGET_DATA_PP00140_I_TAB1' }\r
+        IFSTAT: { $ref: '#/components/schemas/ZPPTARGET_DATA_PP00140_IFSTAT1' }\r
+\r
+    ZDRTARGET_MESSAGE_PP00140:\r
+      type: object\r
+      properties:\r
+        TARGET_MESSAGE_PP00140: { $ref: '#/components/schemas/ZDRTARGET_DATA_PP00140' }",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PP00150.yaml",
+        "fileContent": "openapi: 3.0.3\r
+paths:\r
+  /pp/stock-transfer:\r
+    post:\r
+      summary: Stock Transfer Receive (PP00150)\r
+      description: Accepts PP00150 stock transfer data\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json:\r
+            schema:\r
+              $ref: '#/components/schemas/ZDRTARGET_MESSAGE_PP00150'\r
+      responses:\r
+        '200':\r
+          description: Success\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ZPPSPICD'\r
+\r
+components:\r
+  schemas:\r
+    ZPPSPICD:\r
+      type: object\r
+      properties:\r
+        PICODE: { type: string }\r
+        PISTAT: { type: string }\r
+        PIDATE: { type: string }\r
+        PITIME: { type: string }\r
+\r
+    ZDRTARGET_DATA_PP00150_IN_TAB:\r
+      type: object\r
+      properties:\r
+        ZIF_NO: { type: string }\r
+        ZCOUNTRY: { type: string }\r
+        ZGUBUN: { type: string }\r
+        MGUBUN: { type: string }\r
+        WERKS: { type: string }\r
+        MATNR: { type: string }\r
+        J_3AMSTAT: { type: string }\r
+        J_3ASIZE: { type: string }\r
+        CHARG: { type: string }\r
+        MENGE: { type: string }\r
+        MEINS: { type: string }\r
+        BUDAT: { type: string }\r
+        BLDAT: { type: string }\r
+        WERKS_F: { type: string }\r
+        LGORT_F: { type: string }\r
+        WERKS_T: { type: string }\r
+        LGORT_T: { type: string }\r
+        LIFNR: { type: string }\r
+        KOSTL: { type: string }\r
+        BWART: { type: string }\r
+        SOBKZ: { type: string }\r
+        EBELN: { type: string }\r
+        EBELP: { type: string }\r
+        KDAUF: { type: string }\r
+        KDPOS: { type: string }\r
+        ZIF_SDATE: { type: string }\r
+        ZIF_STIME: { type: string }\r
+        ZIF_BNAME: { type: string }\r
+        AUFNR: { type: string }\r
+        ZGDELIV: { type: string }\r
+        ZTNUMB: { type: string }\r
+\r
+    ZDRTARGET_DATA_PP00150_IN_TAB:\r
+      type: object\r
+      properties:\r
+        item:\r
+          type: array\r
+          items:\r
+            $ref: '#/components/schemas/ZDRTARGET_DATA_PP00150_IN_TAB'\r
+\r
+    ZDRTARGET_DATA_PP00150:\r
+      type: object\r
+      properties:\r
+        IN_TAB: { $ref: '#/components/schemas/ZDRTARGET_DATA_PP00150_IN_TAB' }\r
+        IFSTAT: { $ref: '#/components/schemas/ZPPSPICD' }\r
+\r
+    ZDRTARGET_MESSAGE_PP00150:\r
+      type: object\r
+      properties:\r
+        TARGET_MESSAGE_PP00150: { $ref: '#/components/schemas/ZDRTARGET_DATA_PP00150' }",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from C:\\Project\\창신INC\\소스백업\\export_cqs.20260518_180000.zip"
+}

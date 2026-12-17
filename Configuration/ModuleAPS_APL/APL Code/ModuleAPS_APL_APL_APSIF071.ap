@@ -1,0 +1,284 @@
+{
+  "Key": "DR1796191308450",
+  "Name": "APL_APSIF071",
+  "Type": "APL Code",
+  "Version": 1,
+  "Folder": "ModuleAPS_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "// 새 APL Code: ModuleAPS_APL.APL_APSIF071
+// 기존 WFL_Consumer에서 토큰 발급(HEAD) 후 데이터 전송(POST) 시 호출한다.
+import ultra.openapi.ModuleAPS.OpenApiAPS;
+import ultra.Common_Ultra.UFL_Audit;
+import apl.Common_APL.APL_Func_Common;
+import apl.Common_APL.APL_Func_Audit;
+import apl.Database_APL.APL_DBConn_Custom;
+import apl.ModuleAPS_APL.APL_SQL_Functions;
+
+string apsif071Database;
+// 이번 요청에 담은 원본 키만 보관하여 응답 후 해당 행만 갱신한다.
+list<map<string, string>> apsif071Sent = listCreate(map<string, string>);
+string apsif071Error = \"\";
+
+// APL_ModuleAPS.updateTransResultStatus에서 호출한다. Mapping에는 업무별 상태 판정을 두지 않는다.
+void updateAPSIF071Status(string wflNm, string instanceNm, string piCode,
+                            int httpCode, bytearray body) {
+    if(listSize(apsif071Sent) == 0) return;
+    boolean success = completeAPSIF071(wflNm, instanceNm, piCode, httpCode, body, \"E\", true);
+    if(!success) {
+        string message = apsif071Error;
+        // 통신 오류나 응답 해석 실패는 로그만 남긴다. PISTAT는 R을 유지해 다음 주기에 재처리한다.
+        string responseData = \"\";
+        if(body != null) responseData = baToStr(body, \"UTF-8\");
+        saveIFErrLogWithData(wflNm, instanceNm, piCode, \"E\", message, responseData);
+    }
+}
+
+// 전송용 날짜 변환과 별개로 DB 원본 키를 저장한다. 응답 후 상태 갱신에 사용한다.
+void rememberAPSIF071Row(table rows, int index, string tabnm) {
+    map<string, string> key = mapCreate(string, string);
+    mapSet(key, \"tabnm\", tabnm);
+    mapSet(key, \"scoid\", (string)tableGet(rows, index, \"scoid\"));
+    mapSet(key, \"plndt\", (string)tableGet(rows, index, \"plndt\"));
+    mapSet(key, \"pseqe\", (string)tableGet(rows, index, \"pseqe\"));
+    if(tabnm != \"HEADER\") mapSet(key, \"dyseq\", (string)tableGet(rows, index, \"dyseq\"));
+    if(tabnm == \"PEG\") mapSet(key, \"zdpeg\", (string)tableGet(rows, index, \"zdpeg\"));
+    listAdd(apsif071Sent, key);
+}
+
+// Header/Detail/PEG 조회 → OpenAPI UDR 매핑 → JSON 생성. 이 단계에서는 PISTAT를 바꾸지 않는다.
+bytearray setReqBodyAPSIF071(string wflNm, string instanceNm, string piCode,
+                           string dbname, string location) {
+    bytearray body;
+    if(listSize(apsif071Sent) != 0) {
+        apsif071Error = \"A previous request is still pending.\";
+        return null;
+    }
+    apsif071Error = \"\";
+    try {
+        apsif071Database = getDbProfile(dbname, location, piCode);
+        if(apsif071Database == null || apsif071Database == \"\") {
+            apsif071Error = \"APS database profile was not found.\";
+            return null;
+        }
+        // 중요: PEG는 Detail의 PISTAT='R'을 기준으로 조회한다.
+        // 세 테이블의 전송 대상을 모두 먼저 조회하고, SAP 응답을 받기 전까지 R 상태를 유지한다.
+        table headers = sqlPrepSelect(SQL_APSIF071_HEADER, \"R\", apsif071Database);
+        table details = sqlPrepSelect(SQL_APSIF071_DETAIL, \"R\", apsif071Database);
+        table pegs = sqlPrepSelect(SQL_APSIF071_PEG, \"R\", apsif071Database);
+        if(headers == null || details == null || pegs == null) {
+            apsif071Error = \"Failed to read one of the three source tables.\";
+            return null;
+        }
+        APSIF071Request request = udrCreate(APSIF071Request);
+        list<APSIF071Header> headerItems = listCreate(APSIF071Header);
+        list<APSIF071Detail> detailItems = listCreate(APSIF071Detail);
+        list<APSIF071Peg> pegItems = listCreate(APSIF071Peg);
+        for(int i = 0; i < tableRowCount(headers); i++) {
+            APSIF071Header item = udrCreate(APSIF071Header);
+            item.scoid = (string)tableGet(headers, i, \"scoid\");
+            item.plndt = (string)tableGet(headers, i, \"plndt_send\");
+            item.pseqe = (string)tableGet(headers, i, \"pseqe\");
+            item.ptype = (string)tableGet(headers, i, \"ptype\");
+            item.zoutdat_s = (string)tableGet(headers, i, \"zoutdat_s\");
+            item.zoutdat_e = (string)tableGet(headers, i, \"zoutdat_e\");
+            item.werks = (string)tableGet(headers, i, \"from_plant\");
+            item.matnr = (string)tableGet(headers, i, \"matnr\");
+            item.lifnr = (string)tableGet(headers, i, \"vendor_code\");
+            item.menge = (double)tableGet(headers, i, \"menge\");
+            item.meins = (string)tableGet(headers, i, \"uom\");
+            item.xmnga = (double)tableGet(headers, i, \"xmnga\");
+            listAdd(headerItems, item);
+            rememberAPSIF071Row(headers, i, \"HEADER\");
+        }
+        for(int i = 0; i < tableRowCount(details); i++) {
+            APSIF071Detail item = udrCreate(APSIF071Detail);
+            item.scoid = (string)tableGet(details, i, \"scoid\");
+            item.dyseq = (string)tableGet(details, i, \"dyseq\");
+            item.plndt = (string)tableGet(details, i, \"plndt_send\");
+            item.pseqe = (string)tableGet(details, i, \"pseqe\");
+            item.zoutdat = (string)tableGet(details, i, \"zoutdat\");
+            item.zindat = (string)tableGet(details, i, \"zindat\");
+            item.werks = (string)tableGet(details, i, \"from_plant\");
+            item.menge = (double)tableGet(details, i, \"menge\");
+            item.meins = (string)tableGet(details, i, \"uom\");
+            listAdd(detailItems, item);
+            rememberAPSIF071Row(details, i, \"DETAIL\");
+        }
+        for(int i = 0; i < tableRowCount(pegs); i++) {
+            APSIF071Peg item = udrCreate(APSIF071Peg);
+            item.scoid = (string)tableGet(pegs, i, \"scoid\");
+            item.dyseq = (string)tableGet(pegs, i, \"dyseq\");
+            item.plndt = (string)tableGet(pegs, i, \"plndt_send\");
+            item.pseqe = (string)tableGet(pegs, i, \"pseqe\");
+            item.zdpeg = (string)tableGet(pegs, i, \"zdpeg\");
+            item.peg_qty = (double)tableGet(pegs, i, \"peg_qty\");
+            item.peg_uom = (string)tableGet(pegs, i, \"peg_meins\");
+            item.zdpeg_plant = (string)tableGet(pegs, i, \"peg_plant\");
+            item.zdpeg_wc = (string)tableGet(pegs, i, \"peg_workcenter\");
+            item.pd_werks = (string)tableGet(pegs, i, \"peg_default_werks\");
+            item.pd_arbpl = (string)tableGet(pegs, i, \"peg_default_arbpl\");
+            listAdd(pegItems, item);
+            rememberAPSIF071Row(pegs, i, \"PEG\");
+        }
+        if(listSize(apsif071Sent) == 0) return null;
+        request.IT_HEADER = headerItems;
+        request.IT_DETAIL = detailItems;
+        request.IT_PEG = pegItems;
+        // 세 배열을 한 요청으로 인코딩한다. 실제 SAP 전송은 컨슈머 Mapping에서 수행한다.
+        string json = jsonEncodeUdr(request);
+        strToBA(body, json, \"UTF-8\");
+        IfData_TI audit = createIFData(wflNm, instanceNm, piCode);
+        audit.reqCnt = listSize(apsif071Sent);
+        audit.reqData = json;
+        audit.resultCode = \"S\";
+        audit.resultMsg = \"REQUEST_CREATED\";
+        saveIfLog(audit);
+    } catch(ExceptionDetails e) {
+        apsif071Error = \"Request preparation failed: \" + e.message;
+        apsif071Sent = listCreate(map<string, string>);
+        return null;
+    }
+    return body;
+}
+
+// SAP 응답 날짜 YYYY-MM-DD를 DB 원본 키 형식 YYYYMMDD로 돌린다.
+string apsif071DateKey(string value) {
+    if(value == null) return \"\";
+    return strREReplaceAll(value, \"-\", \"\");
+}
+
+// SAP 거부 행을 이번에 전송한 원본 키와 대조한다.
+boolean apsif071Matches(map<string, string> key, APSIF071Rejected row) {
+    if(mapGet(key, \"tabnm\") != row.tabnm || mapGet(key, \"scoid\") != row.scoid ||
+       mapGet(key, \"plndt\") != apsif071DateKey(row.plndt) || mapGet(key, \"pseqe\") != row.pseqe) return false;
+    if(mapGet(key, \"tabnm\") != \"HEADER\" && mapGet(key, \"dyseq\") != row.dyseq) return false;
+    if(mapGet(key, \"tabnm\") == \"PEG\" && mapGet(key, \"zdpeg\") != row.zdpeg) return false;
+    return true;
+}
+
+// PEG가 거부되면 부모 Detail도 실패 처리한다. 재처리 시 Detail을 R로 복원하면 PEG도 다시 조회된다.
+boolean apsif071Rejected(map<string, string> key, list<APSIF071Rejected> rejects,
+                        boolean pegFailureFailsDetail) {
+    for(APSIF071Rejected row : rejects) {
+        if(apsif071Matches(key, row)) return true;
+        if(pegFailureFailsDetail && mapGet(key, \"tabnm\") == \"DETAIL\" && row.tabnm == \"PEG\" &&
+           mapGet(key, \"scoid\") == row.scoid && mapGet(key, \"dyseq\") == row.dyseq &&
+           mapGet(key, \"plndt\") == apsif071DateKey(row.plndt) && mapGet(key, \"pseqe\") == row.pseqe) return true;
+    }
+    return false;
+}
+
+// POST 응답을 받은 뒤에만 호출한다. HTTP 200만으로 성공 처리하지 않고 MSGTY/ET_OUTPUT을 확인한다.
+// S: 전체 성공 / W: 거부 행만 실패 / E: 전체 실패. 컨슈머는 실패 상태로 E를 전달한다.
+// HTTP 오류/통신 오류/응답 해석 실패는 상태를 바꾸지 않는다. SAP 업무 응답이 확인된 행만 갱신한다.
+boolean completeAPSIF071(string wflNm, string instanceNm, string piCode,
+                        int httpCode, bytearray body, string failedStatus,
+                        boolean pegFailureFailsDetail) {
+    apsif071Error = \"\";
+    if(failedStatus != \"E\" && failedStatus != \"R\") {
+        apsif071Error = \"Confirm failed-row status: E or R.\";
+        return false;
+    }
+    try {
+        if(httpCode != 200 || body == null || baSize(body) == 0) {
+            apsif071Error = \"Unconfirmed SAP outcome; source status unchanged. HTTP=\" + (string)httpCode;
+            return false;
+        }
+        APSIF071Response response = udrCreate(APSIF071Response);
+        // @odata.context 등 명세에 없는 OData 메타데이터를 허용한다.
+        jsonDecodeUdr(baToStr(body, \"UTF-8\"), response, false);
+        if(response.value == null || listSize(response.value) != 1) {
+            apsif071Error = \"Expected exactly one value result; source status unchanged.\";
+            return false;
+        }
+        APSIF071Result result = listGet(response.value, 0);
+        if(result.MSGTY != \"S\" && result.MSGTY != \"W\" && result.MSGTY != \"E\") {
+            apsif071Error = \"Unknown MSGTY; source status unchanged.\";
+            return false;
+        }
+        list<APSIF071Rejected> rejects = result.ET_OUTPUT;
+        if(rejects == null) {
+            apsif071Error = \"ET_OUTPUT is missing; source status unchanged.\";
+            return false;
+        }
+        if((result.MSGTY == \"S\" && listSize(rejects) != 0) ||
+           (result.MSGTY == \"W\" && listSize(rejects) == 0)) {
+            apsif071Error = \"MSGTY contradicts ET_OUTPUT; source status unchanged.\";
+            return false;
+        }
+        // 상태 갱신 전에 모든 거부 행이 이번 전송 대상과 정확히 일치하는지 확인한다.
+        for(APSIF071Rejected row : rejects) {
+            int matches = 0;
+            for(map<string, string> key : apsif071Sent) {
+                if(apsif071Matches(key, row)) matches++;
+            }
+            if(matches != 1) {
+                apsif071Error = \"ET_OUTPUT does not identify exactly one sent source row.\";
+                return false;
+            }
+        }
+        string stamp = convertDateToString(dateCreateNow(), \"yyyyMMddHHmmss\");
+        int saved = 0;
+        int failed = 0;
+        // 중요: Header를 먼저 갱신하고 Detail을 마지막에 갱신한다.
+        // PEG 조회와 POST는 이미 끝난 상태이므로 Detail을 S/E로 바꿔도 이번 PEG 대상은 누락되지 않는다.
+        // PEG 자체에는 전송 관리 컬럼이 없어 직접 UPDATE하지 않는다.
+        for(int pass = 0; pass < 2; pass++) {
+            for(map<string, string> key : apsif071Sent) {
+                if(pass == 0 && mapGet(key, \"tabnm\") != \"HEADER\") continue;
+                if(pass == 1 && mapGet(key, \"tabnm\") != \"DETAIL\") continue;
+                string status = \"S\";
+                if(result.MSGTY == \"E\" || apsif071Rejected(key, rejects, pegFailureFailsDetail))
+                    status = failedStatus;
+                int changed;
+                if(mapGet(key, \"tabnm\") == \"HEADER\") changed = sqlPrepUpdate(SQL_APSIF071_HEADER_SET,
+                    piCode, status, strSubstring(stamp, 0, 8), strSubstring(stamp, 8, 14),
+                    mapGet(key, \"scoid\"), mapGet(key, \"plndt\"), mapGet(key, \"pseqe\"), apsif071Database);
+                else changed = sqlPrepUpdate(SQL_APSIF071_DETAIL_SET,
+                    piCode, status, strSubstring(stamp, 0, 8), strSubstring(stamp, 8, 14),
+                    mapGet(key, \"scoid\"), mapGet(key, \"plndt\"), mapGet(key, \"pseqe\"), mapGet(key, \"dyseq\"), apsif071Database);
+                if(changed != 1) {
+                    apsif071Error = \"Source update count differs from 1; reconcile SAP/APS before retry.\";
+                    return false;
+                }
+                if(status == \"S\") saved++;
+                else failed++;
+            }
+        }
+        IfData_TI audit = createIFData(wflNm, instanceNm, piCode);
+        audit.reqCnt = listSize(apsif071Sent);
+        audit.resCnt = saved;
+        if(body != null) audit.resData = baToStr(body, \"UTF-8\");
+        audit.resultCode = \"S\";
+        /* 실패하는 경우 R 로 되돌림 */
+        if(result.MSGTY != \"S\") audit.resultCode = \"R\"; 
+        audit.resultMsg = \"SAP MSGTY=\" + result.MSGTY + \": \" + result.MSGTX +
+            \"; Header/Detail S=\" + (string)saved + \", failed=\" + (string)failed +
+            \"; rejected rows=\" + (string)listSize(rejects);
+        saveIfLog(audit);
+        apsif071Sent = listCreate(map<string, string>);
+        if(result.MSGTY != \"S\") apsif071Error = result.MSGTX;
+        return result.MSGTY == \"S\";
+    } catch(ExceptionDetails e) {
+        apsif071Error = \"Response/status processing failed: \" + e.message +
+            \"; reconcile any already committed source updates before retry.\";
+        return false;
+    }
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\Projects\\PUSAN\\00.이관작업\\22_Q_1210\\20261210_22Q_Export.zip"
+}

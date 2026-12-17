@@ -1,0 +1,49 @@
+{
+  "Key": "DR1786347790859",
+  "Name": "APL_ModulePLM",
+  "Type": "APL Code",
+  "Version": 3,
+  "Folder": "ModulePLM_APL",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "Definition": "
+import ultra.http;
+import apl.Common_APL.APL_Constraints;
+
+// PICODE별 응답데이터 추출 
+Response setRespPLM(string wflNm, string instanceNm, string path, any openAPIUDR) {
+    Response resp = udrCreate(Response);
+    string piCode = getPiCode(path);
+    
+/*        
+    switch(piCode) {
+        case \"FI00230\" { resp = setRespFI00230(piCode, openAPIUDR); }  // SalaryInfo 수신 
+        case \"FI00260\" { resp = setRespFI00260(piCode, openAPIUDR); }  // SalarySet 수신
+        else 
+        {
+*/
+            resp.statusCode = 404;
+            resp.body = \"요청한 URL에 대응하는 Function을 찾을 수 없습니다.\";
+/*
+        }
+    }    
+*/
+
+    return resp;
+}
+",
+    "$Type": "dr.APLProfileData",
+    "$Version": 1.0
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}

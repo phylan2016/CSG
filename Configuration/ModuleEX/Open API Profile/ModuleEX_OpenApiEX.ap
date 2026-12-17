@@ -1,0 +1,6517 @@
+{
+  "Key": "DR1760936586842",
+  "Name": "OpenApiEX",
+  "Type": "Open API Profile",
+  "Version": 9,
+  "Folder": "ModuleEX",
+  "Owner": "mzadmin",
+  "Is Valid": true,
+  "Access Groups -read -write -execute": [
+    "Administrator",
+    "Administrator",
+    "Administrator"
+  ],
+  "Data": {
+    "scheme": "openapi: 3.0.0
+info:
+  title: EX Module Common API Specifications
+  version: 1.0.0
+  description: Master file for all shared EX Module API specifications.
+paths:
+  /DR/EX/TradePotal:
+    $ref: './TradePotal.yaml#/paths/~1DR~1EX~1TradePotal'
+  /DR/EX/TransResult:
+    $ref: './TransResult.yaml#/paths/~1DR~1EX~1TransResult'
+  /DR/EX/TransResultSH:
+    $ref: './TransResultSH.yaml#/paths/~1DR~1EX~1TransResultSH'    
+  /DR/EX/CREADVInput:
+    $ref: './CREADVInput.yaml#/paths/~1DR~1EX~1CREADVInput'
+  /DR/EX/FINBILInputSet:
+    $ref: './FINBILInputSet.yaml#/paths/~1DR~1EX~1FINBILInputSet'
+  /DR/EX/FINBILSHInputSet:
+    $ref: './FINBILSHInputSet.yaml#/paths/~1DR~1EX~1FINBILSHInputSet'         
+  /DR/EX/GENRESInputSet:
+    $ref: './GENRESInputSet.yaml#/paths/~1DR~1EX~1GENRESInputSet'
+  /DR/EX/GENRESSHInputSet:
+    $ref: './GENRESSHInputSet.yaml#/paths/~1DR~1EX~1GENRESSHInputSet'    
+  /DR/EX/TradeAppPcr:
+    $ref: './TradeAppPcr.yaml#/paths/~1DR~1EX~1TradeAppPcr'
+  /DR/EX/TradeOanego:
+    $ref: './TradeOanego.yaml#/paths/~1DR~1EX~1TradeOanego'
+  /DR/EX/CREADVSHInput:
+    $ref: './CREADVSHInput.yaml#/paths/~1DR~1EX~1CREADVSHInput'    
+  /DR/IM/TradeJaepumM:
+    $ref: './TradeJaepumM.yaml#/paths/~1DR~1IM~1TradeJaepumM'
+  /DR/IM/TradeBundutyM:
+    $ref: './TradeBundutyM.yaml#/paths/~1DR~1IM~1TradeBundutyM'
+  /DR/IM/TradeJajaeM:
+    $ref: './TradeJajaeM.yaml#/paths/~1DR~1IM~1TradeJajaeM'    
+  /DR/IM/TradeExpmst:
+    $ref: './TradeExpmst.yaml#/paths/~1DR~1IM~1TradeExpmst'
+  /DR/IM/RES381InputSet:
+    $ref: './RES381InputSet.yaml#/paths/~1DR~1IM~1RES381InputSet'
+  /DR/IM/IMPInputSet:
+    $ref: './IMPInputSet.yaml#/paths/~1DR~1IM~1IMPInputSet'
+  /DR/EX/PCRLICInputSet:
+    $ref: './PCRLICInputSet.yaml#/paths/~1DR~1EX~1PCRLICInputSet'
+  /DR/EX/DEBADVInputSet:
+    $ref: './DEBADVInputSet.yaml#/paths/~1DR~1EX~1DEBADVInputSet'
+  /DR/EX/CustomsDeclRecv:
+    $ref: './CustomsDeclRecv.yaml#/paths/~1DR~1EX~1CustomsDeclRecv'
+  /DR/EX/CustomsDeclSend:
+    $ref: './CustomsDeclSend.yaml#/paths/~1DR~1EX~1CustomsDeclSend'  
+  /DR/PULSE:
+    $ref: './Pulse.yaml#/paths/~1DR~1PULSE'",
+    "fileName": "master.yaml",
+    "ext_refs_files": [
+      {
+        "filePathSequence": "CREADVInput.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/CREADVInput:\r
+    post:\r
+      summary: EX00120 Interface API\r
+      description: 입금통지서 수신(수출채권 매입 성사 후 판매 대금 계좌 입금 결과)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCREADVInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCREADVInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqCREADVInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            CREADVInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/HInfoNAVItem'\r
+            CREADVInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/IInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResCREADVInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(CREADVInputToHInfoNAV)\r
+    HInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Credadvnotidt:\r
+          type: string\r
+        Rmitdt:\r
+          type: string\r
+        Postdt:\r
+          type: string\r
+        Execdt:\r
+          type: string\r
+        Addrefidt:\r
+          type: string\r
+        Paydtaildesctxt1:\r
+          type: string\r
+        Paydtaildesctxt2:\r
+          type: string\r
+        Paydtaildesctxt3:\r
+          type: string\r
+        Paydtaildesctxt4:\r
+          type: string\r
+        Paydtaildesctxt5:\r
+          type: string\r
+        Rcvamtamtbasamt:\r
+          type: string\r
+        Rcvamtamtbasamtcurr:\r
+          type: string\r
+        Postamtamtbasamt:\r
+          type: string\r
+        Postamtamtbasamtcurr:\r
+          type: string\r
+        Cvrtamtamtbasamt:\r
+          type: string\r
+        Cvrtamtamtbasamtcurr:\r
+          type: string\r
+        Cvrtamtamtcvrtamt:\r
+          type: string\r
+        Cvrtamtamtcvrtamtcurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrtsrccurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrttgtcurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrtcalcrtnum:\r
+          type: string\r
+        Cvrtamtexchrtexchrtissdt:\r
+          type: string\r
+        Benebkaccnidt:\r
+          type: string\r
+        Benebkaccnhldnm1:\r
+          type: string\r
+        Benebkaccnhldnm2:\r
+          type: string\r
+        Benebkaccncurr:\r
+          type: string\r
+        Benebkorgidt:\r
+          type: string\r
+        Benebkorgrespagncd:\r
+          type: string\r
+        Benebkorgnm:\r
+          type: string\r
+        Benebkbrannm:\r
+          type: string\r
+        Ordbkaccnidt:\r
+          type: string\r
+        Ordbkaccnhldnm1:\r
+          type: string\r
+        Ordbkaccnhldnm2:\r
+          type: string\r
+        Ordbkaccncurr:\r
+          type: string\r
+        Ordbkorgidt:\r
+          type: string\r
+        Ordbkorgrespagncd:\r
+          type: string\r
+        Ordbkorgnm:\r
+          type: string\r
+        Ordbkbrannm:\r
+          type: string\r
+        Beneorgorgnm:\r
+          type: string\r
+        Beneptorgorgceonm:\r
+          type: string\r
+        Beneptaddraddrln1txt:\r
+          type: string\r
+        Beneptaddraddrln2txt:\r
+          type: string\r
+        Beneptaddraddrln3txt:\r
+          type: string\r
+        Applptorgorgnm:\r
+          type: string\r
+        Applptorgorgceonm:\r
+          type: string\r
+        Applptaddraddrln1txt:\r
+          type: string\r
+        Applptaddraddrln2txt:\r
+          type: string\r
+        Applptaddraddrln3txt:\r
+          type: string\r
+        Bksignptorgorgnm:\r
+          type: string\r
+        Bksignptorgorgceonm:\r
+          type: string\r
+        Bksignptptsignvaltxt:\r
+          type: string\r
+        Ptinstptinstinstptcd1:\r
+          type: string\r
+        Ptinstptinstinstptcd2:\r
+          type: string\r
+        Ptinstptinstinstdptcd1:\r
+          type: string\r
+        Ptinstptinstinstdptcd2:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt11:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt21:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt31:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt41:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt51:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt12:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt22:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt32:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt42:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt52:\r
+          type: string\r
+        Addchrgaddchrgsetlcd1:\r
+          type: string\r
+        Addchrgaddchrgsetlcd2:\r
+          type: string\r
+        Addchrgaddchrgsetlcd3:\r
+          type: string\r
+        Addchrgaddchrgsetlcd4:\r
+          type: string\r
+        Addchrgaddchrgsetlcd5:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr1:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr2:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr3:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr4:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr5:\r
+          type: string\r
+        Addchrgaddchrgtotamt1:\r
+          type: string\r
+        Addchrgaddchrgtotamt2:\r
+          type: string\r
+        Addchrgaddchrgtotamt3:\r
+          type: string\r
+        Addchrgaddchrgtotamt4:\r
+          type: string\r
+        Addchrgaddchrgtotamt5:\r
+          type: string\r
+        Requdocurequdocucd1:\r
+          type: string\r
+        Requdocurequdocucd2:\r
+          type: string\r
+        Requdocurequdocucd3:\r
+          type: string\r
+        Requdocurequdocucd4:\r
+          type: string\r
+        Requdocurequdocucd5:\r
+          type: string\r
+        Requdocurequdocucd6:\r
+          type: string\r
+        Requdocurequdocucd7:\r
+          type: string\r
+        Requdocurequdocucd8:\r
+          type: string\r
+        Requdocurequdocucd9:\r
+          type: string\r
+        Requdocurequdocucd10:\r
+          type: string\r
+        Requdocurequdocurefidt1:\r
+          type: string\r
+        Requdocurequdocurefidt2:\r
+          type: string\r
+        Requdocurequdocurefidt3:\r
+          type: string\r
+        Requdocurequdocurefidt4:\r
+          type: string\r
+        Requdocurequdocurefidt5:\r
+          type: string\r
+        Requdocurequdocurefidt6:\r
+          type: string\r
+        Requdocurequdocurefidt7:\r
+          type: string\r
+        Requdocurequdocurefidt8:\r
+          type: string\r
+        Requdocurequdocurefidt9:\r
+          type: string\r
+        Requdocurequdocurefidt10:\r
+          type: string\r
+        Requdocurequdocuaddrefidt1:\r
+          type: string\r
+        Requdocurequdocuaddrefidt2:\r
+          type: string\r
+        Requdocurequdocuaddrefidt3:\r
+          type: string\r
+        Requdocurequdocuaddrefidt4:\r
+          type: string\r
+        Requdocurequdocuaddrefidt5:\r
+          type: string\r
+        Requdocurequdocuaddrefidt6:\r
+          type: string\r
+        Requdocurequdocuaddrefidt7:\r
+          type: string\r
+        Requdocurequdocuaddrefidt8:\r
+          type: string\r
+        Requdocurequdocuaddrefidt9:\r
+          type: string\r
+        Requdocurequdocuaddrefidt10:\r
+          type: string\r
+        Requdocurequdocuissdt1:\r
+          type: string\r
+        Requdocurequdocuissdt2:\r
+          type: string\r
+        Requdocurequdocuissdt3:\r
+          type: string\r
+        Requdocurequdocuissdt4:\r
+          type: string\r
+        Requdocurequdocuissdt5:\r
+          type: string\r
+        Requdocurequdocuissdt6:\r
+          type: string\r
+        Requdocurequdocuissdt7:\r
+          type: string\r
+        Requdocurequdocuissdt8:\r
+          type: string\r
+        Requdocurequdocuissdt9:\r
+          type: string\r
+        Requdocurequdocuissdt10:\r
+          type: string\r
+\r
+    # 요청데이터(CREADVInputToIInfoNAV)\r
+    IInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Subsn:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Addchrgchrgchrgtycd:\r
+          type: string\r
+        Addchrgchrgchrgbasamt:\r
+          type: string\r
+        Addchrgchrgchrgbasamtcurr:\r
+          type: string\r
+        Addchrgchrgchrgamt:\r
+          type: string\r
+        Addchrgchrgchrgamtcurr:\r
+          type: string\r
+        Addchrgchrgexchrtsrccurr:\r
+          type: string\r
+        Addchrgchrgexchrttgtcurr:\r
+          type: string\r
+        Addchrgchrgexchrtcalcrtnum:\r
+          type: string\r
+        Addchrgchrgexchrtissdt:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "CREADVSHInput.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/CREADVSHInput:\r
+    post:\r
+      summary: EX-IF008 Interface API\r
+      description: 입금통지서 수신 (KTNET 은행 → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCREADVSHInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCREADVSHInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqCREADVSHInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            CREADVSHInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/CREADVSHHInfoNAVItem'\r
+            CREADVSHInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/CREADVSHIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResCREADVSHInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(CREADVSHInputToHInfoNAV) - 헤더\r
+    CREADVSHHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Credadvnotidt:\r
+          type: string\r
+        Rmitdt:\r
+          type: string\r
+        Postdt:\r
+          type: string\r
+        Execdt:\r
+          type: string\r
+        Addrefidt:\r
+          type: string\r
+        Paydtaildesctxt1:\r
+          type: string\r
+        Paydtaildesctxt2:\r
+          type: string\r
+        Paydtaildesctxt3:\r
+          type: string\r
+        Paydtaildesctxt4:\r
+          type: string\r
+        Paydtaildesctxt5:\r
+          type: string\r
+        Rcvamtamtbasamt:\r
+          type: string\r
+        Rcvamtamtbasamtcurr:\r
+          type: string\r
+        Postamtamtbasamt:\r
+          type: string\r
+        Postamtamtbasamtcurr:\r
+          type: string\r
+        Cvrtamtamtbasamt:\r
+          type: string\r
+        Cvrtamtamtbasamtcurr:\r
+          type: string\r
+        Cvrtamtamtcvrtamt:\r
+          type: string\r
+        Cvrtamtamtcvrtamtcurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrtsrccurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrttgtcurr:\r
+          type: string\r
+        Cvrtamtexchrtexchrtcalcrtnum:\r
+          type: string\r
+        Cvrtamtexchrtexchrtissdt:\r
+          type: string\r
+        Benebkaccnidt:\r
+          type: string\r
+        Benebkaccnhldnm1:\r
+          type: string\r
+        Benebkaccnhldnm2:\r
+          type: string\r
+        Benebkaccncurr:\r
+          type: string\r
+        Benebkorgidt:\r
+          type: string\r
+        Benebkorgrespagncd:\r
+          type: string\r
+        Benebkorgnm:\r
+          type: string\r
+        Benebkbrannm:\r
+          type: string\r
+        Ordbkaccnidt:\r
+          type: string\r
+        Ordbkaccnhldnm1:\r
+          type: string\r
+        Ordbkaccnhldnm2:\r
+          type: string\r
+        Ordbkaccncurr:\r
+          type: string\r
+        Ordbkorgidt:\r
+          type: string\r
+        Ordbkorgrespagncd:\r
+          type: string\r
+        Ordbkorgnm:\r
+          type: string\r
+        Ordbkbrannm:\r
+          type: string\r
+        Beneorgorgnm:\r
+          type: string\r
+        Beneptorgorgceonm:\r
+          type: string\r
+        Beneptaddraddrln1txt:\r
+          type: string\r
+        Beneptaddraddrln2txt:\r
+          type: string\r
+        Beneptaddraddrln3txt:\r
+          type: string\r
+        Applptorgorgnm:\r
+          type: string\r
+        Applptorgorgceonm:\r
+          type: string\r
+        Applptaddraddrln1txt:\r
+          type: string\r
+        Applptaddraddrln2txt:\r
+          type: string\r
+        Applptaddraddrln3txt:\r
+          type: string\r
+        Bksignptorgorgnm:\r
+          type: string\r
+        Bksignptorgorgceonm:\r
+          type: string\r
+        Bksignptptsignvaltxt:\r
+          type: string\r
+        Ptinstptinstinstptcd1:\r
+          type: string\r
+        Ptinstptinstinstptcd2:\r
+          type: string\r
+        Ptinstptinstinstdptcd1:\r
+          type: string\r
+        Ptinstptinstinstdptcd2:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt11:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt21:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt31:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt41:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt51:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt12:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt22:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt32:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt42:\r
+          type: string\r
+        Ptinstptinstothinfdesctxt52:\r
+          type: string\r
+        Addchrgaddchrgsetlcd1:\r
+          type: string\r
+        Addchrgaddchrgsetlcd2:\r
+          type: string\r
+        Addchrgaddchrgsetlcd3:\r
+          type: string\r
+        Addchrgaddchrgsetlcd4:\r
+          type: string\r
+        Addchrgaddchrgsetlcd5:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr1:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr2:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr3:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr4:\r
+          type: string\r
+        Addchrgaddchrgtotamtcurr5:\r
+          type: string\r
+        Addchrgaddchrgtotamt1:\r
+          type: string\r
+        Addchrgaddchrgtotamt2:\r
+          type: string\r
+        Addchrgaddchrgtotamt3:\r
+          type: string\r
+        Addchrgaddchrgtotamt4:\r
+          type: string\r
+        Addchrgaddchrgtotamt5:\r
+          type: string\r
+        Requdocurequdocucd1:\r
+          type: string\r
+        Requdocurequdocucd2:\r
+          type: string\r
+        Requdocurequdocucd3:\r
+          type: string\r
+        Requdocurequdocucd4:\r
+          type: string\r
+        Requdocurequdocucd5:\r
+          type: string\r
+        Requdocurequdocucd6:\r
+          type: string\r
+        Requdocurequdocucd7:\r
+          type: string\r
+        Requdocurequdocucd8:\r
+          type: string\r
+        Requdocurequdocucd9:\r
+          type: string\r
+        Requdocurequdocucd10:\r
+          type: string\r
+        Requdocurequdocurefidt1:\r
+          type: string\r
+        Requdocurequdocurefidt2:\r
+          type: string\r
+        Requdocurequdocurefidt3:\r
+          type: string\r
+        Requdocurequdocurefidt4:\r
+          type: string\r
+        Requdocurequdocurefidt5:\r
+          type: string\r
+        Requdocurequdocurefidt6:\r
+          type: string\r
+        Requdocurequdocurefidt7:\r
+          type: string\r
+        Requdocurequdocurefidt8:\r
+          type: string\r
+        Requdocurequdocurefidt9:\r
+          type: string\r
+        Requdocurequdocurefidt10:\r
+          type: string\r
+        Requdocurequdocuaddrefidt1:\r
+          type: string\r
+        Requdocurequdocuaddrefidt2:\r
+          type: string\r
+        Requdocurequdocuaddrefidt3:\r
+          type: string\r
+        Requdocurequdocuaddrefidt4:\r
+          type: string\r
+        Requdocurequdocuaddrefidt5:\r
+          type: string\r
+        Requdocurequdocuaddrefidt6:\r
+          type: string\r
+        Requdocurequdocuaddrefidt7:\r
+          type: string\r
+        Requdocurequdocuaddrefidt8:\r
+          type: string\r
+        Requdocurequdocuaddrefidt9:\r
+          type: string\r
+        Requdocurequdocuaddrefidt10:\r
+          type: string\r
+        Requdocurequdocuissdt1:\r
+          type: string\r
+        Requdocurequdocuissdt2:\r
+          type: string\r
+        Requdocurequdocuissdt3:\r
+          type: string\r
+        Requdocurequdocuissdt4:\r
+          type: string\r
+        Requdocurequdocuissdt5:\r
+          type: string\r
+        Requdocurequdocuissdt6:\r
+          type: string\r
+        Requdocurequdocuissdt7:\r
+          type: string\r
+        Requdocurequdocuissdt8:\r
+          type: string\r
+        Requdocurequdocuissdt9:\r
+          type: string\r
+        Requdocurequdocuissdt10:\r
+          type: string\r
+        IfFlag:\r
+          type: string\r
+        ErpStatus:\r
+          type: string\r
+        InsertDate:\r
+          type: string\r
+        EdiStatus:\r
+          type: string\r
+        EdiDate:\r
+          type: string\r
+        EaiStatus:\r
+          type: string\r
+        EaiDate:\r
+          type: string\r
+\r
+    # 요청데이터(CREADVSHInputToIInfoNAV) - 아이템\r
+    CREADVSHIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Subsn:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Addchrgchrgchrgtycd:\r
+          type: string\r
+        Addchrgchrgchrgbasamt:\r
+          type: string\r
+        Addchrgchrgchrgbasamtcurr:\r
+          type: string\r
+        Addchrgchrgchrgamt:\r
+          type: string\r
+        Addchrgchrgchrgamtcurr:\r
+          type: string\r
+        Addchrgchrgexchrtsrccurr:\r
+          type: string\r
+        Addchrgchrgexchrttgtcurr:\r
+          type: string\r
+        Addchrgchrgexchrtcalcrtnum:\r
+          type: string\r
+        Addchrgchrgexchrtissdt:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "CustomsDeclRecv.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/CustomsDeclRecv:\r
+    post:\r
+      summary: EX-IF015 Interface API\r
+      description: Ecis 수출통관용 서류 수신(Ecis-->ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCustomsDeclRecv'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclRecv'\r
+        '400':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclRecv'\r
+        '500':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclRecv'\r
+\r
+components:\r
+  schemas:\r
+    # ========================================================================\r
+    # REQUEST: Decreqno만 전송\r
+    # ========================================================================\r
+    ReqCustomsDeclRecv:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Decreqno:\r
+              type: string\r
+              description: 신고의뢰번호\r
+              example: \"REQ20241217001\"\r
+\r
+    # ========================================================================\r
+    # RESPONSE: 5개 테이블 + IFSTAT (배열 직접 방식)\r
+    # ========================================================================\r
+    ResCustomsDeclRecv:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            RstExpMst:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RstExpMstItems'\r
+            RstExpMstCont:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RstExpMstContItems'\r
+            RstExpSub:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RstExpSubItems'\r
+            RstExpSubDetail:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RstExpSubDetailItems'\r
+            RstExpSubDtlChm:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/RstExpSubDtlChmItems'\r
+            Ifstat:\r
+              $ref: '#/components/schemas/IfstatItems'\r
+\r
+    # ========================================================================\r
+    # IFSTAT\r
+    # ========================================================================\r
+    IfstatItems:\r
+      type: object\r
+      properties:\r
+        Picode:\r
+          type: string\r
+          example: \"EX-IF015\"\r
+        Pistat:\r
+          type: string\r
+          example: \"S\"\r
+        Pidate:\r
+          type: string\r
+          example: \"20241217\"\r
+        Pitime:\r
+          type: string\r
+          example: \"090055\"\r
+\r
+    # ========================================================================\r
+    # RST_EXPMST (수출신고 마스터)\r
+    # ========================================================================\r
+    RstExpMstItems:\r
+      type: object\r
+      properties:\r
+        Decbuho:\r
+          type: string\r
+        Deckey1:\r
+          type: string\r
+        Deckey2:\r
+          type: string\r
+        Decchkd:\r
+          type: string\r
+        Deckey:\r
+          type: string\r
+        Decsendgu:\r
+          type: string\r
+        Decsrgu:\r
+          type: string\r
+        Decscerr:\r
+          type: string\r
+        Decexcod:\r
+          type: string\r
+        Decexsang:\r
+          type: string\r
+        Decexcusn:\r
+          type: string\r
+        Decexseq:\r
+          type: string\r
+        Decexgu:\r
+          type: string\r
+        Decgocod:\r
+          type: string\r
+        Decgozip:\r
+          type: string\r
+        Decgosang:\r
+          type: string\r
+        Decgoname:\r
+          type: string\r
+        Decgosano:\r
+          type: string\r
+        Decgoseq:\r
+          type: string\r
+        Decgocusn:\r
+          type: string\r
+        Decgoadd1:\r
+          type: string\r
+        Decgoadd2:\r
+          type: string\r
+        Decroadcd:\r
+          type: string\r
+        Decbuildcd:\r
+          type: string\r
+        Decmacod:\r
+          type: string\r
+        Decmazip:\r
+          type: string\r
+        Decmacusn:\r
+          type: string\r
+        Decmasang:\r
+          type: string\r
+        Decindgp:\r
+          type: string\r
+        Decbybuho:\r
+          type: string\r
+        Decbysang:\r
+          type: string\r
+        Decwwc:\r
+          type: string\r
+        Decsinc1:\r
+          type: string\r
+        Decsinc2:\r
+          type: string\r
+        Decsinday:\r
+          type: string\r
+        Decsingu:\r
+          type: string\r
+        Decgregu:\r
+          type: string\r
+        Decgrejc:\r
+          type: string\r
+        Deckjcod:\r
+          type: string\r
+        Decisocod:\r
+          type: string\r
+        Decisona:\r
+          type: string\r
+        Decjukjeh:\r
+          type: string\r
+        Decjhgu:\r
+          type: string\r
+        Decussc:\r
+          type: string\r
+        Decusyc:\r
+          type: string\r
+        Decmaday:\r
+          type: string\r
+        Decmulzip:\r
+          type: string\r
+        Decmulsn:\r
+          type: string\r
+        Declcno:\r
+          type: string\r
+        Decinvno:\r
+          type: string\r
+        Decfileno1:\r
+          type: string\r
+        Decfileno2:\r
+          type: string\r
+        Dectransu:\r
+          type: string\r
+        Dectgn:\r
+          type: string\r
+        Dectgc:\r
+          type: string\r
+        Dectpon:\r
+          type: string\r
+        Dectpoc:\r
+          type: string\r
+        Dectskrw:\r
+          type: string\r
+        Dectsusd:\r
+          type: string\r
+        Decindoc:\r
+          type: string\r
+        Deckjkc:\r
+          type: string\r
+        Deckjkn:\r
+          type: string\r
+        Decunimc:\r
+          type: string\r
+        Decunimn:\r
+          type: string\r
+        Decunim:\r
+          type: string\r
+        Decinsuc:\r
+          type: string\r
+        Decinsun:\r
+          type: string\r
+        Decinsure:\r
+          type: string\r
+        Decusname:\r
+          type: string\r
+        Decusday1:\r
+          type: string\r
+        Decusday2:\r
+          type: string\r
+        Decsndgu:\r
+          type: string\r
+        Decsndday:\r
+          type: string\r
+        Decreqno:\r
+          type: string\r
+        Decpasday:\r
+          type: string\r
+        Decjubsud:\r
+          type: string\r
+        Dechwayul:\r
+          type: string\r
+        Decusdhan:\r
+          type: string\r
+        Decwrkday:\r
+          type: string\r
+        Decuserid:\r
+          type: string\r
+        Creuser:\r
+          type: string\r
+        Creymd:\r
+          type: string\r
+        Cretime:\r
+          type: string\r
+        Decsjday:\r
+          type: string\r
+        Decimsiyn:\r
+          type: string\r
+        Decbansong:\r
+          type: string\r
+        Decmrnyn:\r
+          type: string\r
+        Deccarno:\r
+          type: string\r
+        Decsjumd:\r
+          type: string\r
+        Decoldgu:\r
+          type: string\r
+        Decdutygb:\r
+          type: string\r
+        Deccontgb:\r
+          type: string\r
+        Decbanib:\r
+          type: string\r
+        Deckpyn:\r
+          type: string\r
+        Deckrmk01:\r
+          type: string\r
+        Deckrmk02:\r
+          type: string\r
+        Deckrmk03:\r
+          type: string\r
+        Deckrmk04:\r
+          type: string\r
+        Deckrmk05:\r
+          type: string\r
+        Deckrmk06:\r
+          type: string\r
+        Deckrmk07:\r
+          type: string\r
+        Deckrmk08:\r
+          type: string\r
+        Deckrmk09:\r
+          type: string\r
+        Deckrmk10:\r
+          type: string\r
+        Decsemar:\r
+          type: string\r
+        Decbwhcd:\r
+          type: string\r
+        Decdepday:\r
+          type: string\r
+        Declinec:\r
+          type: string\r
+        Declinen:\r
+          type: string\r
+        Decshipn:\r
+          type: string\r
+        Decinbwh:\r
+          type: string\r
+        Decinno:\r
+          type: string\r
+        Decucrno:\r
+          type: string\r
+\r
+    # ========================================================================\r
+    # RST_EXPMST_CONT (컨테이너 정보)\r
+    # ========================================================================\r
+    RstExpMstContItems:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Decseq:\r
+          type: string\r
+        Deccontno:\r
+          type: string\r
+        Decreqno:\r
+          type: string\r
+\r
+    # ========================================================================\r
+    # RST_EXPSUB (품목 정보)\r
+    # ========================================================================\r
+    RstExpSubItems:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Declineno:\r
+          type: string\r
+        Decguen1:\r
+          type: string\r
+        Decguen2:\r
+          type: string\r
+        Decmodel:\r
+          type: string\r
+        Dechsno:\r
+          type: string\r
+        Decsgc:\r
+          type: string\r
+        Decsgn:\r
+          type: string\r
+        Decsuc:\r
+          type: string\r
+        Decsun:\r
+          type: string\r
+        Decskrw:\r
+          type: string\r
+        Decspai:\r
+          type: string\r
+        Decpcod:\r
+          type: string\r
+        Decwsjno:\r
+          type: string\r
+        Decwsjgg:\r
+          type: string\r
+        Decwsjpo:\r
+          type: string\r
+        Decwsjbg:\r
+          type: string\r
+        Decpocod:\r
+          type: string\r
+        Decpon:\r
+          type: string\r
+        Deckjgum:\r
+          type: string\r
+        Decattyn:\r
+          type: string\r
+        Decreqno:\r
+          type: string\r
+\r
+    # ========================================================================\r
+    # RST_EXPSUB_DETAIL (품목 상세)\r
+    # ========================================================================\r
+    RstExpSubDetailItems:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Declineno:\r
+          type: string\r
+        Decseq:\r
+          type: string\r
+        Decgueke1:\r
+          type: string\r
+        Decgueke2:\r
+          type: string\r
+        Decgueke3:\r
+          type: string\r
+        Decgueke4:\r
+          type: string\r
+        Decgueke5:\r
+          type: string\r
+        Decgueke6:\r
+          type: string\r
+        Decgueke7:\r
+          type: string\r
+        Decgueke8:\r
+          type: string\r
+        Decsbun1:\r
+          type: string\r
+        Decsbun2:\r
+          type: string\r
+        Decsun:\r
+          type: string\r
+        Decsuc:\r
+          type: string\r
+        Decdanga:\r
+          type: string\r
+        Decamount:\r
+          type: string\r
+        Decjaecod:\r
+          type: string\r
+        Decreqno:\r
+          type: string\r
+\r
+    # ========================================================================\r
+    # RST_EXPSUB_DTL_CHM (첨부서류)\r
+    # ========================================================================\r
+    RstExpSubDtlChmItems:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Declineno:\r
+          type: string\r
+        Decgueno:\r
+          type: string\r
+        Decseq:\r
+          type: string\r
+        Decmsgcd:\r
+          type: string\r
+        Decmsgna:\r
+          type: string\r
+        Decmsgno:\r
+          type: string\r
+        Decmsgda:\r
+          type: string\r
+        Decbubcd:\r
+          type: string\r
+        Decbubyn:\r
+          type: string\r
+        Decreason1:\r
+          type: string\r
+        Decreason2:\r
+          type: string\r
+        Decreason3:\r
+          type: string\r
+        Decpumcd:\r
+          type: string\r
+        Decreqno:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "CustomsDeclSend.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/CustomsDeclSend:\r
+    post:\r
+      summary: EX-IF014 Interface API\r
+      description: Ecis 수출통관용 서류 전송(ERP-->Ecis)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqCustomsDeclSend'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclSend'\r
+        '400':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclSend'\r
+        '500':\r
+          description: Error response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResCustomsDeclSend'\r
+\r
+components:\r
+  schemas:\r
+    ReqCustomsDeclSend:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            ReqExpMst:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ReqExpMstItems'\r
+            ReqExpMstCont:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ReqExpMstContItems'\r
+            ReqExpSub:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ReqExpSubItems'\r
+            ReqExpSubDetail:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ReqExpSubDetailItems'\r
+            ReqExpSubDtlChm:\r
+              type: array\r
+              items:\r
+                $ref: '#/components/schemas/ReqExpSubDtlChmItems'\r
+    \r
+    ResCustomsDeclSend:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                Pistat:\r
+                  type: string\r
+                Pidate:\r
+                  type: string\r
+                Pitime:\r
+                  type: string\r
+    \r
+    # 요청데이터(ReqExpMstItems/113Column)\r
+    ReqExpMstItems:\r
+      type: object\r
+      properties:\r
+        DecBuho:\r
+          type: string\r
+        DecKey1:\r
+          type: string\r
+        DecKey2:\r
+          type: string\r
+        DecChkD:\r
+          type: string\r
+        DecKey:\r
+          type: string\r
+        DecSendgu:\r
+          type: string\r
+        DecSrGu:\r
+          type: string\r
+        DecScerr:\r
+          type: string\r
+        DecExCod:\r
+          type: string\r
+        DecExsang:\r
+          type: string\r
+        DecExcusn:\r
+          type: string\r
+        DecExSeq:\r
+          type: string\r
+        DecExGu:\r
+          type: string\r
+        DecGoCod:\r
+          type: string\r
+        DecGoZip:\r
+          type: string\r
+        DecGosang:\r
+          type: string\r
+        DecGoname:\r
+          type: string\r
+        DecGosano:\r
+          type: string\r
+        DecGoSeq:\r
+          type: string\r
+        DecGocusn:\r
+          type: string\r
+        DecGoadd1:\r
+          type: string\r
+        DecGoadd2:\r
+          type: string\r
+        DecRoadCd:\r
+          type: string\r
+        DecBuildCd:\r
+          type: string\r
+        DecMaCod:\r
+          type: string\r
+        DecMaZip:\r
+          type: string\r
+        DecMacusn:\r
+          type: string\r
+        DecMasang:\r
+          type: string\r
+        DecIndGp:\r
+          type: string\r
+        DecBybuho:\r
+          type: string\r
+        DecBysang:\r
+          type: string\r
+        DecWwC:\r
+          type: string\r
+        DecSinC1:\r
+          type: string\r
+        DecSinC2:\r
+          type: string\r
+        DecSinday:\r
+          type: string\r
+        DecSinGu:\r
+          type: string\r
+        DecGreGu:\r
+          type: string\r
+        DecGreJc:\r
+          type: string\r
+        DecKjCod:\r
+          type: string\r
+        DecIsocod:\r
+          type: string\r
+        DecIsona:\r
+          type: string\r
+        DecJukjeh:\r
+          type: string\r
+        DecJhGu:\r
+          type: string\r
+        DecUsSc:\r
+          type: string\r
+        DecUsYc:\r
+          type: string\r
+        DecMaday:\r
+          type: string\r
+        DecMulzip:\r
+          type: string\r
+        DecMulsn:\r
+          type: string\r
+        DecLcNo:\r
+          type: string\r
+        DecInvNo:\r
+          type: string\r
+        DecFileno1:\r
+          type: string\r
+        DecFileno2:\r
+          type: string\r
+        DecTransu:\r
+          type: string\r
+        DecTgN:\r
+          type: string\r
+        DecTgC:\r
+          type: string\r
+        DecTpoN:\r
+          type: string\r
+        DecTpoC:\r
+          type: string\r
+        DecTsKrw:\r
+          type: string\r
+        DecTsUsd:\r
+          type: string\r
+        DecIndoC:\r
+          type: string\r
+        DecKjKC:\r
+          type: string\r
+        DecKjKN:\r
+          type: string\r
+        DecUnimC:\r
+          type: string\r
+        DecUnimN:\r
+          type: string\r
+        DecUnim:\r
+          type: string\r
+        DecInsuC:\r
+          type: string\r
+        DecInsuN:\r
+          type: string\r
+        DecInsure:\r
+          type: string\r
+        DecUsname:\r
+          type: string\r
+        DecUsday1:\r
+          type: string\r
+        DecUsday2:\r
+          type: string\r
+        DecSndGu:\r
+          type: string\r
+        DecSndday:\r
+          type: string\r
+        DecReqNo:\r
+          type: string\r
+        DecPasday:\r
+          type: string\r
+        DecJubsud:\r
+          type: string\r
+        DecHwayul:\r
+          type: string\r
+        DecUsdhan:\r
+          type: string\r
+        DecWrkday:\r
+          type: string\r
+        DecUserid:\r
+          type: string\r
+        CreUser:\r
+          type: string\r
+        CreYmd:\r
+          type: string\r
+        CreTime:\r
+          type: string\r
+        DecSjDay:\r
+          type: string\r
+        DecImsiYn:\r
+          type: string\r
+        DecBansong:\r
+          type: string\r
+        DecMrnYn:\r
+          type: string\r
+        DecCarNo:\r
+          type: string\r
+        DecSjUmd:\r
+          type: string\r
+        DecOldGu:\r
+          type: string\r
+        DecDutyGb:\r
+          type: string\r
+        DecContGb:\r
+          type: string\r
+        DecBanib:\r
+          type: string\r
+        DecKpYn:\r
+          type: string\r
+        DecKrmk01:\r
+          type: string\r
+        DecKrmk02:\r
+          type: string\r
+        DecKrmk03:\r
+          type: string\r
+        DecKrmk04:\r
+          type: string\r
+        DecKrmk05:\r
+          type: string\r
+        DecKrmk06:\r
+          type: string\r
+        DecKrmk07:\r
+          type: string\r
+        DecKrmk08:\r
+          type: string\r
+        DecKrmk09:\r
+          type: string\r
+        DecKrmk10:\r
+          type: string\r
+        DecSemar:\r
+          type: string\r
+        DecBwhCd:\r
+          type: string\r
+        DecDepday:\r
+          type: string\r
+        DecLineC:\r
+          type: string\r
+        DecLineN:\r
+          type: string\r
+        DecShipN:\r
+          type: string\r
+        DecInBwh:\r
+          type: string\r
+        DecInNo:\r
+          type: string\r
+        DecUcrNo:\r
+          type: string\r
+    \r
+    # 요청데이터(ReqExpMstContItems/4Column)\r
+    ReqExpMstContItems:\r
+      type: object\r
+      properties:\r
+        DecKey:\r
+          type: string\r
+        DecSeq:\r
+          type: string\r
+        DecContNo:\r
+          type: string\r
+        DecReqNo:\r
+          type: string\r
+    \r
+    # 요청데이터(ReqExpSubItems/22Column)\r
+    ReqExpSubItems:\r
+      type: object\r
+      properties:\r
+        DecKey:\r
+          type: string\r
+        DecLineno:\r
+          type: string\r
+        DecGueN1:\r
+          type: string\r
+        DecGueN2:\r
+          type: string\r
+        DecModel:\r
+          type: string\r
+        DecHsNo:\r
+          type: string\r
+        DecSgC:\r
+          type: string\r
+        DecSgN:\r
+          type: string\r
+        DecSuC:\r
+          type: string\r
+        DecSuN:\r
+          type: string\r
+        DecSKrw:\r
+          type: string\r
+        DecSPai:\r
+          type: string\r
+        DecPCod:\r
+          type: string\r
+        DecWsjNo:\r
+          type: string\r
+        DecWsjGg:\r
+          type: string\r
+        DecWsjPo:\r
+          type: string\r
+        DecWsjBg:\r
+          type: string\r
+        DecPoCod:\r
+          type: string\r
+        DecPoN:\r
+          type: string\r
+        DecKjGum:\r
+          type: string\r
+        DecAttYn:\r
+          type: string\r
+        DecReqNo:\r
+          type: string\r
+    \r
+    # 요청데이터(ReqExpSubDetailItems/19Column)\r
+    ReqExpSubDetailItems:\r
+      type: object\r
+      properties:\r
+        DecKey:\r
+          type: string\r
+        DecLineno:\r
+          type: string\r
+        DecSeq:\r
+          type: string\r
+        DecGueke1:\r
+          type: string\r
+        DecGueke2:\r
+          type: string\r
+        DecGueke3:\r
+          type: string\r
+        DecGueke4:\r
+          type: string\r
+        DecGueke5:\r
+          type: string\r
+        DecGueke6:\r
+          type: string\r
+        DecGueke7:\r
+          type: string\r
+        DecGueke8:\r
+          type: string\r
+        DecSbun1:\r
+          type: string\r
+        DecSbun2:\r
+          type: string\r
+        DecSuN:\r
+          type: string\r
+        DecSuC:\r
+          type: string\r
+        DecDanga:\r
+          type: string\r
+        DecAmount:\r
+          type: string\r
+        DecJaecod:\r
+          type: string\r
+        DecReqNo:\r
+          type: string\r
+    \r
+    # 요청데이터(ReqExpSubDtlChmItems/15Column)\r
+    ReqExpSubDtlChmItems:\r
+      type: object\r
+      properties:\r
+        DecKey:\r
+          type: string\r
+        DecLineno:\r
+          type: string\r
+        DecGueNo:\r
+          type: string\r
+        DecSeq:\r
+          type: string\r
+        DecMsgCd:\r
+          type: string\r
+        DecMsgNa:\r
+          type: string\r
+        DecMsgNo:\r
+          type: string\r
+        DecMsgDa:\r
+          type: string\r
+        DecBubCd:\r
+          type: string\r
+        DecBubYn:\r
+          type: string\r
+        DecReason1:\r
+          type: string\r
+        DecReason2:\r
+          type: string\r
+        DecReason3:\r
+          type: string\r
+        DecPumCd:\r
+          type: string\r
+        DecReqNo:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "DEBADVInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/DEBADVInputSet:\r
+    post:\r
+      summary: EX-IF009 Interface API\r
+      description: 출금통지서 (KTNET(은행) → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqDEBADVInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResDEBADVInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqDEBADVInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            DEBADVInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DEBADVHInfoNAVItem'\r
+            DEBADVInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/DEBADVIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResDEBADVInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(DEBADVInputToHInfoNAV) - 헤더\r
+    DEBADVHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Rcvname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Dbtadvnotidt:\r
+          type: string\r
+        Execdt:\r
+          type: string\r
+        Pstdt:\r
+          type: string\r
+        Valdt:\r
+          type: string\r
+        Addrefidt:\r
+          type: string\r
+        Payreqrestycd:\r
+          type: string\r
+        Paydtldesctxt1:\r
+          type: string\r
+        Paydtldesctxt2:\r
+          type: string\r
+        Paydtldesctxt3:\r
+          type: string\r
+        Paydtldesctxt4:\r
+          type: string\r
+        Paydtldesctxt5:\r
+          type: string\r
+        Psamtbasamt:\r
+          type: string\r
+        Psamtbasamtcurr:\r
+          type: string\r
+        Psamtexcrrtsrccurr:\r
+          type: string\r
+        Psamtexcrrttrgtcurr:\r
+          type: string\r
+        Psamtexcrrtcalrtnm:\r
+          type: string\r
+        Psamtexcrrtissdt:\r
+          type: string\r
+        Psamtdocurefcd:\r
+          type: string\r
+        Psamtdocurefidt:\r
+          type: string\r
+        Psamtaccntid:\r
+          type: string\r
+        Krpsamtbasamt:\r
+          type: string\r
+        Krpsamtbasamtcurr:\r
+          type: string\r
+        Krpsamtexcrrtsrccurr:\r
+          type: string\r
+        Krpsamtexcrrttrgtcurr:\r
+          type: string\r
+        Krpsamtexcrrtcalrtnm:\r
+          type: string\r
+        Krpsamtexcrrtissdt:\r
+          type: string\r
+        Krpsamtdocrefcd:\r
+          type: string\r
+        Krpsamtdocrefid:\r
+          type: string\r
+        Krpsamtaccntid:\r
+          type: string\r
+        Cnvamtbasamt:\r
+          type: string\r
+        Cnvamtbasamtcurr:\r
+          type: string\r
+        Cnvamtcnvamt:\r
+          type: string\r
+        Cnvamtcnvamtcurr:\r
+          type: string\r
+        Cnvamtexchrtsrccurr:\r
+          type: string\r
+        Cnvamtexchrttgtcurr:\r
+          type: string\r
+        Cnvamtexchrtcalcrtnum:\r
+          type: string\r
+        Cnvamtexchrtissdt:\r
+          type: string\r
+        Ordbkacouidt:\r
+          type: string\r
+        Ordbkacouhldnm1:\r
+          type: string\r
+        Ordbkacouhldnm2:\r
+          type: string\r
+        Ordbkacoucurr:\r
+          type: string\r
+        Ordbkorgidt:\r
+          type: string\r
+        Orkbkorgrspagncd:\r
+          type: string\r
+        Ordbkorgnm:\r
+          type: string\r
+        Ordbkbranorgnm:\r
+          type: string\r
+        Benebkacouidt:\r
+          type: string\r
+        Benebkacouhldnm1:\r
+          type: string\r
+        Benebkacouhldnm2:\r
+          type: string\r
+        Benebkacoucurr:\r
+          type: string\r
+        Benebkorgidt:\r
+          type: string\r
+        Benebkorgrspagncd:\r
+          type: string\r
+        Benebkorgnm:\r
+          type: string\r
+        Benebkbranorgnm:\r
+          type: string\r
+        Applptorgnm:\r
+          type: string\r
+        Applptorgceonm:\r
+          type: string\r
+        Applptorgceonm2:\r
+          type: string\r
+        Applptaddrln1txt:\r
+          type: string\r
+        Applptaddrln2txt:\r
+          type: string\r
+        Applptaddrln3txt:\r
+          type: string\r
+        Beneptorgnm:\r
+          type: string\r
+        Beneptorgceonm:\r
+          type: string\r
+        Beneptorgceonm2:\r
+          type: string\r
+        Beneptaddrln1txt:\r
+          type: string\r
+        Beneptaddrln2txt:\r
+          type: string\r
+        Beneptaddrln3txt:\r
+          type: string\r
+        Bksignptorgnm:\r
+          type: string\r
+        Bksignptorgceonm:\r
+          type: string\r
+        Bksignptvaltxt:\r
+          type: string\r
+        Ptinstinstiptcd1:\r
+          type: string\r
+        Ptinstothinfdesctxt11:\r
+          type: string\r
+        Ptinstothinfdesctxt21:\r
+          type: string\r
+        Ptinstothinfdesctxt31:\r
+          type: string\r
+        Ptinstothinfdesctxt41:\r
+          type: string\r
+        Ptinstothinfdesctxt51:\r
+          type: string\r
+        Ptinstinstiptcd2:\r
+          type: string\r
+        Ptinstothinfdesctxt12:\r
+          type: string\r
+        Ptinstothinfdesctxt22:\r
+          type: string\r
+        Ptinstothinfdesctxt32:\r
+          type: string\r
+        Ptinstothinfdesctxt42:\r
+          type: string\r
+        Ptinstothinfdesctxt52:\r
+          type: string\r
+        Addcharsettcd1:\r
+          type: string\r
+        Addchartotamt1:\r
+          type: string\r
+        Addchartotamtcurr1:\r
+          type: string\r
+        Addcharsettcd2:\r
+          type: string\r
+        Addchartotamt2:\r
+          type: string\r
+        Addchartotamtcurr2:\r
+          type: string\r
+        Addcharsettcd3:\r
+          type: string\r
+        Addchartotamt3:\r
+          type: string\r
+        Addchartotamtcurr3:\r
+          type: string\r
+        Addcharsettcd4:\r
+          type: string\r
+        Addchartotamt4:\r
+          type: string\r
+        Addchartotamtcurr4:\r
+          type: string\r
+        Addcharsettcd5:\r
+          type: string\r
+        Addchartotamt5:\r
+          type: string\r
+        Addchartotamtcurr5:\r
+          type: string\r
+        Reqdocucd1:\r
+          type: string\r
+        Reqdocurefidt1:\r
+          type: string\r
+        Reqdocuaddrefidt1:\r
+          type: string\r
+        Reqdocuissdt1:\r
+          type: string\r
+        Reqdocucd2:\r
+          type: string\r
+        Reqdocurefidt2:\r
+          type: string\r
+        Reqdocuaddrefidt2:\r
+          type: string\r
+        Reqdocuissdt2:\r
+          type: string\r
+        Reqdocucd3:\r
+          type: string\r
+        Reqdocurefidt3:\r
+          type: string\r
+        Reqdocuaddrefidt3:\r
+          type: string\r
+        Reqdocuissdt3:\r
+          type: string\r
+        Reqdocucd4:\r
+          type: string\r
+        Reqdocurefidt4:\r
+          type: string\r
+        Reqdocuaddrefidt4:\r
+          type: string\r
+        Reqdocuissdt4:\r
+          type: string\r
+        Reqdocucd5:\r
+          type: string\r
+        Reqdocurefidt5:\r
+          type: string\r
+        Reqdocuaddrefidt5:\r
+          type: string\r
+        Reqdocuissdt5:\r
+          type: string\r
+        Reqdocucd6:\r
+          type: string\r
+        Reqdocurefidt6:\r
+          type: string\r
+        Reqdocuaddrefidt6:\r
+          type: string\r
+        Reqdocuissdt6:\r
+          type: string\r
+        Reqdocucd7:\r
+          type: string\r
+        Reqdocurefidt7:\r
+          type: string\r
+        Reqdocuaddrefidt7:\r
+          type: string\r
+        Reqdocuissdt7:\r
+          type: string\r
+        Reqdocucd8:\r
+          type: string\r
+        Reqdocurefidt8:\r
+          type: string\r
+        Reqdocuaddrefidt8:\r
+          type: string\r
+        Reqdocuissdt8:\r
+          type: string\r
+        Reqdocucd9:\r
+          type: string\r
+        Reqdocurefidt9:\r
+          type: string\r
+        Reqdocuaddrefidt9:\r
+          type: string\r
+        Reqdocuissdt9:\r
+          type: string\r
+        Reqdocucd10:\r
+          type: string\r
+        Reqdocurefidt10:\r
+          type: string\r
+        Reqdocuaddrefidt10:\r
+          type: string\r
+        Reqdocuissdt10:\r
+          type: string\r
+        Ptinstptinstinstdptcd1:\r
+          type: string\r
+        Ptinstptinstinstdptcd2:\r
+          type: string\r
+\r
+    # 요청데이터(DEBADVInputToIInfoNAV) - 아이템\r
+    DEBADVIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Subsn:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Addchartycd:\r
+          type: string\r
+        Addcharbasamt:\r
+          type: string\r
+        Addcharbasamtcurr:\r
+          type: string\r
+        Addcharamt:\r
+          type: string\r
+        Addcharamtcurr:\r
+          type: string\r
+        Addcharexchrtsrccurr:\r
+          type: string\r
+        Addcharexchrttgtcurr:\r
+          type: string\r
+        Addcharexchrtcalcrtnum:\r
+          type: string\r
+        Addcharexchrtissdt:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "FINBILInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/FINBILInputSet:\r
+    post:\r
+      summary: FI00440 Interface API\r
+      description: 수수료 납부 내역서(수수료 납부 내역서 수신)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFINBILInputSet'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFINBILInputSet'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqFINBILInputSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            FINBILInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/FINBILInputToHInfoNAVItem'\r
+            FINBILInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/FINBILInputToIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResFINBILInputSet:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(FINBILInputToHInfoNAV)\r
+    FINBILInputToHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Docusgcd:\r
+          type: string\r
+        Docusgdesctxt:\r
+          type: string\r
+        Lettofcredrefcd:\r
+          type: string\r
+        Lettofcredrefidt:\r
+          type: string\r
+        Appidt:\r
+          type: string\r
+        Bkrefidt:\r
+          type: string\r
+        Addrefidt:\r
+          type: string\r
+        Tracdt:\r
+          type: string\r
+        Notifdt:\r
+          type: string\r
+        Paytrmtycd:\r
+          type: string\r
+        Paytrm:\r
+          type: string\r
+        Negodfccd:\r
+          type: string\r
+        Renegocd:\r
+          type: string\r
+        Addinfotxt1:\r
+          type: string\r
+        Addinfotxt2:\r
+          type: string\r
+        Addinfotxt3:\r
+          type: string\r
+        Addinfotxt4:\r
+          type: string\r
+        Addinfotxt5:\r
+          type: string\r
+        Negobkorgidt:\r
+          type: string\r
+        Negobkorgnm:\r
+          type: string\r
+        Negobkbranorgnm:\r
+          type: string\r
+        Custrptorgnm:\r
+          type: string\r
+        Custrptorgceonm:\r
+          type: string\r
+        Custrptaddrln1txt:\r
+          type: string\r
+        Custrptaddrln2txt:\r
+          type: string\r
+        Custrptaddrln3txt:\r
+          type: string\r
+        Bksignptorgnm:\r
+          type: string\r
+        Bksignptorgceonm:\r
+          type: string\r
+        Bksignptsignvaltxt:\r
+          type: string\r
+        Bilamttycd11:\r
+          type: string\r
+        Bilamtfobrtnume11:\r
+          type: string\r
+        Bilamtgurrtnume11:\r
+          type: string\r
+        Bilamtbasamt11:\r
+          type: string\r
+        Bilamtbasamtcurr11:\r
+          type: string\r
+        Bilamtcnvamt11:\r
+          type: string\r
+        Bilamtcnvamtcurr11:\r
+          type: string\r
+        Exchrtcalrtnume11:\r
+          type: string\r
+        Bilamttycd12:\r
+          type: string\r
+        Bilamtfobrtnume12:\r
+          type: string\r
+        Bilamtgurrtnume12:\r
+          type: string\r
+        Bilamtbasamt12:\r
+          type: string\r
+        Bilamtbasamtcurr12:\r
+          type: string\r
+        Bilamtcnvamt12:\r
+          type: string\r
+        Bilamtcnvamtcurr12:\r
+          type: string\r
+        Exchrtcalrtnume12:\r
+          type: string\r
+        Bilamttycd13:\r
+          type: string\r
+        Bilamtfobrtnume13:\r
+          type: string\r
+        Bilamtgurrtnume13:\r
+          type: string\r
+        Bilamtbasamt13:\r
+          type: string\r
+        Bilamtbasamtcurr13:\r
+          type: string\r
+        Bilamtcnvamt13:\r
+          type: string\r
+        Bilamtcnvamtcurr13:\r
+          type: string\r
+        Exchrtcalrtnume13:\r
+          type: string\r
+        Bilamttycd14:\r
+          type: string\r
+        Bilamtfobrtnume14:\r
+          type: string\r
+        Bilamtgurrtnume14:\r
+          type: string\r
+        Bilamtbasamt14:\r
+          type: string\r
+        Bilamtbasamtcurr14:\r
+          type: string\r
+        Bilamtcnvamt14:\r
+          type: string\r
+        Bilamtcnvamtcurr14:\r
+          type: string\r
+        Exchrtcalrtnume14:\r
+          type: string\r
+        Bilamttycd15:\r
+          type: string\r
+        Bilamtfobrtnume15:\r
+          type: string\r
+        Bilamtgurrtnume15:\r
+          type: string\r
+        Bilamtbasamt15:\r
+          type: string\r
+        Bilamtbasamtcurr15:\r
+          type: string\r
+        Bilamtcnvamt15:\r
+          type: string\r
+        Bilamtcnvamtcurr15:\r
+          type: string\r
+        Exchrtcalrtnume15:\r
+          type: string\r
+        Addcharsettcd1:\r
+          type: string\r
+        Addcharfinamt1:\r
+          type: string\r
+        Addcharfinamtcurr1:\r
+          type: string\r
+        Addchartotamt1:\r
+          type: string\r
+        Addchartotamtcurr1:\r
+          type: string\r
+        Addcharsettcd2:\r
+          type: string\r
+        Addcharfinamt2:\r
+          type: string\r
+        Addcharfinamtcurr2:\r
+          type: string\r
+        Addchartotamt2:\r
+          type: string\r
+        Addchartotamtcurr2:\r
+          type: string\r
+        Addcharsettcd3:\r
+          type: string\r
+        Addcharfinamt3:\r
+          type: string\r
+        Addcharfinamtcurr3:\r
+          type: string\r
+        Addchartotamt3:\r
+          type: string\r
+        Addchartotamtcurr3:\r
+          type: string\r
+        Addcharsettcd4:\r
+          type: string\r
+        Addcharfinamt4:\r
+          type: string\r
+        Addcharfinamtcurr4:\r
+          type: string\r
+        Addchartotamt4:\r
+          type: string\r
+        Addchartotamtcurr4:\r
+          type: string\r
+\r
+    # 요청데이터(FINBILInputToIInfoNAV)\r
+    FINBILInputToIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Subsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Addcharidt:\r
+          type: string\r
+        Addchartycd:\r
+          type: string\r
+        Addcharrtnume:\r
+          type: string\r
+        Addcharbasamt:\r
+          type: string\r
+        Addcharbasamtcurr:\r
+          type: string\r
+        Addcharamt:\r
+          type: string\r
+        Addcharamtcurr:\r
+          type: string\r
+        Addcharaplddaysnume:\r
+          type: string\r
+        Addcharapldperidtcd:\r
+          type: string\r
+        Addcharexchrtcalrtnume:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "FINBILSHInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/FINBILSHInputSet:\r
+    post:\r
+      summary: EX-IF010 Interface API\r
+      description: 계산서 수신 (KTNET(은행) → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqFINBILSHInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResFINBILSHInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqFINBILSHInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            FINBILSHInputTOHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/FINBILSHHInfoNAVItem'\r
+            FINBILSHInputTOIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/FINBILSHIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResFINBILSHInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(FINBILSHInputTOHInfoNAV) - 헤더 (ZFINBIL_MASTER)\r
+    FINBILSHHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Docusgcd:\r
+          type: string\r
+        Docusgdesctxt:\r
+          type: string\r
+        Lettofcredrefcd:\r
+          type: string\r
+        Lettofcredrefidt:\r
+          type: string\r
+        Appidt:\r
+          type: string\r
+        Bkrefidt:\r
+          type: string\r
+        Addrefidt:\r
+          type: string\r
+        Tracdt:\r
+          type: string\r
+        Notifdt:\r
+          type: string\r
+        Paytrmtycd:\r
+          type: string\r
+        Paytrm:\r
+          type: string\r
+        Negodfccd:\r
+          type: string\r
+        Renegocd:\r
+          type: string\r
+        Addinfotxt1:\r
+          type: string\r
+        Addinfotxt2:\r
+          type: string\r
+        Addinfotxt3:\r
+          type: string\r
+        Addinfotxt4:\r
+          type: string\r
+        Addinfotxt5:\r
+          type: string\r
+        Negobkorgidt:\r
+          type: string\r
+        Negobkorgnm:\r
+          type: string\r
+        Negobkbranorgnm:\r
+          type: string\r
+        Custrptorgnm:\r
+          type: string\r
+        Custrptorgceonm:\r
+          type: string\r
+        Custrptaddrln1txt:\r
+          type: string\r
+        Custrptaddrln2txt:\r
+          type: string\r
+        Custrptaddrln3txt:\r
+          type: string\r
+        Bksignptorgnm:\r
+          type: string\r
+        Bksignptorgceonm:\r
+          type: string\r
+        Bksignptsignvaltxt:\r
+          type: string\r
+        Bilamttycd11:\r
+          type: string\r
+        Bilamtfobrtnume11:\r
+          type: string\r
+        Bilamtgurrtnume11:\r
+          type: string\r
+        Bilamtbasamt11:\r
+          type: string\r
+        Bilamtbasamtcurr11:\r
+          type: string\r
+        Bilamtcnvamt11:\r
+          type: string\r
+        Bilamtcnvamtcurr11:\r
+          type: string\r
+        Exchrtcalrtnume11:\r
+          type: string\r
+        Bilamttycd12:\r
+          type: string\r
+        Bilamtfobrtnume12:\r
+          type: string\r
+        Bilamtgurrtnume12:\r
+          type: string\r
+        Bilamtbasamt12:\r
+          type: string\r
+        Bilamtbasamtcurr12:\r
+          type: string\r
+        Bilamtcnvamt12:\r
+          type: string\r
+        Bilamtcnvamtcurr12:\r
+          type: string\r
+        Exchrtcalrtnume12:\r
+          type: string\r
+        Bilamttycd13:\r
+          type: string\r
+        Bilamtfobrtnume13:\r
+          type: string\r
+        Bilamtgurrtnume13:\r
+          type: string\r
+        Bilamtbasamt13:\r
+          type: string\r
+        Bilamtbasamtcurr13:\r
+          type: string\r
+        Bilamtcnvamt13:\r
+          type: string\r
+        Bilamtcnvamtcurr13:\r
+          type: string\r
+        Exchrtcalrtnume13:\r
+          type: string\r
+        Bilamttycd14:\r
+          type: string\r
+        Bilamtfobrtnume14:\r
+          type: string\r
+        Bilamtgurrtnume14:\r
+          type: string\r
+        Bilamtbasamt14:\r
+          type: string\r
+        Bilamtbasamtcurr14:\r
+          type: string\r
+        Bilamtcnvamt14:\r
+          type: string\r
+        Bilamtcnvamtcurr14:\r
+          type: string\r
+        Exchrtcalrtnume14:\r
+          type: string\r
+        Bilamttycd15:\r
+          type: string\r
+        Bilamtfobrtnume15:\r
+          type: string\r
+        Bilamtgurrtnume15:\r
+          type: string\r
+        Bilamtbasamt15:\r
+          type: string\r
+        Bilamtbasamtcurr15:\r
+          type: string\r
+        Bilamtcnvamt15:\r
+          type: string\r
+        Bilamtcnvamtcurr15:\r
+          type: string\r
+        Exchrtcalrtnume15:\r
+          type: string\r
+        Addcharsettcd1:\r
+          type: string\r
+        Addcharfinamt1:\r
+          type: string\r
+        Addcharfinamtcurr1:\r
+          type: string\r
+        Addchartotamt1:\r
+          type: string\r
+        Addchartotamtcurr1:\r
+          type: string\r
+        Addcharsettcd2:\r
+          type: string\r
+        Addcharfinamt2:\r
+          type: string\r
+        Addcharfinamtcurr2:\r
+          type: string\r
+        Addchartotamt2:\r
+          type: string\r
+        Addchartotamtcurr2:\r
+          type: string\r
+        Addcharsettcd3:\r
+          type: string\r
+        Addcharfinamt3:\r
+          type: string\r
+        Addcharfinamtcurr3:\r
+          type: string\r
+        Addchartotamt3:\r
+          type: string\r
+        Addchartotamtcurr3:\r
+          type: string\r
+        Addcharsettcd4:\r
+          type: string\r
+        Addcharfinamt4:\r
+          type: string\r
+        Addcharfinamtcurr4:\r
+          type: string\r
+        Addchartotamt4:\r
+          type: string\r
+        Addchartotamtcurr4:\r
+          type: string\r
+        IfFlag:\r
+          type: string\r
+        ErpStatus:\r
+          type: string\r
+        InsertDate:\r
+          type: string\r
+        EdiStatus:\r
+          type: string\r
+        EdiDate:\r
+          type: string\r
+        EaiStatus:\r
+          type: string\r
+        EaiDate:\r
+          type: string\r
+\r
+    # 요청데이터(FINBILSHInputTOIInfoNAV) - 아이템 (ZFINBIL_DETAIL)\r
+    FINBILSHIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Subsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Addcharidt:\r
+          type: string\r
+        Addchartycd:\r
+          type: string\r
+        Addcharrtnume:\r
+          type: string\r
+        Addcharbasamt:\r
+          type: string\r
+        Addcharbasamtcurr:\r
+          type: string\r
+        Addcharamt:\r
+          type: string\r
+        Addcharamtcurr:\r
+          type: string\r
+        Addcharaplddaysnume:\r
+          type: string\r
+        Addcharapldperidtcd:\r
+          type: string\r
+        Addcharexchrtcalrtnume:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GENRESInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/GENRESInputSet:\r
+    post:\r
+      summary: EX00110 Interface API\r
+      description: 일반 결과 전송\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGENRESInputSet'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGENRESInputSet'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqGENRESInputSet:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            GENRESInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/GENRESInputToHInfoNAVItem'\r
+            GENRESInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/GENRESInputToIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResGENRESInputSet:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            __metadata:\r
+              type: object\r
+            result:\r
+              type: string\r
+\r
+    # 요청데이터(GENRESInputToHInfoNAV) - Header\r
+    GENRESInputToHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Rcvname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Docsnddt:\r
+          type: string\r
+        Rcptorgnm1:\r
+          type: string\r
+        Rcptorgnm2:\r
+          type: string\r
+        Rcptorgnm3:\r
+          type: string\r
+        Sndptorgnm1:\r
+          type: string\r
+        Sndptorgnm2:\r
+          type: string\r
+        Sndptorgnm3:\r
+          type: string\r
+        Docrcidt:\r
+          type: string\r
+        Docsndidt:\r
+          type: string\r
+        Othrefidt:\r
+          type: string\r
+        Refdocnm1:\r
+          type: string\r
+        Refdocnm2:\r
+          type: string\r
+        Refdocnm3:\r
+          type: string\r
+        Refdocnm4:\r
+          type: string\r
+        Refdocnm5:\r
+          type: string\r
+\r
+    # 요청데이터(GENRESInputToIInfoNAV) - Item\r
+    GENRESInputToIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "GENRESSHInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/GENRESSHInputSet:\r
+    post:\r
+      summary: EX-IF011 Interface API\r
+      description: GENRES 수신 (KTNET(은행) → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqGENRESSHInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResGENRESSHInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqGENRESSHInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            GENRESSHInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/GENRESSHHInfoNAVItem'\r
+            GENRESSHInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/GENRESSHIInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResGENRESSHInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(GENRESSHInputToHInfoNAV) - 헤더 (ZGENRES_MASTER)\r
+    GENRESSHHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Rcvname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Docsnddt:\r
+          type: string\r
+        Rcptorgnm1:\r
+          type: string\r
+        Rcptorgnm2:\r
+          type: string\r
+        Rcptorgnm3:\r
+          type: string\r
+        Sndptorgnm1:\r
+          type: string\r
+        Sndptorgnm2:\r
+          type: string\r
+        Sndptorgnm3:\r
+          type: string\r
+        Docrcidt:\r
+          type: string\r
+        Docsndidt:\r
+          type: string\r
+        Othrefidt:\r
+          type: string\r
+        Refdocnm1:\r
+          type: string\r
+        Refdocnm2:\r
+          type: string\r
+        Refdocnm3:\r
+          type: string\r
+        Refdocnm4:\r
+          type: string\r
+        Refdocnm5:\r
+          type: string\r
+\r
+    # 요청데이터(GENRESSHInputToIInfoNAV) - 아이템 (ZGENRES_DETAIL)\r
+    GENRESSHIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "IMPInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/IMPInputSet:\r
+    post:\r
+      summary: IM-IF006 Interface API\r
+      description: 수입신고필증 (eCis → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqIMPInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResIMPInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqIMPInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            IMPInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/IMPHInfoNAVItem'\r
+            IMPInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/IMPIInfoNAVItem'\r
+            IMPInputToIdInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/IMPIdInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResIMPInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(IMPInputToHInfoNAV) - 헤더\r
+    IMPHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        MstKey:\r
+          type: string\r
+        MstBuho:\r
+          type: string\r
+        MstKey1:\r
+          type: string\r
+        MstKey2:\r
+          type: string\r
+        MstChkD:\r
+          type: string\r
+        MstBodate:\r
+          type: string\r
+        MstImpsan:\r
+          type: string\r
+        MstImpNo:\r
+          type: string\r
+        MstImpgu:\r
+          type: string\r
+        MstNaSan:\r
+          type: string\r
+        MstNaNam:\r
+          type: string\r
+        MstTongno:\r
+          type: string\r
+        MstTelNo:\r
+          type: string\r
+        MstEmail:\r
+          type: string\r
+        MstSaubno:\r
+          type: string\r
+        MstSdSeq:\r
+          type: string\r
+        MstZip:\r
+          type: string\r
+        MstNaAd1:\r
+          type: string\r
+        MstNaAd2:\r
+          type: string\r
+        MstFwdNm:\r
+          type: string\r
+        MstFwdCd:\r
+          type: string\r
+        MstGonsa1:\r
+          type: string\r
+        MstGonsa2:\r
+          type: string\r
+        MstGonNo:\r
+          type: string\r
+        MstGoncon:\r
+          type: string\r
+        MstSupsan:\r
+          type: string\r
+        MstSupNo:\r
+          type: string\r
+        MstSupiso:\r
+          type: string\r
+        MstSingo:\r
+          type: string\r
+        MstTongP:\r
+          type: string\r
+        MstGuGu:\r
+          type: string\r
+        MstImpJo:\r
+          type: string\r
+        MstGyulje:\r
+          type: string\r
+        MstJingsu:\r
+          type: string\r
+        MstCarNo:\r
+          type: string\r
+        MstShipN:\r
+          type: string\r
+        MstConSe:\r
+          type: string\r
+        MstGumCo:\r
+          type: string\r
+        MstWeichi:\r
+          type: string\r
+        MstSeguan:\r
+          type: string\r
+        MstGua:\r
+          type: string\r
+        MstImdate:\r
+          type: string\r
+        MstBanib:\r
+          type: string\r
+        MstJukNo:\r
+          type: string\r
+        MstDoNo:\r
+          type: string\r
+        MstMblNo:\r
+          type: string\r
+        MstBLNo:\r
+          type: string\r
+        MstBlBun:\r
+          type: string\r
+        MstSayucd:\r
+          type: string\r
+        MstSayugt:\r
+          type: string\r
+        MstUnSu:\r
+          type: string\r
+        MstUnYo:\r
+          type: string\r
+        MstUscode:\r
+          type: string\r
+        MstUseSg:\r
+          type: string\r
+        MstUseday:\r
+          type: string\r
+        MstUsetim:\r
+          type: string\r
+        MstTukson:\r
+          type: string\r
+        MstSCCd:\r
+          type: string\r
+        MstPoCou:\r
+          type: string\r
+        MstJongru:\r
+          type: string\r
+        MstChong:\r
+          type: string\r
+        MstCoYn:\r
+          type: string\r
+        MstPriYn:\r
+          type: string\r
+        MstValNo:\r
+          type: string\r
+        MstTongJ:\r
+          type: string\r
+        MstHwayul:\r
+          type: string\r
+        MstGum:\r
+          type: string\r
+        MstIndo:\r
+          type: string\r
+        MstPriSy:\r
+          type: string\r
+        MstUnimK:\r
+          type: string\r
+        MstSinngo:\r
+          type: string\r
+        MstGoKrw:\r
+          type: string\r
+        MstGaKrw:\r
+          type: string\r
+        MstSingog:\r
+          type: string\r
+        MstHuDan:\r
+          type: string\r
+        MstMudNo:\r
+          type: string\r
+        MstGoldYn:\r
+          type: string\r
+        MstKpYn:\r
+          type: string\r
+        MstGuaWo:\r
+          type: string\r
+        MstGuaMi:\r
+          type: string\r
+        MstGuanse:\r
+          type: string\r
+        MstTukso:\r
+          type: string\r
+        MstGyoton:\r
+          type: string\r
+        MstJusae:\r
+          type: string\r
+        MstGyoyuk:\r
+          type: string\r
+        MstNongtu:\r
+          type: string\r
+        MstBuGua:\r
+          type: string\r
+        MstBugase:\r
+          type: string\r
+        MstBuMyn:\r
+          type: string\r
+        MstMisingo:\r
+          type: string\r
+        MstTotal:\r
+          type: string\r
+        MstKrmkc1:\r
+          type: string\r
+        MstKrmkc2:\r
+          type: string\r
+        MstKrmkc3:\r
+          type: string\r
+        MstKrmk6:\r
+          type: string\r
+        MstKrmk7:\r
+          type: string\r
+        MstKrmk8:\r
+          type: string\r
+        MstKrmk9:\r
+          type: string\r
+        MstKrmk1:\r
+          type: string\r
+        MstKrmk2:\r
+          type: string\r
+        MstKrmk3:\r
+          type: string\r
+        MstKrmk4:\r
+          type: string\r
+        MstKrmk5:\r
+          type: string\r
+        MstChonra:\r
+          type: string\r
+        MstEcDiv:\r
+          type: string\r
+        MstSelNm:\r
+          type: string\r
+        MstSelCd:\r
+          type: string\r
+        MstActNm:\r
+          type: string\r
+        MstActCd:\r
+          type: string\r
+        MstAgeNm:\r
+          type: string\r
+        MstAgeCd:\r
+          type: string\r
+        MstSuriD:\r
+          type: string\r
+\r
+    # 요청데이터(IMPInputToIInfoNAV) - 아이템\r
+    IMPIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        MstKey:\r
+          type: string\r
+        MstBuho:\r
+          type: string\r
+        MstKey1:\r
+          type: string\r
+        MstKey2:\r
+          type: string\r
+        MstLineno:\r
+          type: string\r
+        MstSebNo:\r
+          type: string\r
+        MstGuaGu:\r
+          type: string\r
+        MstPname:\r
+          type: string\r
+        MstSpname:\r
+          type: string\r
+        MstGuanG:\r
+          type: string\r
+        MstGuaYu:\r
+          type: string\r
+        MstDanSe:\r
+          type: string\r
+        MstIkmGu:\r
+          type: string\r
+        MstIkmYu:\r
+          type: string\r
+        MstMdlcod:\r
+          type: string\r
+        MstModel:\r
+          type: string\r
+        MstAttYn:\r
+          type: string\r
+        MstTCS:\r
+          type: string\r
+        MstGuaWo:\r
+          type: string\r
+        MstGuaMi:\r
+          type: string\r
+        MstSunRy:\r
+          type: string\r
+        MstSunDa:\r
+          type: string\r
+        MstSuryan:\r
+          type: string\r
+        MstSuDan:\r
+          type: string\r
+        MstShGi1:\r
+          type: string\r
+        MstShGi2:\r
+          type: string\r
+        MstShGi3:\r
+          type: string\r
+        MstDocNo:\r
+          type: string\r
+        MstWsjNo:\r
+          type: string\r
+        MstWsjNa:\r
+          type: string\r
+        MstWsjGj:\r
+          type: string\r
+        MstWsjPo:\r
+          type: string\r
+        MstWsjBa:\r
+          type: string\r
+        MstWsjMj:\r
+          type: string\r
+        MstPumCd:\r
+          type: string\r
+        MstYebi1:\r
+          type: string\r
+        MstGungu:\r
+          type: string\r
+        MstProdMat:\r
+          type: string\r
+        MstProdRan:\r
+          type: string\r
+        MstInspGb:\r
+          type: string\r
+        MstMulyan:\r
+          type: string\r
+        MstMulDa:\r
+          type: string\r
+        MstGbGu:\r
+          type: string\r
+        MstGbNo:\r
+          type: string\r
+        MstGamYu:\r
+          type: string\r
+        MstGamAk:\r
+          type: string\r
+        MstSaeak:\r
+          type: string\r
+        MstNaeGu:\r
+          type: string\r
+        MstNaeNo:\r
+          type: string\r
+        MstTGNo:\r
+          type: string\r
+        MstNaeYu:\r
+          type: string\r
+        MstNaeAk:\r
+          type: string\r
+        MstBuGu:\r
+          type: string\r
+        MstBuAk:\r
+          type: string\r
+        MstGamBu:\r
+          type: string\r
+        MstGuaPo:\r
+          type: string\r
+        MstMyuPo:\r
+          type: string\r
+        MstGyoGu:\r
+          type: string\r
+        MstGyoAk:\r
+          type: string\r
+        MstNonGu:\r
+          type: string\r
+        MstNonAk:\r
+          type: string\r
+\r
+    # 요청데이터(IMPInputToIdInfoNAV) - 상세\r
+    IMPIdInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        MstKey:\r
+          type: string\r
+        MstLineno:\r
+          type: string\r
+        MstGueNo:\r
+          type: string\r
+        MstBuho:\r
+          type: string\r
+        MstKey1:\r
+          type: string\r
+        MstKey2:\r
+          type: string\r
+        MstGueke1:\r
+          type: string\r
+        MstGueke2:\r
+          type: string\r
+        MstGueke3:\r
+          type: string\r
+        MstGueke4:\r
+          type: string\r
+        MstGueke5:\r
+          type: string\r
+        MstSbun1:\r
+          type: string\r
+        MstSbun2:\r
+          type: string\r
+        MstSbun3:\r
+          type: string\r
+        MstSuN:\r
+          type: string\r
+        MstSuC:\r
+          type: string\r
+        MstDanga:\r
+          type: string\r
+        MstAmount:\r
+          type: string\r
+        MstRepNo:\r
+          type: string\r
+        MstGueCd:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "PCRLICInputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/PCRLICInputSet:\r
+    post:\r
+      summary: EX-IF012 Interface API\r
+      description: 외화획득용 구매확인서 (KTNET(은행) → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPCRLICInput'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPCRLICInput'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPCRLICInput:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            PCRLICInputToHInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/PCRLICHInfoNAVItem'\r
+            PCRLICInputToIInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/PCRLICIInfoNAVItem'\r
+            PCRLICInputToDInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/PCRLICDInfoNAVItem'\r
+            PCRLICInputToDXInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/PCRLICDXInfoNAVItem'\r
+            PCRLICInputToIXInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/PCRLICIXInfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPCRLICInput:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(PCRLICInputToHInfoNAV) - 헤더\r
+    PCRLICHInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Sendname:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Bfomofpurordidt:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Applptorgnm:\r
+          type: string\r
+        Applptorgceonm:\r
+          type: string\r
+        Applptorgidt:\r
+          type: string\r
+        Applptaddrln1txt:\r
+          type: string\r
+        Applptaddrln2txt:\r
+          type: string\r
+        Applptaddrln3txt:\r
+          type: string\r
+        Splrptorgnm:\r
+          type: string\r
+        Splrptorgceonm:\r
+          type: string\r
+        Splrptorgidt:\r
+          type: string\r
+        Splrptaddrln1txt:\r
+          type: string\r
+        Splrptaddrln2txt:\r
+          type: string\r
+        Splrptaddrln3txt:\r
+          type: string\r
+        Matdomorfontyidt:\r
+          type: string\r
+        Matdomorfondsc:\r
+          type: string\r
+        Smytotqty:\r
+          type: string\r
+        Smytotqtyunit:\r
+          type: string\r
+        Smytotamtcurr:\r
+          type: string\r
+        Smytotamt:\r
+          type: string\r
+        Smytotfonamtcurr:\r
+          type: string\r
+        Smytotfonamt:\r
+          type: string\r
+        Smyallowcharind:\r
+          type: string\r
+        Smyallowcharamtcurr1:\r
+          type: string\r
+        Smyallowcharamt1:\r
+          type: string\r
+        Smyallowcharamtcurr2:\r
+          type: string\r
+        Smyallowcharamt2:\r
+          type: string\r
+        Smypurconfissdesctxt1:\r
+          type: string\r
+        Smypurconfissdesctxt2:\r
+          type: string\r
+        Smypurconfissdesctxt3:\r
+          type: string\r
+        Smypurconfissdesctxt4:\r
+          type: string\r
+        Smypurconfissdesctxt5:\r
+          type: string\r
+        Smypurconfissdesctxt6:\r
+          type: string\r
+        Smypurconfissdesctxt7:\r
+          type: string\r
+        Smypurconfissdesctxt8:\r
+          type: string\r
+        Smypurconfissdesctxt9:\r
+          type: string\r
+        Smypurconfissdesctxt10:\r
+          type: string\r
+        Smypurconfissdesctxt11:\r
+          type: string\r
+        Smypurconfissdesctxt12:\r
+          type: string\r
+        Smypurconfissdesctxt13:\r
+          type: string\r
+        Smypurconfissdesctxt14:\r
+          type: string\r
+        Smypurconfissdesctxt15:\r
+          type: string\r
+        Smypurconfissidt:\r
+          type: string\r
+        Purconfdt:\r
+          type: string\r
+        Smyorgappidt:\r
+          type: string\r
+        Smyconfbkorgidt:\r
+          type: string\r
+        Smyconfbkorgnm:\r
+          type: string\r
+        Smyconfbkbranorgnm:\r
+          type: string\r
+        Smyissbkorgidt:\r
+          type: string\r
+        Smyissbkorgnm:\r
+          type: string\r
+        Smyissbkbranorgnm:\r
+          type: string\r
+        Smybksignptorgnm:\r
+          type: string\r
+        Smybksignptorgceonm:\r
+          type: string\r
+        Smybksignptvaltxt:\r
+          type: string\r
+\r
+    # 요청데이터(PCRLICInputToIInfoNAV) - 아이템\r
+    PCRLICIInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Itmsn:\r
+          type: string\r
+        Itmcd:\r
+          type: string\r
+        Hscd:\r
+          type: string\r
+        Itmnm1:\r
+          type: string\r
+        Itmnm2:\r
+          type: string\r
+        Itmnm3:\r
+          type: string\r
+        Itmnm4:\r
+          type: string\r
+        Itmnm5:\r
+          type: string\r
+        Lnitmntdesctxt1:\r
+          type: string\r
+        Lnitmntdesctxt2:\r
+          type: string\r
+        Lnitmntdesctxt3:\r
+          type: string\r
+        Lnitmntdesctxt4:\r
+          type: string\r
+        Lnitmntdesctxt5:\r
+          type: string\r
+        Untprcamt:\r
+          type: string\r
+        Lnitmbsprcbsqtyunit:\r
+          type: string\r
+        Lnitmbsprcbsqty:\r
+          type: string\r
+        Qtyunit:\r
+          type: string\r
+        Qty:\r
+          type: string\r
+        Amtcurr:\r
+          type: string\r
+        Amt:\r
+          type: string\r
+        Itmpurcdt:\r
+          type: string\r
+        Lnitmfrgamtcurr:\r
+          type: string\r
+        Lnitmfrgamt:\r
+          type: string\r
+        Lnitmfrgbsamtcurr:\r
+          type: string\r
+        Lnitmfrgbsamt:\r
+          type: string\r
+        Lnitmallcharindi:\r
+          type: string\r
+        Lnitmallcharamtcurr:\r
+          type: string\r
+        Lnitmallcharamt:\r
+          type: string\r
+        Lnitmallcharusdamtcurr:\r
+          type: string\r
+        Lnitmallcharusdamt:\r
+          type: string\r
+\r
+    # 요청데이터(PCRLICInputToDInfoNAV) - 기초문서\r
+    PCRLICDInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Basdocsn:\r
+          type: string\r
+        Smyrefinfodoccd:\r
+          type: string\r
+        Smyrefinfodocidt:\r
+          type: string\r
+        Smyrefinfoclasidhsidt:\r
+          type: string\r
+        Itmcd:\r
+          type: string\r
+        Smyrefinfoitmnm1:\r
+          type: string\r
+        Smyrefinfoitmnm2:\r
+          type: string\r
+        Smyrefinfoitmnm3:\r
+          type: string\r
+        Smyrefinfoitmnm4:\r
+          type: string\r
+        Smyrefinfoitmnm5:\r
+          type: string\r
+        Smyrefinfolettofcredamtcurr:\r
+          type: string\r
+        Smyrefinfolettofcredamt:\r
+          type: string\r
+        Smyrefinfolettofcredeffdt:\r
+          type: string\r
+        Smyrefinfoshpmshipdt:\r
+          type: string\r
+        Newmodyn:\r
+          type: string\r
+        Isuenum:\r
+          type: string\r
+        Basdocremamtcurr:\r
+          type: string\r
+        Basdocremamt:\r
+          type: string\r
+        Basdocuseamtcurr:\r
+          type: string\r
+        Basdocuseamt:\r
+          type: string\r
+\r
+    # 요청데이터(PCRLICInputToDXInfoNAV) - 기초문서 추가정보\r
+    PCRLICDXInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Basdocsn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string\r
+\r
+    # 요청데이터(PCRLICInputToIXInfoNAV) - 아이템 추가정보\r
+    PCRLICIXInfoNAVItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Itmsn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "Pulse.yaml",
+        "fileContent": "paths:\r
+  /DR/PULSE:\r
+    post:\r
+      summary: DR Provider Service 상태 체크\r
+      description: DR Provider Service 상태 체크\r
+      requestBody:\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqPulse'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResPulse'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string\r
+\r
+    # 응답데이터 구조 정의\r
+    ResPulse:\r
+      type: object\r
+      properties:\r
+        time:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "RES381InputSet.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/RES381InputSet:\r
+    post:\r
+      summary: IM-IF003 Interface API\r
+      description: 관세환급 지급통지 (eCis → ERP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqRES381Input'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResRES381Input'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqRES381Input:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            ResKey:\r
+              type: string\r
+            RES381InputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/RES381InfoNAVItem'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResRES381Input:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(RES381InputToInfoNAV) - 아이템\r
+    RES381InfoNAVItem:\r
+      type: object\r
+      properties:\r
+        ResKey:\r
+          type: string\r
+        ResSSang:\r
+          type: string\r
+        ResSName:\r
+          type: string\r
+        ResBankC:\r
+          type: string\r
+        ResGDate:\r
+          type: string\r
+        ResTDate:\r
+          type: string\r
+        ResOnline:\r
+          type: string\r
+        ResJiGum:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeAppPcr.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/TradeAppPcr:\r
+    post:\r
+      summary: 외화획득용구매확인 신청서 수신\r
+      description: 'SAP에서 외화획득용구매확인 신청서 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeAppPcr'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeAppPcr'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeAppPcr'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeAppPcr'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeAppPcr:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            ApppcrMaster:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ApppcrMasterItem'\r
+            ApppcrLitemDetail:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ApppcrLitemDetailItem'\r
+            ApppcrLitemFtxDetail:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ApppcrLitemFtxDetailItem'\r
+            ApppcrBasdocDetail:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ApppcrBasdocDetailItem'\r
+            ApppcrBasdocFtxDetail:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ApppcrBasdocFtxDetailItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeAppPcr:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                  description: 인터페이스 코드 (EX-IF006)\r
+                Pistat:\r
+                  type: string\r
+                  description: 처리 상태 (S-성공, E-실패)\r
+                Pidate:\r
+                  type: string\r
+                  description: 처리 일자 (YYYYMMDD)\r
+                Pitime:\r
+                  type: string\r
+                  description: 처리 시간 (HHMMSSss)\r
+\r
+    # APPPCR_MASTER 아이템 (72개 컬럼)\r
+    ApppcrMasterItem:\r
+      type: object\r
+      properties:\r
+        Ifseq:\r
+          type: string\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Rcvname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Bfomodifypurordidt:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Refdoctycd:\r
+          type: string\r
+        Refdocidt:\r
+          type: string\r
+        Isscd:\r
+          type: string\r
+        Applptorgnm:\r
+          type: string\r
+        Applptorgceonm:\r
+          type: string\r
+        Applptorgidt:\r
+          type: string\r
+        Applptaddrln1txt:\r
+          type: string\r
+        Applptaddrln2txt:\r
+          type: string\r
+        Applptaddrln3txt:\r
+          type: string\r
+        Splrptorgcd:\r
+          type: string\r
+        Splrptorgnm:\r
+          type: string\r
+        Splrptorgceonm:\r
+          type: string\r
+        Splrptorgidt:\r
+          type: string\r
+        Splrptaddrln1txt:\r
+          type: string\r
+        Splrptaddrln2txt:\r
+          type: string\r
+        Splrptaddrln3txt:\r
+          type: string\r
+        Matdomorfontypecd:\r
+          type: string\r
+        Matdomorfondsc:\r
+          type: string\r
+        Smytotqty:\r
+          type: string\r
+        Smytotqtyunit:\r
+          type: string\r
+        Smytotamt:\r
+          type: string\r
+        Smytotamtcurr:\r
+          type: string\r
+        Smytotfonamt:\r
+          type: string\r
+        Smytotfonamtcurr:\r
+          type: string\r
+        Smyallowcharind:\r
+          type: string\r
+        Smyallowcharamt1:\r
+          type: string\r
+        Smyallowcharamtcurr1:\r
+          type: string\r
+        Smyallowcharamt2:\r
+          type: string\r
+        Smyallowcharamtcurr2:\r
+          type: string\r
+        Smysignptorgnm:\r
+          type: string\r
+        Smysignptorgceonm:\r
+          type: string\r
+        Smysignptvaltxt:\r
+          type: string\r
+        Smyconfbkorgcompid:\r
+          type: string\r
+        Smyconfbkorgidt:\r
+          type: string\r
+        Smyconfbkorgnm:\r
+          type: string\r
+        Smyconfbkbranorgnm:\r
+          type: string\r
+        Smyissbkorgcompid:\r
+          type: string\r
+        Smyissbkorgidt:\r
+          type: string\r
+        Smyissbkorgnm:\r
+          type: string\r
+        Smyissbkbranorgnm:\r
+          type: string\r
+        Itmpurcdt:\r
+          type: string\r
+        Imexcd:\r
+          type: string\r
+        Pcrlicsn:\r
+          type: string\r
+        Status:\r
+          type: string\r
+        Useyn:\r
+          type: string\r
+        Insdt:\r
+          type: string\r
+        Insid:\r
+          type: string\r
+        Uptdt:\r
+          type: string\r
+        Uptid:\r
+          type: string\r
+        Splrptmailidt:\r
+          type: string\r
+        Splrptmaildmn:\r
+          type: string\r
+        Ifflag:\r
+          type: string\r
+        Erpstatus:\r
+          type: string\r
+        Insertdate:\r
+          type: string\r
+        Edistatus:\r
+          type: string\r
+        Edidate:\r
+          type: string\r
+        Eaistatus:\r
+          type: string\r
+        Eaidate:\r
+          type: string\r
+\r
+    # APPPCRLITEM_DETAIL 아이템 (45개 컬럼)\r
+    ApppcrLitemDetailItem:\r
+      type: object\r
+      properties:\r
+        Ifseq:\r
+          type: string\r
+        Sn:\r
+          type: string\r
+        Itmsn:\r
+          type: string\r
+        Itmcd:\r
+          type: string\r
+        Hscd:\r
+          type: string\r
+        Itmnm1:\r
+          type: string\r
+        Itmnm2:\r
+          type: string\r
+        Itmnm3:\r
+          type: string\r
+        Itmnm4:\r
+          type: string\r
+        Itmnm5:\r
+          type: string\r
+        Itmftx1:\r
+          type: string\r
+        Itmftx2:\r
+          type: string\r
+        Itmftx3:\r
+          type: string\r
+        Itmftx4:\r
+          type: string\r
+        Itmftx5:\r
+          type: string\r
+        Lnitmntdesctxt1:\r
+          type: string\r
+        Lnitmntdesctxt2:\r
+          type: string\r
+        Lnitmntdesctxt3:\r
+          type: string\r
+        Lnitmntdesctxt4:\r
+          type: string\r
+        Lnitmntdesctxt5:\r
+          type: string\r
+        Untprcamt:\r
+          type: string\r
+        Lnitmbsprcbsqty:\r
+          type: string\r
+        Lnitmbsprcbsqtyunit:\r
+          type: string\r
+        Qty:\r
+          type: string\r
+        Qtyunit:\r
+          type: string\r
+        Amt:\r
+          type: string\r
+        Amtcurr:\r
+          type: string\r
+        Itmpurcdt:\r
+          type: string\r
+        Lnitmfrgamtcurr:\r
+          type: string\r
+        Lnitmfrgamt:\r
+          type: string\r
+        Lnitmfrgbsamtcurr:\r
+          type: string\r
+        Lnitmfrgbsamt:\r
+          type: string\r
+        Lnitmallcharindi:\r
+          type: string\r
+        Lnitmallcharamtcurr:\r
+          type: string\r
+        Lnitmallcharamt:\r
+          type: string\r
+        Lnitmallcharusdamtcurr:\r
+          type: string\r
+        Lnitmallcharusdamt:\r
+          type: string\r
+        Pkgqty:\r
+          type: string\r
+        Pkgqtyunit:\r
+          type: string\r
+        Netwgt:\r
+          type: string\r
+        Netwgtunit:\r
+          type: string\r
+        Totwg:\r
+          type: string\r
+        Totwgunit:\r
+          type: string\r
+        Mesmt:\r
+          type: string\r
+        Mesmtunit:\r
+          type: string\r
+\r
+    # APPPCRLITEM_FTX_DETAIL 아이템 (8개 컬럼)\r
+    ApppcrLitemFtxDetailItem:\r
+      type: object\r
+      properties:\r
+        Ifseq:\r
+          type: string\r
+        Sn:\r
+          type: string\r
+        Itmsn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string\r
+\r
+    # APPPCRBASDOC_DETAIL 아이템 (28개 컬럼)\r
+    ApppcrBasdocDetailItem:\r
+      type: object\r
+      properties:\r
+        Ifseq:\r
+          type: string\r
+        Sn:\r
+          type: string\r
+        Basdocsn:\r
+          type: string\r
+        Smyrefinfodoccd:\r
+          type: string\r
+        Smyrefinfodocidt:\r
+          type: string\r
+        Smyrefinfoclasidhsidt:\r
+          type: string\r
+        Itmcd:\r
+          type: string\r
+        Smyrefinfoitmnm1:\r
+          type: string\r
+        Smyrefinfoitmnm2:\r
+          type: string\r
+        Smyrefinfoitmnm3:\r
+          type: string\r
+        Smyrefinfoitmnm4:\r
+          type: string\r
+        Smyrefinfoitmnm5:\r
+          type: string\r
+        Smyrefinfolettofcredamtcurr:\r
+          type: string\r
+        Smyrefinfolettofcredamt:\r
+          type: string\r
+        Smyrefinfolettofcredeffdt:\r
+          type: string\r
+        Smyrefinfoshpmshipdt:\r
+          type: string\r
+        Newmodyn:\r
+          type: string\r
+        Isuenum:\r
+          type: string\r
+        Basdocremamtcurr:\r
+          type: string\r
+        Basdocremamt:\r
+          type: string\r
+        Basdocuseamtcurr:\r
+          type: string\r
+        Basdocuseamt:\r
+          type: string\r
+        Confbkidt:\r
+          type: string\r
+        Confbknm:\r
+          type: string\r
+        Confbkbrannm:\r
+          type: string\r
+        Apprdosn:\r
+          type: string\r
+        Ntncd:\r
+          type: string\r
+        Taxqty:\r
+          type: string\r
+\r
+    # APPPCRBASDOC_FTX_DETAIL 아이템 (8개 컬럼)\r
+    ApppcrBasdocFtxDetailItem:\r
+      type: object\r
+      properties:\r
+        Ifseq:\r
+          type: string\r
+        Sn:\r
+          type: string\r
+        Basdocsn:\r
+          type: string\r
+        Ftxsn:\r
+          type: string\r
+        Varientcode:\r
+          type: string\r
+        Varientid:\r
+          type: string\r
+        Fdesc:\r
+          type: string\r
+        Desclen:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeBundutyM.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/TradeBundutyM:\r
+    post:\r
+      summary: 분할관세 마스터 수신\r
+      description: 'SAP에서 분할관세 마스터 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeBundutyM'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeBundutyM'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeBundutyM'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeBundutyM'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeBundutyM:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Bunduty:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/BundutyItem'\r
+            Bunitem:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/BunitemItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeBundutyM:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                Pistat:\r
+                  type: string\r
+                Pidate:\r
+                  type: string\r
+                Pitime:\r
+                  type: string\r
+\r
+    # BUNDUTY 아이템 (29개 컬럼)\r
+    BundutyItem:\r
+      type: object\r
+      properties:\r
+        Bunkey:\r
+          type: string\r
+        Bunscode:\r
+          type: string\r
+        Bunssano:\r
+          type: string\r
+        Bunsjus1:\r
+          type: string\r
+        Bunsjus2:\r
+          type: string\r
+        Bunssang:\r
+          type: string\r
+        Bunsname:\r
+          type: string\r
+        Bunycode:\r
+          type: string\r
+        Bunysano:\r
+          type: string\r
+        Bunyjus1:\r
+          type: string\r
+        Bunyjus2:\r
+          type: string\r
+        Bunysang:\r
+          type: string\r
+        Bunyname:\r
+          type: string\r
+        Bunhscode:\r
+          type: string\r
+        Bunydate:\r
+          type: string\r
+        Bunpum01:\r
+          type: string\r
+        Bunpum02:\r
+          type: string\r
+        Bunpum03:\r
+          type: string\r
+        Bunpum04:\r
+          type: string\r
+        Bunkjgum:\r
+          type: string\r
+        Bunfob:\r
+          type: string\r
+        Bunmuldan:\r
+          type: string\r
+        Bunmulyan:\r
+          type: string\r
+        Buncheck:\r
+          type: string\r
+        Bungunno:\r
+          type: string\r
+        Bunwrkday:\r
+          type: string\r
+        Bunuserid:\r
+          type: string\r
+        Bunwght:\r
+          type: string\r
+        Bunkjcod:\r
+          type: string\r
+\r
+    # BUNITEM 아이템 (17개 컬럼)\r
+    BunitemItem:\r
+      type: object\r
+      properties:\r
+        Bunkey:\r
+          type: string\r
+        Bunseqno:\r
+          type: string\r
+        Bunpumcod:\r
+          type: string\r
+        Bunscode:\r
+          type: string\r
+        Bunhscode:\r
+          type: string\r
+        Bunpum01:\r
+          type: string\r
+        Bunpum02:\r
+          type: string\r
+        Bunpum03:\r
+          type: string\r
+        Bunpum04:\r
+          type: string\r
+        Bunydate:\r
+          type: string\r
+        Bunkjgum:\r
+          type: string\r
+        Bunfob:\r
+          type: string\r
+        Bunmuldan:\r
+          type: string\r
+        Bunmulyan:\r
+          type: string\r
+        Yangjcod:\r
+          type: string\r
+        Bunwght:\r
+          type: string\r
+        Bungunno:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeExpmst.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/TradeExpmst:\r
+    post:\r
+      summary: 수출신고필증 수신\r
+      description: 'SAP에서 수출신고필증 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeExpmst'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeExpmst'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeExpmst'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeExpmst'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeExpmst:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Expmst:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ExpmstItem'\r
+            Expsub:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ExpsubItem'\r
+            ExpsubDetail:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ExpsubDetailItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeExpmst:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                Pistat:\r
+                  type: string\r
+                Pidate:\r
+                  type: string\r
+                Pitime:\r
+                  type: string\r
+\r
+    # EXPMST 아이템 (95개 컬럼)\r
+    ExpmstItem:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Decbuho:\r
+          type: string\r
+        Deckey1:\r
+          type: string\r
+        Deckey2:\r
+          type: string\r
+        Decchkd:\r
+          type: string\r
+        Decsendgu:\r
+          type: string\r
+        Decexsang:\r
+          type: string\r
+        Decexgu:\r
+          type: string\r
+        Decexcusn:\r
+          type: string\r
+        Decexseq:\r
+          type: string\r
+        Decgosang:\r
+          type: string\r
+        Decgocusn:\r
+          type: string\r
+        Decgoadd1:\r
+          type: string\r
+        Decgoadd2:\r
+          type: string\r
+        Decgozip:\r
+          type: string\r
+        Decgoname:\r
+          type: string\r
+        Decgosano:\r
+          type: string\r
+        Decgoseq:\r
+          type: string\r
+        Decmasang:\r
+          type: string\r
+        Decmacusn:\r
+          type: string\r
+        Decmasano:\r
+          type: string\r
+        Decmaseq:\r
+          type: string\r
+        Decmazip:\r
+          type: string\r
+        Decindgp:\r
+          type: string\r
+        Decbysang:\r
+          type: string\r
+        Decbybuho:\r
+          type: string\r
+        Decsinc1:\r
+          type: string\r
+        Decsinc2:\r
+          type: string\r
+        Decsinday:\r
+          type: string\r
+        Decsingu:\r
+          type: string\r
+        Decgumgu:\r
+          type: string\r
+        Decgregu:\r
+          type: string\r
+        Decgrejc:\r
+          type: string\r
+        Deckjcod:\r
+          type: string\r
+        Decindoc:\r
+          type: string\r
+        Decisocod:\r
+          type: string\r
+        Decisona:\r
+          type: string\r
+        Decjukjeh:\r
+          type: string\r
+        Decjhgu:\r
+          type: string\r
+        Decussc:\r
+          type: string\r
+        Decusyc:\r
+          type: string\r
+        Decmaday:\r
+          type: string\r
+        Decmulzip:\r
+          type: string\r
+        Decmuladd:\r
+          type: string\r
+        Decmulsn:\r
+          type: string\r
+        Decinbwh:\r
+          type: string\r
+        Decinno:\r
+          type: string\r
+        Declcno:\r
+          type: string\r
+        Decoldgu:\r
+          type: string\r
+        Decwwc:\r
+          type: string\r
+        Decdutygb:\r
+          type: string\r
+        Decimsiyn:\r
+          type: string\r
+        Decbansong:\r
+          type: string\r
+        Deckpyn:\r
+          type: string\r
+        Dectgn:\r
+          type: string\r
+        Dectgc:\r
+          type: string\r
+        Dectpon:\r
+          type: string\r
+        Dectpoc:\r
+          type: string\r
+        Deckjkc:\r
+          type: string\r
+        Decusdhan:\r
+          type: string\r
+        Dechwayul:\r
+          type: string\r
+        Deckjkn:\r
+          type: string\r
+        Dectskrw:\r
+          type: string\r
+        Dectsusd:\r
+          type: string\r
+        Decunimc:\r
+          type: string\r
+        Decunimn:\r
+          type: string\r
+        Decunim:\r
+          type: string\r
+        Decinsuc:\r
+          type: string\r
+        Decinsun:\r
+          type: string\r
+        Decinsure:\r
+          type: string\r
+        Deccontgb:\r
+          type: string\r
+        Decmrnyn:\r
+          type: string\r
+        Deccarno:\r
+          type: string\r
+        Decucrno:\r
+          type: string\r
+        Decusname:\r
+          type: string\r
+        Decusday1:\r
+          type: string\r
+        Decusday2:\r
+          type: string\r
+        Declinec:\r
+          type: string\r
+        Declinen:\r
+          type: string\r
+        Decshipn:\r
+          type: string\r
+        Decdepday:\r
+          type: string\r
+        Decbwhcd:\r
+          type: string\r
+        Deckrmk01:\r
+          type: string\r
+        Deckrmk02:\r
+          type: string\r
+        Deckrmk03:\r
+          type: string\r
+        Deckrmk04:\r
+          type: string\r
+        Deckrmk05:\r
+          type: string\r
+        Deckrmk06:\r
+          type: string\r
+        Deckrmk07:\r
+          type: string\r
+        Deckrmk08:\r
+          type: string\r
+        Deckrmk09:\r
+          type: string\r
+        Deckrmk10:\r
+          type: string\r
+        Decreqno:\r
+          type: string\r
+        Dectransu:\r
+          type: string\r
+        Decpasday:\r
+          type: string\r
+\r
+    # EXPSUB 아이템 (26개 컬럼)\r
+    ExpsubItem:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Decbuho:\r
+          type: string\r
+        Deckey1:\r
+          type: string\r
+        Deckey2:\r
+          type: string\r
+        Declineno:\r
+          type: string\r
+        Dechsno:\r
+          type: string\r
+        Decguen1:\r
+          type: string\r
+        Decguen2:\r
+          type: string\r
+        Decmodel:\r
+          type: string\r
+        Decsgn:\r
+          type: string\r
+        Decsgc:\r
+          type: string\r
+        Decskrw:\r
+          type: string\r
+        Decspai:\r
+          type: string\r
+        Decpon:\r
+          type: string\r
+        Decpocod:\r
+          type: string\r
+        Decsun:\r
+          type: string\r
+        Decsuc:\r
+          type: string\r
+        Decimpno:\r
+          type: string\r
+        Decimpran:\r
+          type: string\r
+        Decpcod:\r
+          type: string\r
+        Decattyn:\r
+          type: string\r
+        Decwsjno:\r
+          type: string\r
+        Decwsjgg:\r
+          type: string\r
+        Decwsjpo:\r
+          type: string\r
+        Decwsjbg:\r
+          type: string\r
+        Decftacd:\r
+          type: string\r
+\r
+    # EXPSUB_DETAIL 아이템 (21개 컬럼)\r
+    ExpsubDetailItem:\r
+      type: object\r
+      properties:\r
+        Deckey:\r
+          type: string\r
+        Decbuho:\r
+          type: string\r
+        Deckey1:\r
+          type: string\r
+        Deckey2:\r
+          type: string\r
+        Declineno:\r
+          type: string\r
+        Decseq:\r
+          type: string\r
+        Decgueke1:\r
+          type: string\r
+        Decgueke2:\r
+          type: string\r
+        Decgueke3:\r
+          type: string\r
+        Decgueke4:\r
+          type: string\r
+        Decgueke5:\r
+          type: string\r
+        Decgueke6:\r
+          type: string\r
+        Decgueke7:\r
+          type: string\r
+        Decgueke8:\r
+          type: string\r
+        Decsbun1:\r
+          type: string\r
+        Decsbun2:\r
+          type: string\r
+        Decsun:\r
+          type: string\r
+        Decsuc:\r
+          type: string\r
+        Decdanga:\r
+          type: string\r
+        Decamount:\r
+          type: string\r
+        Decjaecod:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeJaepumM.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/TradeJaepumM:\r
+    post:\r
+      summary: 재품 마스터 수신\r
+      description: 'SAP에서 재품 마스터 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeJaepumM'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJaepumM'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJaepumM'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJaepumM'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeJaepumM:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            JaepumM:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/JaepumMItem'\r
+            ZjaepumS:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/ZjaepumSItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeJaepumM:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                Pistat:\r
+                  type: string\r
+                Pidate:\r
+                  type: string\r
+                Pitime:\r
+                  type: string\r
+\r
+    # JAEPUM_M 아이템 (11개 컬럼)\r
+    JaepumMItem:\r
+      type: object\r
+      properties:\r
+        Jaecode:\r
+          type: string\r
+        Jaejukday1:\r
+          type: string\r
+        Jaejukday2:\r
+          type: string\r
+        Jaehscode:\r
+          type: string\r
+        Jaegukuk1:\r
+          type: string\r
+        Jaegukuk2:\r
+          type: string\r
+        Jaegukuk3:\r
+          type: string\r
+        Jaegukuk4:\r
+          type: string\r
+        Jaegukuk5:\r
+          type: string\r
+        Jaegukuk6:\r
+          type: string\r
+        Jaedan:\r
+          type: string\r
+\r
+    # ZJAEPUM_S 아이템 (27개 컬럼)\r
+    ZjaepumSItem:\r
+      type: object\r
+      properties:\r
+        Jaecode:\r
+          type: string\r
+        Jaejukday1:\r
+          type: string\r
+        Jaejukday2:\r
+          type: string\r
+        Jaejcode:\r
+          type: string\r
+        Jaejscode:\r
+          type: string\r
+        Jaehscode:\r
+          type: string\r
+        Jaegukuk1:\r
+          type: string\r
+        Jaegukuk2:\r
+          type: string\r
+        Jaegukuk3:\r
+          type: string\r
+        Jaegukuk4:\r
+          type: string\r
+        Jaegukuk5:\r
+          type: string\r
+        Jaegukuk6:\r
+          type: string\r
+        Jaedan:\r
+          type: string\r
+        Jaeblock:\r
+          type: string\r
+        Jaemulgu:\r
+          type: string\r
+        Jaebigu:\r
+          type: string\r
+        Jaebubi:\r
+          type: string\r
+        Jaejjbi:\r
+          type: string\r
+        Jaedaegu:\r
+          type: string\r
+        Jaedjcode1:\r
+          type: string\r
+        Jaedjscode1:\r
+          type: string\r
+        Jaedjcode2:\r
+          type: string\r
+        Jaedjscode2:\r
+          type: string\r
+        Jaedjcode3:\r
+          type: string\r
+        Jaedjscode3:\r
+          type: string\r
+        Jaedjcode4:\r
+          type: string\r
+        Jaedjscode4:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeJajaeM.yaml",
+        "fileContent": "paths:\r
+  /DR/IM/TradeJajaeM:\r
+    post:\r
+      summary: 자재 마스터 수신\r
+      description: 'SAP에서 자재 마스터 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeJajaeM'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJajaeM'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJajaeM'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeJajaeM'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeJajaeM:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            JajaeM:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/JajaeMItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeJajaeM:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                Pistat:\r
+                  type: string\r
+                Pidate:\r
+                  type: string\r
+                Pitime:\r
+                  type: string\r
+\r
+    # JAJAE_M 아이템 (10개 컬럼)\r
+    JajaeMItem:\r
+      type: object\r
+      properties:\r
+        Jajcode:\r
+          type: string\r
+        Jajscode:\r
+          type: string\r
+        Jajhscode:\r
+          type: string\r
+        Jajgukuk1:\r
+          type: string\r
+        Jajgukuk2:\r
+          type: string\r
+        Jajgukuk3:\r
+          type: string\r
+        Jajgukuk4:\r
+          type: string\r
+        Jajgukuk5:\r
+          type: string\r
+        Jajgukuk6:\r
+          type: string\r
+        Jajdan:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradeOanego.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/TradeOanego:\r
+    post:\r
+      summary: 외상수출채권매입의뢰서 수신\r
+      description: 'SAP에서 외상수출채권매입의뢰서 데이터를 수신합니다.'\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTradeOanego'\r
+      responses:\r
+        '200':\r
+          description: 성공 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeOanego'\r
+        '400':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeOanego'\r
+        '500':\r
+          description: 오류 응답\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTradeOanego'\r
+\r
+components:\r
+  schemas:\r
+    # 요청데이터 구조 정의\r
+    ReqTradeOanego:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Oanego:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoItem'\r
+            OanegoDoc:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoDocItem'\r
+            OanegoItem:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoItemItem'\r
+            OanegoBlinfo:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoBlinfoItem'\r
+    \r
+    # 응답데이터 구조 정의\r
+    ResTradeOanego:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            Ifstat:\r
+              type: object\r
+              properties:\r
+                Picode:\r
+                  type: string\r
+                  \r
+                Pistat:\r
+                  type: string\r
+                  \r
+                Pidate:\r
+                  type: string\r
+                  \r
+                Pitime:\r
+                  type: string\r
+                 \r
+\r
+    # OANEGO 아이템 \r
+    OanegoItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Compid:\r
+          type: string\r
+        Sendcode:\r
+          type: string\r
+        Sendsubcode:\r
+          type: string\r
+        Rcvcode:\r
+          type: string\r
+        Rcvsubcode:\r
+          type: string\r
+        Rcvname:\r
+          type: string\r
+        Docnm:\r
+          type: string\r
+        Doccd:\r
+          type: string\r
+        Docidt:\r
+          type: string\r
+        Docfnctcd:\r
+          type: string\r
+        Docresptycd:\r
+          type: string\r
+        Transactiontypecode:\r
+          type: string\r
+        Transactionclasscode:\r
+          type: string\r
+        Transactionclasstext:\r
+          type: string\r
+        Importertypecode:\r
+          type: string\r
+        Bankcode:\r
+          type: string\r
+        Bankname:\r
+          type: string\r
+        Bankbranchname:\r
+          type: string\r
+        Bankcountrycode:\r
+          type: string\r
+        Applicationdate:\r
+          type: string\r
+        Plannedsettlementdate:\r
+          type: string\r
+        Valuedate:\r
+          type: string\r
+        Expiredate:\r
+          type: string\r
+        Contractdate:\r
+          type: string\r
+        Shippingdate:\r
+          type: string\r
+        Contractnumber:\r
+          type: string\r
+        Paymenttermscode:\r
+          type: string\r
+        Paymenttermstext:\r
+          type: string\r
+        Applicantidentifier:\r
+          type: string\r
+        Applicantorgname1:\r
+          type: string\r
+        Applicantorgname2:\r
+          type: string\r
+        Applicantorgname3:\r
+          type: string\r
+        Applicantaddresstext1:\r
+          type: string\r
+        Applicantaddresstext2:\r
+          type: string\r
+        Applicantaddresstext3:\r
+          type: string\r
+        Signatureorgname:\r
+          type: string\r
+        Signaturename:\r
+          type: string\r
+        Signaturevaluetext:\r
+          type: string\r
+        Importerorgname1:\r
+          type: string\r
+        Importerorgname2:\r
+          type: string\r
+        Importerorgname3:\r
+          type: string\r
+        Importeraddresstext1:\r
+          type: string\r
+        Importeraddresstext2:\r
+          type: string\r
+        Importeraddresstext3:\r
+          type: string\r
+        Importercountrycode:\r
+          type: string\r
+        Forwarderorgname1:\r
+          type: string\r
+        Forwarderorgname2:\r
+          type: string\r
+        Forwarderorgname3:\r
+          type: string\r
+        Insuranceorgname1:\r
+          type: string\r
+        Insuranceorgname2:\r
+          type: string\r
+        Insuranceorgname3:\r
+          type: string\r
+        Contractamount:\r
+          type: string\r
+        Contractamountcurrency:\r
+          type: string\r
+        Negototalamount:\r
+          type: string\r
+        Negototalamountcurrency:\r
+          type: string\r
+        Fobtotalamount:\r
+          type: string\r
+        Fobtotalamountcurrency:\r
+          type: string\r
+        Banktransactiondescription1:\r
+          type: string\r
+        Banktransactiondescription2:\r
+          type: string\r
+        Banktransactiondescription3:\r
+          type: string\r
+        Banktransactiondescription4:\r
+          type: string\r
+        Banktransactiondescription5:\r
+          type: string\r
+        Incotermscode:\r
+          type: string\r
+        Incotermsdescriptiontext:\r
+          type: string\r
+        Loadingcountrycode:\r
+          type: string\r
+        Loadinglocationcode:\r
+          type: string\r
+        Loadinglocationdescription:\r
+          type: string\r
+        Destinationcountrycode:\r
+          type: string\r
+        Destinationlocationcode:\r
+          type: string\r
+        Destinationlocationdescription:\r
+          type: string\r
+        Reshipmentcountrycode:\r
+          type: string\r
+        Reshipmentlocationcode:\r
+          type: string\r
+        Reshipmentlocationdescription:\r
+          type: string\r
+        Deliverycountrycode:\r
+          type: string\r
+        Deliverylocationdescription:\r
+          type: string\r
+        Carriervehicleidentifier1:\r
+          type: string\r
+        Carriervehicleidentifier2:\r
+          type: string\r
+        Carriervehicletypecode1:\r
+          type: string\r
+        Carriervehicletypecode2:\r
+          type: string\r
+        Carriermrnidentifier1:\r
+          type: string\r
+        Carriermrnidentifier2:\r
+          type: string\r
+        Carriervehiclename1:\r
+          type: string\r
+        Carriervehiclename2:\r
+          type: string\r
+        Totaldocquantity:\r
+          type: string\r
+        Contractdocquantity:\r
+          type: string\r
+        Exportdeclarationdocquantity:\r
+          type: string\r
+        Commercialinvoicedocquantity:\r
+          type: string\r
+        Packinglistdocumentquantity:\r
+          type: string\r
+        Bldocumentquantity:\r
+          type: string\r
+        Awbdocumentquantity:\r
+          type: string\r
+        Additionaldocument1:\r
+          type: string\r
+        Additionaldocument2:\r
+          type: string\r
+        Additionaldocument3:\r
+          type: string\r
+        Additionaldocument4:\r
+          type: string\r
+        Additionaldocument5:\r
+          type: string\r
+        Ifseq:\r
+          type: string\r
+        Ifflag:\r
+          type: string\r
+        Erpstatus:\r
+          type: string\r
+        Insertdate:\r
+          type: string\r
+        Edistatus:\r
+          type: string\r
+        Edidate:\r
+          type: string\r
+        Eaistatus:\r
+          type: string\r
+        Eaidate:\r
+          type: string\r
+\r
+    # OANEGO_DOC 아이템 \r
+    OanegoDocItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Docsn:\r
+          type: string\r
+        Ifseq:\r
+          type: string\r
+        Exportdeclarationidentifier:\r
+          type: string\r
+        Commercialinvoiceidentifier:\r
+          type: string\r
+        Exportdeclarationpresentdate:\r
+          type: string\r
+        Commercialinvoicedate:\r
+          type: string\r
+        Totalamount:\r
+          type: string\r
+        Totalamountcurrency:\r
+          type: string\r
+        Negoamount:\r
+          type: string\r
+        Negoamountcurrency:\r
+          type: string\r
+        Fobamount:\r
+          type: string\r
+        Fobamountcurrency:\r
+          type: string\r
+        Hscode:\r
+          type: string\r
+        Itemname:\r
+          type: string\r
+        Itemweight:\r
+          type: string\r
+        Itemweightunit:\r
+          type: string\r
+        Itemquantity:\r
+          type: string\r
+        Itemquantityunit:\r
+          type: string\r
+\r
+    # OANEGO_ITEM 아이템 \r
+    OanegoItemItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Docsn:\r
+          type: string\r
+        Itemsn:\r
+          type: string\r
+        Ifseq:\r
+          type: string\r
+        Descriptiontext1:\r
+          type: string\r
+        Descriptiontext2:\r
+          type: string\r
+        Descriptiontext3:\r
+          type: string\r
+        Descriptiontextcurr:\r
+          type: string\r
+        Descriptiontext4:\r
+          type: string\r
+        Descriptiontextunit:\r
+          type: string\r
+        Descriptiontext5:\r
+          type: string\r
+\r
+    # OANEGO_BLINFO 아이템\r
+    OanegoBlinfoItem:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        Docsn:\r
+          type: string\r
+        Blinfosn:\r
+          type: string\r
+        Ifseq:\r
+          type: string\r
+        Blidentifier:\r
+          type: string\r
+        Awbidentifier:\r
+          type: string\r
+        Shippingdate:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TradePotal.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/TradePotal:\r
+    post:\r
+      summary: OANEGO Interface API\r
+      description: O/A 매입신청서 인터페이스 (EX00100)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqOanego'\r
+\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json; charset=UTF-8:\r
+              schema:\r
+                $ref: '#/components/schemas/ResOanego'\r
+        '207':\r
+          description: Multi-Status (부분 성공)\r
+          headers:\r
+            dr-message:\r
+              description: 처리 결과 메시지\r
+              schema:\r
+                type: string\r
+        '400':\r
+          description: Bad Request\r
+          headers:\r
+            dr-message:\r
+              description: 에러 메시지\r
+              schema:\r
+                type: string\r
+        '500':\r
+          description: Internal Server Error\r
+          headers:\r
+            dr-message:\r
+              description: 에러 메시지\r
+              schema:\r
+                type: string\r
+\r
+components:\r
+  schemas:\r
+    # 요청 데이터 구조\r
+    ReqOanego:\r
+      type: object\r
+      required:\r
+        - d\r
+      properties:\r
+        d:\r
+          type: object\r
+          required:\r
+            - OanegoIf\r
+          properties:\r
+            OanegoIf:\r
+              type: object\r
+              required:\r
+                - Items\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoIfItem'\r
+            OanegoDocIf:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoDocIfItem'\r
+            OanegoItemIf:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoItemIfItem'\r
+            OanegoBlinfoIf:\r
+              type: object\r
+              properties:\r
+                Items:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/OanegoBlinfoIfItem'\r
+\r
+    # Master 테이블\r
+    OanegoIfItem:\r
+      type: object\r
+      required:\r
+        - SN\r
+        - TransactionTypeCode\r
+        - TransactionClassCode\r
+        - ImporterTypeCode\r
+        - BankCode\r
+        - BankName\r
+        - ApplicationDate\r
+        - PlannedSettlementDate\r
+        - ValueDate\r
+        - ExpireDate\r
+        - ContractDate\r
+        - ShippingDate\r
+        - ContractNumber\r
+        - PaymentTermsCode\r
+        - PaymentTermsText\r
+        - ApplicantIdentifier\r
+        - ApplicantOrgName1\r
+        - ApplicantAddressText1\r
+        - SignatureOrgName\r
+        - SignatureName\r
+        - SignatureValueText\r
+        - ImporterOrgName1\r
+        - ImporterCountryCode\r
+        - ContractAmount\r
+        - ContractAmountCurrency\r
+        - NegoTotalAmount\r
+        - NegoTotalAmountCurrency\r
+        - IncotermsCode\r
+        - LoadingCountryCode\r
+        - LoadingLocationCode\r
+        - LoadingLocationDescription\r
+        - DestinationCountryCode\r
+        - DestinationLocationDescription\r
+        - IfSeq\r
+      properties:\r
+        SN:\r
+          type: string\r
+          maxLength: 18\r
+          description: 일련번호(Sequence Key값)\r
+        CompId:\r
+          type: string\r
+          maxLength: 15\r
+          description: 업체 아이디\r
+        SendCode:\r
+          type: string\r
+          maxLength: 35\r
+          description: 발신 식별자\r
+        SendSubCode:\r
+          type: string\r
+          maxLength: 35\r
+          description: 발신 상세 식별자\r
+        RcvCode:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수신 식별자\r
+        RcvSubCode:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수신 상세 식별자\r
+        RcvName:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수신처\r
+        DocNm:\r
+          type: string\r
+          maxLength: 35\r
+          description: 전자문서의 문서명\r
+        DocCd:\r
+          type: string\r
+          maxLength: 3\r
+          description: 전자문서의 코드 (2CB)\r
+        DocIdt:\r
+          type: string\r
+          maxLength: 35\r
+          description: 전자문서 관리번호\r
+        DocFnctCd:\r
+          type: string\r
+          maxLength: 3\r
+          description: 문서기능코드 (7:Duplicate, 9:Original)\r
+        DocRespTyCd:\r
+          type: string\r
+          maxLength: 3\r
+          description: 전자문서의 응답유형 (AB:Message acknowledgement, NA:No acknowledgement needed)\r
+        TransactionTypeCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 거래형태 구분 (공통코드 TD_075)\r
+        TransactionClassCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 거래유형 구분 (2DT:직수출, 2IT:중계무역, 2FT:외국인도수출, 2EZ:그 외 수출거래)\r
+        TransactionClassText:\r
+          type: string\r
+          maxLength: 70\r
+          description: 거래유형 또는 Invoice No. 직접 입력\r
+        ImporterTypeCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 수입자 구분 (2BS:자사(본지사), 2BT:타사)\r
+        BankCode:\r
+          type: string\r
+          maxLength: 11\r
+          description: 매입의뢰은행 코드\r
+        BankName:\r
+          type: string\r
+          maxLength: 70\r
+          description: 매입의뢰은행명\r
+        BankBranchName:\r
+          type: string\r
+          maxLength: 70\r
+          description: 매입의뢰은행 부점명\r
+        BankCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 매입의뢰은행 국가코드\r
+        ApplicationDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 매입신청일자 (YYYYMMDD)\r
+        PlannedSettlementDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 매입희망일자 (YYYYMMDD)\r
+        ValueDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 채권기산일 (YYYYMMDD)\r
+        ExpireDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 입금만기일 (YYYYMMDD)\r
+        ContractDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 계약일자 (YYYYMMDD)\r
+        ShippingDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 선적기일 (YYYYMMDD)\r
+        ContractNumber:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수출계약서류번호 (Purchase Order No. 등)\r
+        PaymentTermsCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 대금결제조건 (4AB:O/A Nego, 4AC:O/A Factoring)\r
+        PaymentTermsText:\r
+          type: string\r
+          maxLength: 35\r
+          description: 결제기간\r
+        ApplicantIdentifier:\r
+          type: string\r
+          maxLength: 10\r
+          description: 사업자등록번호\r
+        ApplicantOrgName1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 상호 1\r
+        ApplicantOrgName2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 상호 2\r
+        ApplicantOrgName3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 상호 3\r
+        ApplicantAddressText1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 주소 1\r
+        ApplicantAddressText2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 주소 2\r
+        ApplicantAddressText3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 매입의뢰인 주소 3\r
+        SignatureOrgName:\r
+          type: string\r
+          maxLength: 35\r
+          description: 명의인 상호\r
+        SignatureName:\r
+          type: string\r
+          maxLength: 35\r
+          description: 명의인 대표자명\r
+        SignatureValueText:\r
+          type: string\r
+          maxLength: 10\r
+          description: 전자서명 값 (10자리 숫자)\r
+        ImporterOrgName1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 상호 1\r
+        ImporterOrgName2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 상호 2\r
+        ImporterOrgName3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 상호 3\r
+        ImporterAddressText1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 주소 1\r
+        ImporterAddressText2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 주소 2\r
+        ImporterAddressText3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 수입자 주소 3\r
+        ImporterCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 수입자 국가코드 (공통코드 311)\r
+        ForwarderOrgName1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 운송대리점 상호 1\r
+        ForwarderOrgName2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 운송대리점 상호 2\r
+        ForwarderOrgName3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 운송대리점 상호 3\r
+        InsuranceOrgName1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 보험사 상호 1\r
+        InsuranceOrgName2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 보험사 상호 2\r
+        InsuranceOrgName3:\r
+          type: string\r
+          maxLength: 35\r
+          description: 보험사 상호 3\r
+        ContractAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 수출계약금액\r
+        ContractAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: 수출계약금액 통화코드 (공통코드 TD_009)\r
+        NegoTotalAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 매입의뢰 총금액\r
+        NegoTotalAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: 매입의뢰 총금액 통화코드 (공통코드 TD_009)\r
+        FobTotalAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 총신고가격(FOB) 합계금액\r
+        FobTotalAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: 총신고가격(FOB) 통화코드 (공통코드 TD_009)\r
+        BankTransactionDescription1:\r
+          type: string\r
+          maxLength: 70\r
+          description: 은행체결거래조건 1\r
+        BankTransactionDescription2:\r
+          type: string\r
+          maxLength: 70\r
+          description: 은행체결거래조건 2\r
+        BankTransactionDescription3:\r
+          type: string\r
+          maxLength: 70\r
+          description: 은행체결거래조건 3\r
+        BankTransactionDescription4:\r
+          type: string\r
+          maxLength: 70\r
+          description: 은행체결거래조건 4\r
+        BankTransactionDescription5:\r
+          type: string\r
+          maxLength: 70\r
+          description: 은행체결거래조건 5\r
+        IncotermsCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 가격조건 코드 (공통코드 TD_008)\r
+        IncotermsDescriptionText:\r
+          type: string\r
+          maxLength: 70\r
+          description: 가격조건 평문\r
+        LoadingCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 선적지 국가코드 (공통코드 311)\r
+        LoadingLocationCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 선적지 항만/공항 코드 (공통코드 401)\r
+        LoadingLocationDescription:\r
+          type: string\r
+          maxLength: 70\r
+          description: 선적지 지명\r
+        DestinationCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 도착지 국가코드 (공통코드 311)\r
+        DestinationLocationCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 도착지 항만/공항 코드 (공통코드 401)\r
+        DestinationLocationDescription:\r
+          type: string\r
+          maxLength: 70\r
+          description: 도착지 지명\r
+        ReshipmentCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 환적지 국가코드 (공통코드 311)\r
+        ReshipmentLocationCode:\r
+          type: string\r
+          maxLength: 3\r
+          description: 환적지 항만/공항 코드 (공통코드 401)\r
+        ReshipmentLocationDescription:\r
+          type: string\r
+          maxLength: 70\r
+          description: 환적지 지명\r
+        DeliveryCountryCode:\r
+          type: string\r
+          maxLength: 2\r
+          description: 인도장소 국가코드 (공통코드 311)\r
+        DeliveryLocationDescription:\r
+          type: string\r
+          maxLength: 70\r
+          description: 인도장소\r
+        CarrierVehicleIdentifier1:\r
+          type: string\r
+          maxLength: 17\r
+          description: 운송수단 등록번호 1 (IMO No. 또는 Flight No.)\r
+        CarrierVehicleIdentifier2:\r
+          type: string\r
+          maxLength: 17\r
+          description: 운송수단 등록번호 2\r
+        CarrierVehicleTypeCode1:\r
+          type: string\r
+          maxLength: 3\r
+          description: 운송수단 코드 1 (40:AIR, VE:VESSEL)\r
+        CarrierVehicleTypeCode2:\r
+          type: string\r
+          maxLength: 3\r
+          description: 운송수단 코드 2\r
+        CarrierMrnIdentifier1:\r
+          type: string\r
+          maxLength: 17\r
+          description: 적하목록번호(MRN) 1\r
+        CarrierMrnIdentifier2:\r
+          type: string\r
+          maxLength: 17\r
+          description: 적하목록번호(MRN) 2\r
+        CarrierVehicleName1:\r
+          type: string\r
+          maxLength: 35\r
+          description: 선박명/항공사명 1\r
+        CarrierVehicleName2:\r
+          type: string\r
+          maxLength: 35\r
+          description: 선박명/항공사명 2\r
+        TotalDocQuantity:\r
+          type: string\r
+          maxLength: 15\r
+          description: 은행제출 총서류수\r
+        ContractDocQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 수출계약서류 제출서류수\r
+        ExportDeclarationDocQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 수출신고필증 제출서류수\r
+        CommercialInvoiceDocQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 상업송장 제출서류수\r
+        PackingListDocumentQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 포장명세서 제출서류수\r
+        BlDocumentQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 선하증권(B/L) 제출서류수\r
+        AwbDocumentQuantity:\r
+          type: string\r
+          maxLength: 2\r
+          description: 항공화물운송장(AWB) 제출서류수\r
+        AdditionalDocument1:\r
+          type: string\r
+          maxLength: 70\r
+          description: 기타제출서류 1\r
+        AdditionalDocument2:\r
+          type: string\r
+          maxLength: 70\r
+          description: 기타제출서류 2\r
+        AdditionalDocument3:\r
+          type: string\r
+          maxLength: 70\r
+          description: 기타제출서류 3\r
+        AdditionalDocument4:\r
+          type: string\r
+          maxLength: 70\r
+          description: 기타제출서류 4\r
+        AdditionalDocument5:\r
+          type: string\r
+          maxLength: 70\r
+          description: 기타제출서류 5\r
+        IfSeq:\r
+          type: string\r
+          maxLength: 38\r
+          description: 데이터 입력 순서\r
+        IfFlag:\r
+          type: string\r
+          maxLength: 1\r
+          description: I(신규) OR U(수정) OR D(삭제)\r
+        ErpStatus:\r
+          type: string\r
+          maxLength: 1\r
+          description: S(성공) OR F(실패)\r
+        InsertDate:\r
+          type: string\r
+          maxLength: 16\r
+          description: YYYYMMDDHHMMSS\r
+        Bpid:\r
+          type: string\r
+          maxLength: 15\r
+\r
+    # Detail 테이블 - DOC\r
+    OanegoDocIfItem:\r
+      type: object\r
+      required:\r
+        - SN\r
+        - DocSn\r
+        - IfSeq\r
+        - TotalAmount\r
+        - TotalAmountCurrency\r
+        - NegoAmount\r
+        - NegoAmountCurrency\r
+        - HsCode\r
+        - ItemName\r
+      properties:\r
+        SN:\r
+          type: string\r
+          maxLength: 35\r
+          description: MASTER 일련번호\r
+        DocSn:\r
+          type: string\r
+          maxLength: 35\r
+          description: DETAIL 일련번호\r
+        IfSeq:\r
+          type: string\r
+          maxLength: 38\r
+          description: 데이터 입력 순서\r
+        ExportDeclarationIdentifier:\r
+          type: string\r
+          maxLength: 15\r
+          description: 수출신고번호\r
+        CommercialInvoiceIdentifier:\r
+          type: string\r
+          maxLength: 35\r
+          description: 상업송장번호\r
+        ExportDeclarationPresentDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 수출신고수리일자\r
+        CommercialInvoiceDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 상업송장일자\r
+        TotalAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 수출신고필증의 결제금액 또는 상업송장 총금액\r
+        TotalAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: 총금액 통화코드 (공통코드 TD_009)\r
+        NegoAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 매입의뢰금액\r
+        NegoAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: 매입의뢰금액 통화코드 (공통코드 TD_009)\r
+        FobAmount:\r
+          type: string\r
+          maxLength: 20\r
+          description: 총신고가격(FOB)\r
+        FobAmountCurrency:\r
+          type: string\r
+          maxLength: 3\r
+          description: FOB 통화코드 (공통코드 TD_009)\r
+        HsCode:\r
+          type: string\r
+          maxLength: 10\r
+          description: HS코드\r
+        ItemName:\r
+          type: string\r
+          maxLength: 35\r
+          description: 대표물품명\r
+        ItemWeight:\r
+          type: string\r
+          maxLength: 11\r
+          description: 총순중량\r
+        ItemWeightUnit:\r
+          type: string\r
+          maxLength: 2\r
+          description: 총순중량 단위코드 (공통코드 TD_010)\r
+        ItemQuantity:\r
+          type: string\r
+          maxLength: 15\r
+          description: 총수량\r
+        ItemQuantityUnit:\r
+          type: string\r
+          maxLength: 3\r
+          description: 총수량 단위코드 (공통코드 TD_010)\r
+\r
+    # Sub Detail 테이블 - ITEM\r
+    OanegoItemIfItem:\r
+      type: object\r
+      required:\r
+        - SN\r
+        - DocSn\r
+        - ItemSn\r
+        - IfSeq\r
+      properties:\r
+        SN:\r
+          type: string\r
+          maxLength: 35\r
+          description: MASTER 일련번호\r
+        DocSn:\r
+          type: string\r
+          maxLength: 35\r
+          description: DETAIL 일련번호\r
+        ItemSn:\r
+          type: string\r
+          maxLength: 35\r
+          description: SUB DETAIL 일련번호\r
+        IfSeq:\r
+          type: string\r
+          maxLength: 38\r
+          description: 데이터 입력 순서\r
+        DescriptionText1:\r
+          type: string\r
+          maxLength: 70\r
+          description: HS코드\r
+        DescriptionText2:\r
+          type: string\r
+          maxLength: 70\r
+          description: 품명규격 1\r
+        DescriptionText3:\r
+          type: string\r
+          maxLength: 70\r
+          description: 품명규격 2\r
+        DescriptionTextCurr:\r
+          type: string\r
+          maxLength: 3\r
+          description: 단가통화단위 (공통코드 TD_009)\r
+        DescriptionText4:\r
+          type: string\r
+          maxLength: 70\r
+          description: 품목단가\r
+        DescriptionTextUnit:\r
+          type: string\r
+          maxLength: 3\r
+          description: 품목수량단위 (공통코드 TD_010)\r
+        DescriptionText5:\r
+          type: string\r
+          maxLength: 70\r
+          description: 품목수량\r
+\r
+    # Sub Detail 테이블 - BLINFO\r
+    OanegoBlinfoIfItem:\r
+      type: object\r
+      required:\r
+        - SN\r
+        - DocSn\r
+        - BlInfoSn\r
+        - IfSeq\r
+        - ShippingDate\r
+      properties:\r
+        SN:\r
+          type: string\r
+          maxLength: 35\r
+          description: MASTER 일련번호\r
+        DocSn:\r
+          type: string\r
+          maxLength: 35\r
+          description: DETAIL 일련번호\r
+        BlInfoSn:\r
+          type: string\r
+          maxLength: 35\r
+          description: SUB DETAIL 일련번호\r
+        IfSeq:\r
+          type: string\r
+          maxLength: 38\r
+          description: 데이터 입력 순서\r
+        BlIdentifier:\r
+          type: string\r
+          maxLength: 35\r
+          description: 선하증권 번호 (해상 B/L번호)\r
+        AwbIdentifier:\r
+          type: string\r
+          maxLength: 35\r
+          description: 항공화물운송장 번호 (항공 AWB번호)\r
+        ShippingDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 선적일자 (YYYYMMDD)\r
+\r
+    # 응답 데이터 구조\r
+    ResOanego:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        d:\r
+          type: object\r
+          properties:\r
+            IfStat:\r
+              $ref: '#/components/schemas/IfStatus'\r
+\r
+    # 공통 응답 상태\r
+    IfStatus:\r
+      type: object\r
+      properties:\r
+        PiCode:\r
+          type: string\r
+          maxLength: 10\r
+          description: SAP PICODE\r
+        PiStat:\r
+          type: string\r
+          maxLength: 1\r
+          description: 전송 상태 (S:성공, F:실패)\r
+        PiDate:\r
+          type: string\r
+          maxLength: 8\r
+          description: 전송 일자 (YYYYMMDD)\r
+        PiTime:\r
+          type: string\r
+          maxLength: 8\r
+          description: 전송 시각 (HHMMSS)\r
+        PiMesge:\r
+          type: string\r
+          maxLength: 500\r
+          description: Insert 성공 실패 내역",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TransResult.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/TransResult:\r
+    post:\r
+      summary: EX00130 Interface API\r
+      description: 송신 건 전송 결과 수신 인터페이스 (MZ -> SAP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTransResult'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTransResult'\r
+\r
+components:\r
+  schemas:\r
+  # 요청데이터 구조 정의\r
+    ReqTransResult:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            Sn:\r
+              type: string\r
+            RESULTInputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/RESULTInput'\r
+\r
+    # 응답데이터 구조 정의\r
+    ResTransResult:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+\r
+    # 요청데이터(RESULTInputToInfoNAV)\r
+    RESULTInput:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        IfSeq:\r
+          type: string\r
+        TableName:\r
+          type: string\r
+        Bpid:\r
+          type: string\r
+        IfFlag:\r
+          type: string\r
+        EdiStatus:\r
+          type: string\r
+        EdiDate:\r
+          type: string\r
+        EaiStatus:\r
+          type: string\r
+        EaiDate:\r
+          type: string",
+        "$Version": 1.0
+      },
+      {
+        "filePathSequence": "TransResultSH.yaml",
+        "fileContent": "paths:\r
+  /DR/EX/TransResultSH:\r
+    post:\r
+      summary: EX00130 Interface API\r
+      description: 송신 건 전송 결과 수신 인터페이스 (MZ -> SAP)\r
+      requestBody:\r
+        required: true\r
+        content:\r
+          application/json; charset=UTF-8:\r
+            schema:\r
+              $ref: '#/components/schemas/ReqTransResultSH'\r
+      responses:\r
+        '200':\r
+          description: Successful response\r
+          content:\r
+            application/json:\r
+              schema:\r
+                $ref: '#/components/schemas/ResTransResultSH'\r
+\r
+components:\r
+  schemas:\r
+    ReqTransResultSH:\r
+      type: object\r
+      properties:\r
+        d:\r
+          type: object\r
+          properties:\r
+            RESULTSHInputToInfoNAV:\r
+              type: object\r
+              properties:\r
+                results:\r
+                  type: array\r
+                  items:\r
+                    $ref: '#/components/schemas/RESULTSHInput'\r
+    \r
+    ResTransResultSH:\r
+      type: object\r
+      properties:\r
+        resMsg:\r
+          type: string\r
+        result:\r
+          type: string\r
+    \r
+    RESULTSHInput:\r
+      type: object\r
+      properties:\r
+        Sn:\r
+          type: string\r
+        IfSeq:\r
+          type: string\r
+        TableName:\r
+          type: string\r
+        Bpid:\r
+          type: string\r
+        IfFlag:\r
+          type: string\r
+        EdiStatus:\r
+          type: string\r
+        EdiDate:\r
+          type: string\r
+        EaiStatus:\r
+          type: string\r
+        EaiDate:\r
+          type: string",
+        "$Version": 1.0
+      }
+    ],
+    "ignore_readonly": true,
+    "enable_additional_properties": false,
+    "$Type": "dr.OpenApiProfileData",
+    "$Version": 1.2
+  },
+  "documentation": "",
+  "Is Dry Run": false,
+  "$Type": "dr.Configuration",
+  "$Version": 10.1,
+  "Comment": "Imported from D:\\temp\\a.zip"
+}
